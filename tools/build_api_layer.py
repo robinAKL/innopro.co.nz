@@ -38,7 +38,7 @@ def main() -> int:
         shutil.copytree(ROOT / "schemas", stage / "schemas", ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "json"))
         shutil.copytree(ROOT / "prompts", stage / "prompts", ignore=ignore)
         # the public website + /admin shell, served by the same FastAPI app (T-14)
-        shutil.copytree(web, stage / "web", ignore=shutil.ignore_patterns("staticwebapp.config.json"))
+        shutil.copytree(web, stage / "web", ignore=shutil.ignore_patterns("staticwebapp.config.json", ".hallmark"))
 
         def norm(ti: tarfile.TarInfo) -> tarfile.TarInfo:
             ti.uid = ti.gid = 0

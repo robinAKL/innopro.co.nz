@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "map-diagram",
+  "theme": "brand",
+  "axes": "dark/grotesk-sans/warm",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "product drawn as built: system map and sample approval queue",
+  "photos": [],
+  "entry": "fade",
+  "fingerprint": "black and gold, DM Sans 300, dashed network boundary",
+  "sections": [
+   "hero system map",
+   "work rows",
+   "statement in network boundary",
+   "approve with queue",
+   "consulting index",
+   "close with ways"
+  ],
+  "signature": "the Super Agent system map, the client network drawn as the boundary",
+  "waived": [
+   "44c: the hero copy column ends at 750px of 900 while the system map beside it runs to about 790px, so the visual fills the first screen"
+  ],
+  "prompt": "Homepage redesign for INNOPRO: far less dense text, premium, performance first, keep black and gold brand and content",
+  "date": "2026-11-07",
+  "mode": "build"
+ }
+]
