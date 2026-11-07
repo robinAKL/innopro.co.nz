@@ -72,33 +72,49 @@
           </div>
         </div>
         <figure class="agent-figure" aria-labelledby="agent-visual-caption">
-          <div class="agent-board" role="img" aria-label="Conceptual workflow: a staff member asks Super Agent to handle today's quote requests. Super Agent checks company policy and knowledge, coordinates four specialist digital employees, uses email, CRM, order and customer channels, then returns the prepared work for staff approval.">
+          <div class="agent-board" role="img" aria-label="Conceptual team map: a staff member instructs the dominant Super Agent brain. The company knowledge base supplies operating guides and rules to the brain and all four role agents. Sales prepares quotes with Email and CRM; Customer Service drafts replies with Email and Web chat; Orders and Delivery checks orders with ERP and customer updates; Admin and Finance prepares invoice notes with Accounts and Records. Work returns to staff for approval.">
             <div class="workflow-instruction">
               <span class="workflow-person" aria-hidden="true">Y</span>
               <span><small>YOUR TEAM</small><strong>Reply to today's quote requests</strong></span>
             </div>
-            <div class="workflow-agent">
-              <span class="agent-avatar" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="agent-intro"><small>COORDINATING THE WORK</small><strong>Super Agent</strong></span>
+            <div class="brain-core">
+              <svg class="brain-mark" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+                <path d="M35.8 15.5c-5.8-8.1-17.7-4.6-18 4.9-7.6 1.7-9.1 11.6-3.8 16.2-5.1 6.8-.9 15.8 7.5 16.2 1.2 8.8 11.6 10.3 15.2 4.3V15.5Zm.4 0c5.8-8.1 17.7-4.6 18 4.9 7.6 1.7 9.1 11.6 3.8 16.2 5.1 6.8.9 15.8-7.5 16.2-1.2 8.8-11.6 10.3-15.2 4.3V15.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M25 20c-3.9 3-2.2 8.2 1.8 9.5-3.7 2.1-3.8 7.2-.2 9.2-3.3 2.8-2.4 7.8 1.8 9.1m18.6-28c3.9 3 2.2 8.2-1.8 9.5 3.7 2.1 3.8 7.2.2 9.2 3.3 2.8 2.4 7.8-1.8 9.1M36 17v37" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                <circle cx="25" cy="20" r="2" fill="currentColor"/><circle cx="46" cy="20" r="2" fill="currentColor"/><circle cx="27" cy="38" r="2" fill="currentColor"/><circle cx="45" cy="38" r="2" fill="currentColor"/><circle cx="29" cy="48" r="2" fill="currentColor"/><circle cx="43" cy="48" r="2" fill="currentColor"/>
+              </svg>
+              <span class="brain-intro"><small>MASTER BRAIN · COORDINATES THE TEAM</small><strong>Super Agent</strong><span>Plans the work, assigns roles and checks results</span><span class="brain-guidance">Shared company guides &amp; rules</span></span>
               <span class="agent-status"><i></i> Planning</span>
-              <div class="agent-libraries" aria-label="Company guidance used by Super Agent">
-                <span><b aria-hidden="true">▤</b> Strategy &amp; policies</span>
-                <span><b aria-hidden="true">⌕</b> Company knowledge</span>
-              </div>
-              <div class="workflow-plan" aria-label="Super Agent work plan: read policy, assign roles, draft work">
-                <span class="is-current"><b>01</b> Read policy</span><span><b>02</b> Assign roles</span><span><b>03</b> Draft work</span>
-              </div>
             </div>
-            <div class="workflow-team" aria-label="Specialist digital employees">
-              <article class="specialist specialist--sales"><span class="specialist-icon" aria-hidden="true">S</span><span><small>SALES</small><strong>Prepare a quote</strong></span></article>
-              <article class="specialist specialist--service"><span class="specialist-icon" aria-hidden="true">C</span><span><small>CUSTOMER SERVICE</small><strong>Draft a reply</strong></span></article>
-              <article class="specialist specialist--orders"><span class="specialist-icon" aria-hidden="true">O</span><span><small>ORDERS &amp; DELIVERY</small><strong>Check order status</strong></span></article>
-              <article class="specialist specialist--finance"><span class="specialist-icon" aria-hidden="true">F</span><span><small>ADMIN &amp; FINANCE</small><strong>Prepare invoice notes</strong></span></article>
+            <div class="brain-base-link" aria-hidden="true"><span>↕</span></div>
+            <div class="brain-branch" aria-hidden="true"></div>
+            <div class="workflow-team" aria-label="Four specialist digital employees, each connected to its own tools">
+              <article class="role-agent role-agent--sales">
+                <span class="role-top"><svg class="role-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="10" r="4"/><path d="M4.5 25c.6-5 3-8 7.5-8s6.9 3 7.5 8M20 8h8v10h-8zM22 11h4m-4 3h4m-5 11h5"/></svg><span class="role-copy"><small>SALES</small><strong>Prepare a quote</strong></span></span>
+                <span class="role-guidance"><i></i> Shared guides</span><div class="role-tools"><small>TOOLS</small><span>Email</span><span>CRM</span></div>
+              </article>
+              <article class="role-agent role-agent--service">
+                <span class="role-top"><svg class="role-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 17v-2a11 11 0 0 1 22 0v2M5 16h5v9H7a2 2 0 0 1-2-2zm22 0h-5v9h3a2 2 0 0 0 2-2zM13 27h6"/></svg><span class="role-copy"><small>CUSTOMER SERVICE</small><strong>Draft a reply</strong></span></span>
+                <span class="role-guidance"><i></i> Shared guides</span><div class="role-tools"><small>TOOLS</small><span>Email</span><span>Web chat</span></div>
+              </article>
+              <article class="role-agent role-agent--orders">
+                <span class="role-top"><svg class="role-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m4 10 12-6 12 6v13l-12 6-12-6zm0 0 12 6 12-6M16 16v13m-6-22 12 6"/></svg><span class="role-copy"><small>ORDERS &amp; DELIVERY</small><strong>Check order status</strong></span></span>
+                <span class="role-guidance"><i></i> Shared guides</span><div class="role-tools"><small>TOOLS</small><span>Orders / ERP</span><span>Updates</span></div>
+              </article>
+              <article class="role-agent role-agent--finance">
+                <span class="role-top"><svg class="role-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 4h12l6 6v18H8zM20 4v7h6m-13 5h8m-8 4h8m-8 4h4"/><circle cx="7" cy="22" r="4"/><path d="M7 20v4m-1-3h2m-2 2h2"/></svg><span class="role-copy"><small>ADMIN &amp; FINANCE</small><strong>Prepare invoice notes</strong></span></span>
+                <span class="role-guidance"><i></i> Shared guides</span><div class="role-tools"><small>TOOLS</small><span>Accounts</span><span>Records</span></div>
+              </article>
             </div>
-            <div class="workflow-tools"><small>WORKS THROUGH YOUR TOOLS</small><div><span>Email</span><span>CRM</span><span>Orders / ERP</span><span>Web &amp; social</span><span>Phone</span></div></div>
+            <div class="knowledge-feed" aria-hidden="true"><span>↑</span><span>↑</span><span>↑</span><span>↑</span></div>
+            <div class="knowledge-base">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 9.5c0-2.2 4.9-4 11-4s11 1.8 11 4-4.9 4-11 4-11-1.8-11-4Zm0 0v13c0 2.2 4.9 4 11 4s11-1.8 11-4v-13M5 16c0 2.2 4.9 4 11 4s11-1.8 11-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span><small>SHARED COMPANY KNOWLEDGE BASE</small><strong>Operating guides &amp; rules</strong></span>
+              <span class="knowledge-note">Feeds Super Agent and every role agent</span>
+            </div>
             <div class="workflow-approval"><span class="approval-check" aria-hidden="true">✓</span><span><small>BACK TO YOUR TEAM</small><strong>Ready for your approval</strong></span><span class="approval-arrow" aria-hidden="true">↗</span></div>
           </div>
-          <figcaption id="agent-visual-caption">Conceptual example: a staff instruction guides Super Agent and four specialist roles, informed by company policy and knowledge, through connected tools. Prepared actions return to staff for approval.</figcaption>
+          <figcaption id="agent-visual-caption">Conceptual team map: Super Agent coordinates four digital employees, with company operating guides and rules shared across the team. Each role uses its own tools; prepared work returns to staff for approval.</figcaption>
         </figure>
       </div>
     </section>
