@@ -1,0 +1,96 @@
+/* Homepage hero visual. Every rule is scoped to .agent-figure so the rest of the page keeps site.css as is. */
+.agent-figure {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(15% 0.008 84); --color-paper-2: oklch(18.5% 0.009 84); --color-paper-3: oklch(22% 0.01 84);
+  --color-ink: oklch(95% 0.011 85); --color-ink-2: oklch(78% 0.013 86); --color-muted: oklch(66% 0.012 84);
+  --color-rule: oklch(30% 0.012 84); --color-rule-strong: oklch(40% 0.02 84);
+  --color-accent: oklch(78.8% 0.092 84); --color-accent-2: oklch(85.6% 0.077 86); --color-accent-ink: oklch(15% 0.008 84); --color-focus: oklch(82% 0.13 84);
+  --color-bloom: oklch(71% 0.1 81 / 0.1);
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --display-weight: 300;
+  --radius-card: 14px; --radius-inner: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em;
+}
+.agent-figure { margin: 0; display: grid; gap: var(--space-md); justify-items: center; min-width: 0; font-family: var(--font-body); line-height: 1.55; }
+.agent-figure .agent-board { container-type: inline-size; position: relative; border: 1px solid; }
+.agent-figure small, .agent-figure strong, .agent-figure b { font-family: inherit; }
+.agent-figure .agent-board {
+  display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: none; gap: 12px; width: min(100%,720px); height: auto; min-height: 0; aspect-ratio: auto;
+  overflow: hidden; isolation: isolate; padding: clamp(14px,2.4cqi,20px); border-radius: 24px;
+  border-color: color-mix(in oklab,var(--color-accent) 28%,var(--color-rule));
+  background: radial-gradient(ellipse at 50% 12%,#d6b57416,transparent 38%),linear-gradient(145deg,#171512,#0d0c0a 54%,#12100d);
+  box-shadow: inset 0 1px 0 #ffffff0a,0 24px 70px #0005; color: var(--color-ink);
+}
+.agent-figure .agent-board::before, .agent-figure .agent-board::after { display: none; }
+.agent-figure .workflow-instruction, .agent-figure .workflow-agent, .agent-figure .specialist, .agent-figure .workflow-approval {
+  display: flex; align-items: center; gap: 12px; min-width: 0; border: 1px solid color-mix(in oklab,var(--color-accent) 28%,var(--color-rule));
+  border-radius: 13px; background: linear-gradient(120deg,#201c14,#12110f 72%); box-shadow: inset 0 1px 0 #ffffff08;
+}
+.agent-figure .workflow-instruction { min-height: 64px; padding: 10px 14px; border-color: #d6b57470; }
+.agent-figure .workflow-instruction { position: relative; margin-bottom: 10px; }
+.agent-figure .workflow-instruction::after { content: "↓"; position: absolute; left: 50%; bottom: -17px; color: var(--color-accent); font-size: 16px; line-height: 12px; transform: translateX(-50%); }
+.agent-figure .workflow-person, .agent-figure .specialist-icon, .agent-figure .approval-check { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #d6b5741c; color: var(--color-accent-2); font-size: 14px; font-weight: 600; }
+.agent-figure .workflow-person { background: #d6b574; color: #1c170d; }
+.agent-figure .workflow-instruction > span:nth-child(2), .agent-figure .workflow-agent .agent-intro, .agent-figure .workflow-approval > span:nth-child(2) { display: grid; gap: 4px; min-width: 0; }
+.agent-figure .workflow-instruction small, .agent-figure .workflow-agent small, .agent-figure .specialist small, .agent-figure .workflow-tools > small, .agent-figure .workflow-approval small { color: var(--color-accent); font-size: clamp(12px,1.6cqi,13px); line-height: 1.2; letter-spacing: .09em; font-weight: 600; }
+.agent-figure .workflow-instruction strong, .agent-figure .workflow-agent strong, .agent-figure .specialist strong, .agent-figure .workflow-approval strong { color: var(--color-ink); font-size: clamp(13px,2cqi,16px); line-height: 1.25; font-weight: 500; }
+.agent-figure .approval-arrow { margin-left: auto; color: var(--color-accent); font-size: 20px; }
+.agent-figure .workflow-agent { position: relative; flex-wrap: wrap; min-height: 92px; padding: 12px 14px; border-color: #d6b57488; background: radial-gradient(ellipse at 24px center,#d6b57422,transparent 55%),linear-gradient(120deg,#211d14,#12110f 72%); }
+.agent-figure .workflow-agent::before { content: none; }
+.agent-figure .agent-avatar { position: relative; display: grid; place-content: center; width: 64px; height: 64px; flex: 0 0 auto; border: 1px solid #d6b574aa; border-radius: 50%; background: radial-gradient(circle at 50% 42%,#d6b57438,#17140f 72%); box-shadow: 0 0 30px #d6b57435,inset 0 0 0 5px #090807,inset 0 0 0 6px #d6b57435; }
+.agent-figure .agent-avatar::before { content: ""; position: absolute; left: 50%; top: 16px; width: 14px; height: 14px; border: 1px solid var(--color-accent-2); border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 10px #d6b57455; }
+.agent-figure .agent-avatar::after { content: ""; position: absolute; left: 50%; bottom: 12px; width: 30px; height: 16px; border: 1px solid var(--color-accent-2); border-radius: 16px 16px 10px 10px; transform: translateX(-50%); box-shadow: 0 0 10px #d6b57444; }
+.agent-figure .agent-avatar i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--color-accent-2); box-shadow: 0 0 7px #d6b574aa; }
+.agent-figure .agent-avatar i:nth-child(1) { top: 9px; left: 18px; }
+.agent-figure .agent-avatar i:nth-child(2) { top: 15px; right: 10px; }
+.agent-figure .agent-avatar i:nth-child(3) { bottom: 10px; left: 11px; }
+.agent-figure .agent-status { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; padding: 6px 9px; border: 1px solid var(--color-rule); border-radius: 99px; color: var(--color-ink-2); font-size: 12px; }
+.agent-figure .agent-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 9px var(--color-accent); animation: agent-thinking 2s ease-in-out infinite alternate; }
+@keyframes agent-thinking { to { opacity: .35; transform: scale(.78); } }
+.agent-figure .agent-libraries { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 7px; padding-left: 76px; }
+.agent-figure .agent-libraries span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--color-rule); border-radius: 7px; color: var(--color-ink-2); font-size: clamp(12px,1.65cqi,13px); }
+.agent-figure .agent-libraries b { color: var(--color-accent); font-size: 14px; }
+.agent-figure .workflow-plan { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); flex: 1 0 100%; gap: 6px; padding-left: 76px; }
+.agent-figure .workflow-plan span { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 6px 4px; border: 1px solid var(--color-rule); border-radius: 7px; color: var(--color-ink-2); font-size: clamp(12px,1.55cqi,13px); text-align: center; }
+.agent-figure .workflow-plan b { color: var(--color-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.agent-figure .workflow-plan .is-current { border-color: #d6b574aa; color: var(--color-accent-2); background: #d6b5740d; }
+.agent-figure .workflow-plan .is-current b { color: var(--color-accent); }
+.agent-figure .workflow-team { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.agent-figure .workflow-team::before, .agent-figure .workflow-tools::before { content: "↓"; grid-column: 1 / -1; justify-self: center; color: var(--color-accent); font-size: 16px; line-height: 12px; }
+.agent-figure .workflow-tools::before { margin-bottom: -2px; }
+.agent-figure .workflow-tools::after { content: "↓"; justify-self: center; color: var(--color-accent); font-size: 16px; line-height: 12px; }
+.agent-figure .specialist { align-items: flex-start; min-height: 88px; padding: 10px; gap: 8px; background: linear-gradient(145deg,#1a1814,#100f0d); }
+.agent-figure .specialist > span:last-child { display: grid; align-content: center; gap: 6px; min-width: 0; }
+.agent-figure .specialist small { font-size: 12px; letter-spacing: .04em; }
+.agent-figure .specialist strong { font-size: clamp(12px,1.6cqi,14px); }
+.agent-figure .specialist-icon { width: 27px; height: 27px; font-size: 12px; }
+.agent-figure .specialist--sales .specialist-icon { color: #e6cb8d; }
+.agent-figure .specialist--service .specialist-icon { color: #d7c1a7; }
+.agent-figure .specialist--orders .specialist-icon { color: #c3c9a5; }
+.agent-figure .specialist--finance .specialist-icon { color: #d5b2a5; }
+.agent-figure .workflow-tools { display: grid; gap: 7px; padding-top: 3px; }
+.agent-figure .workflow-tools > small { text-align: center; color: var(--color-muted); font-size: 12px; letter-spacing: .1em; }
+.agent-figure .workflow-tools > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.agent-figure .workflow-tools span { padding: 6px 10px; border: 1px solid var(--color-rule-strong); border-radius: 99px; color: var(--color-ink-2); font-size: clamp(12px,1.55cqi,13px); }
+.agent-figure .workflow-approval { position: relative; min-height: 58px; margin-top: 10px; padding: 8px 13px; border-color: #d6b57490; background: linear-gradient(105deg,#252013,#15130e); }
+.agent-figure .workflow-approval::before { content: none; }
+.agent-figure .approval-check { width: 29px; height: 29px; border: 1px solid #d6b57488; font-size: 15px; }
+.agent-figure figcaption { max-width: 62ch; color: var(--color-muted); font-size: var(--text-sm); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .agent-figure .agent-status i { animation: none; } }
+@media (max-width: 40rem) {
+  .agent-figure .agent-board { gap: 10px; border-radius: 18px; padding: 13px; }
+  .agent-figure .workflow-team { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .agent-figure .specialist { min-height: 76px; padding: 9px; }
+  .agent-figure .specialist > span:last-child { gap: 4px; }
+  .agent-figure .specialist small { letter-spacing: .02em; }
+  .agent-figure .agent-libraries, .agent-figure .workflow-plan { padding-left: 0; }
+  .agent-figure .agent-status { margin-left: auto; }
+}
