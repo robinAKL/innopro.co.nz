@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Workspace Wireframe</title>
+<link rel="stylesheet" href="../../web/assets/brand/tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--light-bg);color:var(--light-text);font:15px/1.55 var(--font-sans)}
+  .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+  .side{background:var(--ink-950);color:var(--color-text);padding:20px 16px;position:sticky;top:0;height:100vh}
+  .side .brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.04em}
+  .side .brand img{width:26px}
+  .side nav{display:grid;gap:2px;margin-top:28px}
+  .side nav a{color:var(--color-text-muted);text-decoration:none;padding:10px 12px;border-radius:var(--radius-md);font-size:14px}
+  .side nav a.on{color:var(--color-text);background:var(--ink-800);box-shadow:inset 3px 0 0 var(--gold-400)}
+  .side .sub{margin:18px 12px 6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-subtle)}
+  main{padding:28px clamp(16px,3vw,40px) 60px;display:grid;gap:28px;min-width:0;align-content:start}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--light-accent);font-weight:700}
+  h1{font-size:28px;margin:4px 0 0;letter-spacing:-.02em}
+  h2{font-size:18px;margin:0}
+  .muted{color:var(--light-text-muted)}
+  .panel{background:var(--light-surface);border:1px solid var(--light-border);border-radius:var(--radius-lg);padding:20px;min-width:0}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid var(--light-border);background:var(--champagne-200);color:var(--light-text)}
+  .t-rule{background:#efe2c6}.t-constraint{background:#f3dccf}.t-fact{background:#e3ead9}.t-open{background:#f6e7b8}.t-insight{background:#e0e3ef}.t-pattern{background:#ead9ec}
+  .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+  .card{border:1px solid var(--light-border);border-radius:var(--radius-md);padding:14px;background:#fff;display:grid;gap:8px}
+  .quote{border-left:3px solid var(--gold-500);padding:6px 10px;background:var(--champagne-100);font-size:13px;color:var(--light-text-muted)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--light-text-muted)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:600 13px var(--font-sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--light-border);background:#fff;color:var(--light-text);cursor:pointer}
+  button.primary{background:var(--ink-950);color:var(--champagne-100);border-color:var(--ink-950)}
+  button.danger{color:var(--light-danger)}
+  .conf{font-variant-numeric:tabular-nums}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .filters .tag{cursor:pointer;min-height:32px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--light-border);vertical-align:top}
+  th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--light-text-muted)}
+  .table-wrap{overflow-x:auto}
+  .graph svg{width:100%;height:auto;display:block}
+  .ask input{width:100%;min-height:46px;border:1px solid var(--light-border);border-radius:var(--radius-md);padding:0 14px;font:inherit;background:#fff}
+  .answer p{margin:10px 0}
+  .cite{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--ink-950);color:var(--champagne-100);font-size:11px;font-weight:700;vertical-align:1px}
+  .sources{display:grid;gap:6px;margin-top:10px;font-size:12px}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .steps .card h3{font-size:14px;margin:0}
+  .note{font-size:12px;color:var(--light-text-muted);border:1px dashed var(--light-border);border-radius:var(--radius-md);padding:10px 12px;background:var(--champagne-100)}
+  @media (max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.side nav{grid-auto-flow:column;overflow-x:auto}.side .sub{display:none}.grid2,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Workspace">
+    <div class="brand"><img src="../../web/assets/brand/innopro-mark.svg" alt=""><span class="gold-text" style="background:var(--gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent">INNOPRO</span></div>
+    <nav aria-label="Knowledge sections">
+      <span class="sub">Knowledge</span>
+      <a href="#inbox" class="on">Review inbox <span class="tag" style="margin-left:6px">17</span></a>
+      <a href="#explorer">Explorer</a>
+      <a href="#graph">Graph</a>
+      <a href="#ask">Ask our experience</a>
+      <a href="#proposal">Proposal assistant</a>
+      <a href="#conflicts">Conflicts</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <span class="eyebrow">Wireframe · T-05 · example data from two anonymised case documents</span>
+      <h1>Company knowledge</h1>
+      <p class="muted">Upload a case, proposal or meeting note. AI proposes cited knowledge, a reviewer approves it, and only approved knowledge is used for answers and proposals.</p>
+    </header>
+
+    <!-- 1. Review inbox -->
+    <section class="panel" id="inbox" aria-labelledby="inbox-h">
+      <div class="panel-head"><h2 id="inbox-h">1 · Review inbox</h2><span class="muted">15 extracted · 2 synthesised · 0 published</span></div>
+      <div class="grid2">
+        <article class="card" aria-label="Candidate unit">
+          <div class="meta"><span class="tag t-rule">RULE · calculation</span><span>Case W · quote-to-order</span><span class="conf">confidence 0.94</span></div>
+          <strong>For Client W, installation, GST and rounding are calculated by the server, not by the customer or the browser.</strong>
+          <div class="quote">“The server calculates installation, GST and ROUNDUP.” — Case W README · L15</div>
+          <div class="meta"><span>Entities: NZ GST (regulation)</span><span>Tags: deterministic-calculation</span></div>
+          <div class="btns"><button class="primary">Approve</button><button>Edit</button><button>Change type</button><button class="danger">Reject</button></div>
+        </article>
+        <article class="card" aria-label="Candidate unit">
+          <div class="meta"><span class="tag t-open">OPEN QUESTION · blocking</span><span>Case W</span><span class="conf">confidence 0.95</span></div>
+          <strong>Client W still has to define business rules for supplier layout, rebate tiers, partial-arrival billing, refunds/corrections and invoice format.</strong>
+          <div class="quote">“… still require business rules.” — Case W README · L19</div>
+          <div class="btns"><button class="primary">Approve</button><button>Assign owner</button><button class="danger">Reject</button></div>
+        </article>
+      </div>
+      <p class="note">Keyboard: J/K next/previous · A approve · E edit · R reject. Approving records the reviewer and time in review_events. Publishing needs a reviewer and confidence ≥ 0.5.</p>
+    </section>
+
+    <!-- 2. Explorer -->
+    <section class="panel" id="explorer" aria-labelledby="exp-h">
+      <div class="panel-head"><h2 id="exp-h">2 · Explorer</h2><span class="muted">Filter by type, project, industry, status</span></div>
+      <div class="filters" role="group" aria-label="Type filter">
+        <span class="tag t-rule">Rule 7</span><span class="tag t-fact">Fact 3</span><span class="tag t-constraint">Constraint 2</span><span class="tag t-open">Open question 2</span><span class="tag">Decision 1</span><span class="tag t-insight">Insight 1</span><span class="tag t-pattern">Pattern 1</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Type</th><th>Statement</th><th>Project</th><th>Sources</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag t-rule">Rule</span></td><td>If a pricing rule is missing or invalid, the system refuses to price instead of guessing.</td><td>Case W</td><td>1</td><td>candidate</td></tr>
+          <tr><td><span class="tag t-rule">Rule</span></td><td>The AI model only classifies transactions; it never computes totals.</td><td>Case K</td><td>1</td><td>candidate</td></tr>
+          <tr><td><span class="tag t-constraint">Constraint</span></td><td>Customers cannot enter prices or discounts; pricing comes only from server-side rules.</td><td>Case W</td><td>1</td><td>candidate</td></tr>
+          <tr><td><span class="tag t-pattern">Pattern</span></td><td>AI labels, code computes: compute every amount in tested code and fail closed.</td><td>W + K</td><td>3 units</td><td>candidate</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 3. Graph -->
+    <section class="panel graph" id="graph" aria-labelledby="graph-h">
+      <div class="panel-head"><h2 id="graph-h">3 · Graph</h2><span class="muted">Entities and relations from published units; click a node to see its units</span></div>
+      <svg viewBox="0 0 900 300" role="img" aria-label="Two projects connect through a shared solution pattern">
+        <g font-family="DM Sans, sans-serif" font-size="13">
+          <g stroke="#b8a77f" stroke-width="1.5" fill="none">
+            <path d="M150 80 L420 150"/><path d="M150 230 L420 150"/><path d="M420 150 L700 70"/><path d="M420 150 L700 230"/>
+            <path d="M150 80 L60 160"/><path d="M150 230 L60 160" stroke-dasharray="4 4"/>
+          </g>
+          <g font-size="11" fill="#4a4640"><text x="250" y="105">uses_pattern</text><text x="250" y="210">uses_pattern</text><text x="540" y="100">addresses</text><text x="540" y="210">built_with</text></g>
+          <rect x="90" y="60" width="120" height="40" rx="20" fill="#141414"/><text x="150" y="85" text-anchor="middle" fill="#f7f0e1">Case W</text>
+          <rect x="90" y="210" width="120" height="40" rx="20" fill="#141414"/><text x="150" y="235" text-anchor="middle" fill="#f7f0e1">Case K</text>
+          <rect x="320" y="128" width="200" height="44" rx="10" fill="#d6b574"/><text x="420" y="155" text-anchor="middle" fill="#141414" font-weight="700">AI labels, code computes</text>
+          <rect x="620" y="50" width="170" height="40" rx="8" fill="#fff" stroke="#dccaa3"/><text x="705" y="75" text-anchor="middle">problem: unreliable totals</text>
+          <rect x="620" y="210" width="170" height="40" rx="8" fill="#fff" stroke="#dccaa3"/><text x="705" y="235" text-anchor="middle">technology: tested code</text>
+          <rect x="10" y="140" width="100" height="40" rx="8" fill="#fff" stroke="#dccaa3"/><text x="60" y="165" text-anchor="middle">NZ GST</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- 4. Ask -->
+    <section class="panel ask" id="ask" aria-labelledby="ask-h">
+      <div class="panel-head"><h2 id="ask-h">4 · Ask our experience</h2><span class="muted">Hybrid search (vector + keyword + graph) over published knowledge only</span></div>
+      <label for="q" class="muted" style="font-size:13px">Question</label>
+      <input id="q" value="How have we handled pricing and totals so clients can trust the numbers?">
+      <div class="answer">
+        <p>In both prior projects, numbers came only from tested code. Client W's server calculates installation, GST and rounding <span class="cite">1</span>, customers cannot enter prices <span class="cite">2</span>, and pricing is blocked when a rule is missing <span class="cite">3</span>. In Client K, the model only classifies and code computes every total <span class="cite">4</span>.</p>
+        <p class="muted">Suggested approach: reuse the pattern “AI labels, code computes”.</p>
+        <div class="sources">
+          <div><span class="cite">1</span> Rule · Case W README L15 · “The server calculates installation, GST and ROUNDUP.”</div>
+          <div><span class="cite">2</span> Constraint · Case W README L15</div>
+          <div><span class="cite">3</span> Rule · Case W README L19</div>
+          <div><span class="cite">4</span> Rule · Case K README L30</div>
+        </div>
+      </div>
+      <p class="note">If there is no published evidence, the assistant says so and offers to search candidate (unreviewed) knowledge, clearly labelled.</p>
+    </section>
+
+    <!-- 5. Proposal assistant -->
+    <section class="panel" id="proposal" aria-labelledby="prop-h">
+      <div class="panel-head"><h2 id="prop-h">5 · Proposal assistant</h2><span class="muted">Brief in → evidence-backed starting point out</span></div>
+      <div class="card" style="margin-bottom:12px"><span class="muted" style="font-size:12px">New brief</span><strong>Wholesale distributor wants customers to order online; pricing lives in a large spreadsheet.</strong></div>
+      <div class="steps">
+        <div class="card"><h3>Similar projects</h3><p class="muted" style="margin:0">Case W (spreadsheet-to-system), 13 units.</p></div>
+        <div class="card"><h3>Reusable patterns</h3><p class="muted" style="margin:0">AI labels, code computes · fail closed on missing rules · freeze before invoicing.</p></div>
+        <div class="card"><h3>Lessons &amp; risks</h3><p class="muted" style="margin:0">Keep workbook data private. Separate “send” and “paid”. Use idempotent batch actions.</p></div>
+        <div class="card"><h3>Questions to ask</h3><p class="muted" style="margin:0">Rebate tiers? Partial-arrival billing? Refunds? Final invoice format?</p></div>
+      </div>
+      <div class="btns" style="margin-top:12px"><button class="primary">Draft proposal outline</button><button>Export checklist</button></div>
+    </section>
+
+    <!-- 6. Conflicts -->
+    <section class="panel" id="conflicts" aria-labelledby="conf-h">
+      <div class="panel-head"><h2 id="conf-h">6 · Conflicts</h2><span class="muted">Opened by synthesis; resolved by a person</span></div>
+      <div class="card"><div class="meta"><span class="tag t-constraint">fact_value</span><span>detector: rule:fact_spo</span></div>
+        <span>Two facts about the same subject and predicate give different values for an overlapping period. Pick one to keep, mark the other deprecated, or record both with their scopes.</span>
+        <div class="btns"><button class="primary">Keep A</button><button>Keep B</button><button>Both valid (different scope)</button></div></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,2186 @@
+{
+  "$defs": {
+    "AssumptionAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "assumption": {
+          "title": "Assumption",
+          "type": "string"
+        },
+        "validate_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validate By"
+        }
+      },
+      "required": [
+        "assumption"
+      ],
+      "title": "AssumptionAttrs",
+      "type": "object"
+    },
+    "AssumptionUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "assumption",
+          "default": "assumption",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/AssumptionAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "AssumptionUnit",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "description": "Stable document id (not a file path).",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_version": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Document Version",
+          "type": "integer"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunk Id"
+        },
+        "locator": {
+          "description": "page / section / line range, e.g. 'L13' or 'p4 §3.2'.",
+          "title": "Locator",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim evidence span from the source chunk.",
+          "maxLength": 400,
+          "minLength": 8,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "locator",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ConstraintAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "title": "Condition",
+          "type": "string"
+        },
+        "consequence": {
+          "title": "Consequence",
+          "type": "string"
+        },
+        "kind": {
+          "default": "technical",
+          "enum": [
+            "technical",
+            "commercial",
+            "legal",
+            "data",
+            "organisational"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "condition",
+        "consequence"
+      ],
+      "title": "ConstraintAttrs",
+      "type": "object"
+    },
+    "ConstraintUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "constraint",
+          "default": "constraint",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/ConstraintAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "ConstraintUnit",
+      "type": "object"
+    },
+    "DecisionAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "decided_by_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decided By Role"
+        },
+        "alternatives_rejected": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternatives Rejected",
+          "type": "array"
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "title": "DecisionAttrs",
+      "type": "object"
+    },
+    "DecisionUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "decision",
+          "default": "decision",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/DecisionAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "DecisionUnit",
+      "type": "object"
+    },
+    "EntityMention": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_type": {
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "entity_type",
+        "name"
+      ],
+      "title": "EntityMention",
+      "type": "object"
+    },
+    "Facets": {
+      "additionalProperties": false,
+      "description": "Controlled tags (schemas/taxonomy.py). Filtering only — never an access boundary.",
+      "properties": {
+        "industry": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Industry",
+          "type": "array"
+        },
+        "process": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Process",
+          "type": "array"
+        },
+        "topic": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Topic",
+          "type": "array"
+        }
+      },
+      "title": "Facets",
+      "type": "object"
+    },
+    "FactAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "object"
+      ],
+      "title": "FactAttrs",
+      "type": "object"
+    },
+    "FactUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "fact",
+          "default": "fact",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/FactAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "FactUnit",
+      "type": "object"
+    },
+    "InsightAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "title": "Observation",
+          "type": "string"
+        },
+        "implication": {
+          "title": "Implication",
+          "type": "string"
+        },
+        "generality": {
+          "default": "single_case",
+          "enum": [
+            "single_case",
+            "cross_case"
+          ],
+          "title": "Generality",
+          "type": "string"
+        }
+      },
+      "required": [
+        "observation",
+        "implication"
+      ],
+      "title": "InsightAttrs",
+      "type": "object"
+    },
+    "InsightUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "insight",
+          "default": "insight",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/InsightAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "InsightUnit",
+      "type": "object"
+    },
+    "LessonAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "situation": {
+          "title": "Situation",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "positive",
+            "negative",
+            "mixed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "situation",
+        "outcome",
+        "recommendation"
+      ],
+      "title": "LessonAttrs",
+      "type": "object"
+    },
+    "LessonUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "lesson",
+          "default": "lesson",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/LessonAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "LessonUnit",
+      "type": "object"
+    },
+    "OpenQuestionAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "owner_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Role"
+        },
+        "blocking": {
+          "default": false,
+          "title": "Blocking",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "OpenQuestionAttrs",
+      "type": "object"
+    },
+    "OpenQuestionUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "open_question",
+          "default": "open_question",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/OpenQuestionAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "OpenQuestionUnit",
+      "type": "object"
+    },
+    "Origin": {
+      "enum": [
+        "extracted",
+        "synthesised",
+        "manual"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "PatternAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "problem": {
+          "title": "Problem",
+          "type": "string"
+        },
+        "solution": {
+          "title": "Solution",
+          "type": "string"
+        },
+        "when_to_use": {
+          "title": "When To Use",
+          "type": "string"
+        },
+        "when_not_to_use": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When Not To Use"
+        },
+        "steps": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "problem",
+        "solution",
+        "when_to_use"
+      ],
+      "title": "PatternAttrs",
+      "type": "object"
+    },
+    "PatternUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "pattern",
+          "default": "pattern",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/PatternAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "PatternUnit",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "reviewer",
+        "reviewed_at"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "RiskAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "title": "Risk",
+          "type": "string"
+        },
+        "likelihood": {
+          "default": "unknown",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "title": "Likelihood",
+          "type": "string"
+        },
+        "impact": {
+          "default": "unknown",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "title": "Impact",
+          "type": "string"
+        },
+        "mitigation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mitigation"
+        }
+      },
+      "required": [
+        "risk"
+      ],
+      "title": "RiskAttrs",
+      "type": "object"
+    },
+    "RiskUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "risk",
+          "default": "risk",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/RiskAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "RiskUnit",
+      "type": "object"
+    },
+    "RuleAttrs": {
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "title": "When",
+          "type": "string"
+        },
+        "then": {
+          "title": "Then",
+          "type": "string"
+        },
+        "kind": {
+          "default": "normative",
+          "enum": [
+            "normative",
+            "calculation",
+            "approval",
+            "security",
+            "data"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "exceptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exceptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "when",
+        "then"
+      ],
+      "title": "RuleAttrs",
+      "type": "object"
+    },
+    "RuleUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "description": "One self-contained sentence a colleague can read without the source.",
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Statement",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "extracted"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "candidate"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "supporting_unit_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supporting Unit Ids",
+          "type": "array"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "promoted_from": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source unit when this is a de-identified copy promoted into LIBRARY.",
+          "title": "Promoted From"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity",
+          "default": {
+            "as_of": null,
+            "valid_from": null,
+            "valid_to": null
+          }
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "extracted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model/prompt version or person",
+          "title": "Extracted By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "rule",
+          "default": "rule",
+          "title": "Type",
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/RuleAttrs"
+        }
+      },
+      "required": [
+        "statement",
+        "confidence",
+        "scope",
+        "attributes"
+      ],
+      "title": "RuleUnit",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "space_code": {
+          "description": "Exactly one knowledge space: COMPANY, LIBRARY or a client project code such as P-2026-001. Hard retrieval/access boundary.",
+          "title": "Space Code",
+          "type": "string"
+        },
+        "project_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Ref"
+        },
+        "client_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Ref"
+        },
+        "industry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Industry"
+        },
+        "process": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Process"
+        },
+        "facets": {
+          "$ref": "#/$defs/Facets",
+          "default": {
+            "industry": [],
+            "process": [],
+            "topic": []
+          }
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility",
+          "default": "internal"
+        }
+      },
+      "required": [
+        "space_code"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "published",
+        "deprecated",
+        "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "Validity": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "title": "Validity",
+      "type": "object"
+    },
+    "Visibility": {
+      "enum": [
+        "internal",
+        "confidential",
+        "public"
+      ],
+      "title": "Visibility",
+      "type": "string"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "assumption": "#/$defs/AssumptionUnit",
+      "constraint": "#/$defs/ConstraintUnit",
+      "decision": "#/$defs/DecisionUnit",
+      "fact": "#/$defs/FactUnit",
+      "insight": "#/$defs/InsightUnit",
+      "lesson": "#/$defs/LessonUnit",
+      "open_question": "#/$defs/OpenQuestionUnit",
+      "pattern": "#/$defs/PatternUnit",
+      "risk": "#/$defs/RiskUnit",
+      "rule": "#/$defs/RuleUnit"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FactUnit"
+    },
+    {
+      "$ref": "#/$defs/DecisionUnit"
+    },
+    {
+      "$ref": "#/$defs/ConstraintUnit"
+    },
+    {
+      "$ref": "#/$defs/RuleUnit"
+    },
+    {
+      "$ref": "#/$defs/InsightUnit"
+    },
+    {
+      "$ref": "#/$defs/LessonUnit"
+    },
+    {
+      "$ref": "#/$defs/RiskUnit"
+    },
+    {
+      "$ref": "#/$defs/AssumptionUnit"
+    },
+    {
+      "$ref": "#/$defs/OpenQuestionUnit"
+    },
+    {
+      "$ref": "#/$defs/PatternUnit"
+    }
+  ]
+}

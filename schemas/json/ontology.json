@@ -1,0 +1,167 @@
+{
+  "entity_types": {
+    "organisation": "A client, partner, supplier or vendor (role is an attribute, not a type).",
+    "industry": "Sector, e.g. strata management, wholesale distribution, lending.",
+    "project": "An INNOPRO engagement or internal build with a code such as 'case-w'.",
+    "process": "A business workflow, e.g. quote-to-order, expense approval, AGM preparation.",
+    "system": "Software/platform the client runs: Microsoft 365, Excel workbook, CRM, legacy portal.",
+    "technology": "Building block we use: PostgreSQL, pgvector, Azure Functions, Playwright, OCR model.",
+    "role": "Job role (never a named person): Finance Director, Property Manager, Underwriter.",
+    "document_type": "Kind of artefact: tax invoice, bank statement, order workbook, meeting minutes.",
+    "problem": "A recurring pain point: re-keying, unclear approvals, no API, manual reconciliation.",
+    "solution_pattern": "Reusable approach: 'model classifies, code computes', per-action POC gate.",
+    "deliverable": "What was handed over: portal, report template, runbook, automation.",
+    "metric": "A measure we track: cycle time, error rate, hours per week (values live in facts).",
+    "regulation": "External rule: NZ GST, privacy act, AML/CFT, body-corporate legislation."
+  },
+  "relation_types": {
+    "for_client": {
+      "from": [
+        "project"
+      ],
+      "to": [
+        "organisation"
+      ],
+      "description": "project delivered for a client"
+    },
+    "in_industry": {
+      "from": [
+        "organisation",
+        "project"
+      ],
+      "to": [
+        "industry"
+      ],
+      "description": "sector membership"
+    },
+    "addresses": {
+      "from": [
+        "deliverable",
+        "project",
+        "solution_pattern"
+      ],
+      "to": [
+        "problem"
+      ],
+      "description": "solves / targets a problem"
+    },
+    "uses_pattern": {
+      "from": [
+        "deliverable",
+        "project"
+      ],
+      "to": [
+        "solution_pattern"
+      ],
+      "description": "applies a reusable approach"
+    },
+    "uses_system": {
+      "from": [
+        "process",
+        "project"
+      ],
+      "to": [
+        "system"
+      ],
+      "description": "workflow depends on a client system"
+    },
+    "built_with": {
+      "from": [
+        "deliverable",
+        "project"
+      ],
+      "to": [
+        "technology"
+      ],
+      "description": "technology used"
+    },
+    "integrates_with": {
+      "from": [
+        "deliverable",
+        "system"
+      ],
+      "to": [
+        "system"
+      ],
+      "description": "data flows between systems"
+    },
+    "has_problem": {
+      "from": [
+        "organisation",
+        "process",
+        "system"
+      ],
+      "to": [
+        "problem"
+      ],
+      "description": "observed pain point"
+    },
+    "consumes": {
+      "from": [
+        "process"
+      ],
+      "to": [
+        "document_type"
+      ],
+      "description": "workflow input documents"
+    },
+    "produces": {
+      "from": [
+        "process",
+        "project"
+      ],
+      "to": [
+        "deliverable",
+        "document_type"
+      ],
+      "description": "output"
+    },
+    "performed_by": {
+      "from": [
+        "process"
+      ],
+      "to": [
+        "role"
+      ],
+      "description": "role responsible for a step"
+    },
+    "measured_by": {
+      "from": [
+        "process",
+        "project"
+      ],
+      "to": [
+        "metric"
+      ],
+      "description": "how success is measured"
+    },
+    "governed_by": {
+      "from": [
+        "process",
+        "project"
+      ],
+      "to": [
+        "regulation"
+      ],
+      "description": "regulatory constraint"
+    },
+    "part_of": {
+      "from": [
+        "deliverable",
+        "process"
+      ],
+      "to": [
+        "process",
+        "project"
+      ],
+      "description": "composition"
+    }
+  },
+  "unit_relations": {
+    "supports": "evidence for an insight / pattern",
+    "contradicts": "flagged by contradiction detection; must be resolved by a reviewer",
+    "supersedes": "newer version replaces older",
+    "derived_from": "unit synthesised from another unit",
+    "applies_to": "rule/constraint applies to an entity (unit -> entity)"
+  }
+}

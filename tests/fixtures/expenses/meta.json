@@ -1,0 +1,113 @@
+{
+  "me": {
+    "oid": "00000000-0000-0000-0000-00000000000b",
+    "name": "Partner B"
+  },
+  "categories": [
+    {
+      "key": "travel",
+      "label": "Travel",
+      "label_zh": "差旅交通"
+    },
+    {
+      "key": "accommodation",
+      "label": "Accommodation",
+      "label_zh": "住宿"
+    },
+    {
+      "key": "meals_entertainment",
+      "label": "Meals & entertainment",
+      "label_zh": "餐饮招待"
+    },
+    {
+      "key": "software_subscription",
+      "label": "Software & subscriptions",
+      "label_zh": "软件订阅"
+    },
+    {
+      "key": "hardware",
+      "label": "Hardware",
+      "label_zh": "硬件设备"
+    },
+    {
+      "key": "office_supplies",
+      "label": "Office supplies",
+      "label_zh": "办公用品"
+    },
+    {
+      "key": "telecom",
+      "label": "Phone & internet",
+      "label_zh": "通讯网络"
+    },
+    {
+      "key": "professional_services",
+      "label": "Professional services",
+      "label_zh": "专业服务"
+    },
+    {
+      "key": "training",
+      "label": "Training",
+      "label_zh": "培训"
+    },
+    {
+      "key": "marketing",
+      "label": "Marketing",
+      "label_zh": "市场推广"
+    },
+    {
+      "key": "vehicle_fuel",
+      "label": "Vehicle & fuel",
+      "label_zh": "车辆油费"
+    },
+    {
+      "key": "parking",
+      "label": "Parking",
+      "label_zh": "停车"
+    },
+    {
+      "key": "other",
+      "label": "Other",
+      "label_zh": "其他"
+    }
+  ],
+  "statuses": [
+    {
+      "key": "draft",
+      "label": "Draft",
+      "label_zh": "草稿"
+    },
+    {
+      "key": "submitted",
+      "label": "Awaiting approval",
+      "label_zh": "待审批"
+    },
+    {
+      "key": "approved",
+      "label": "Approved",
+      "label_zh": "已批准"
+    },
+    {
+      "key": "rejected",
+      "label": "Rejected",
+      "label_zh": "已驳回"
+    },
+    {
+      "key": "paid",
+      "label": "Paid",
+      "label_zh": "已付款"
+    },
+    {
+      "key": "discarded",
+      "label": "Discarded",
+      "label_zh": "已作废"
+    }
+  ],
+  "receipt_types": [
+    ".jpeg",
+    ".jpg",
+    ".pdf",
+    ".png",
+    ".webp"
+  ],
+  "max_receipt_mb": 10
+}

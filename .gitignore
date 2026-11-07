@@ -1,0 +1,13 @@
+# secrets and local state — never commit
+.secrets/
+*.env
+.env*
+*.pgpw
+infra/*.parameters.local.json
+
+# build / tooling
+__pycache__/
+*.pyc
+node_modules/
+.swa/
+infra/*.json.bak

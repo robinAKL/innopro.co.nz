@@ -1,0 +1,847 @@
+{
+  "_note": "Worked example for T-05. Sources: two internal case READMEs (anonymised as Client W / Client K). Pass-1 units are extracted from the source text; insight and pattern come from the synthesis step. All status=candidate. Each unit belongs to exactly one knowledge space (CLIENT-W, CLIENT-K, or LIBRARY for the de-identified cross-case synthesis).",
+  "documents": [
+    {
+      "document_id": "doc-case-w-readme",
+      "title": "Case W project README (internal)",
+      "sha256": "dd0bd418aba0d10a94a2c700acd5533443ea16507cd15d9ddcf291f91ed6cd96"
+    },
+    {
+      "document_id": "doc-case-k-readme",
+      "title": "Case K project README (internal)"
+    }
+  ],
+  "units": [
+    {
+      "id": "4be83bc5-06fc-5212-bbbb-bc4fa2ec82bf",
+      "type": "rule",
+      "statement": "Client W's pricing rules are extracted from the uploaded order workbook into private, versioned rule sets on the server.",
+      "confidence": 0.92,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L13",
+          "quote": "The server extracts private versioned workbook rules."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "system",
+          "name": "Excel order workbook",
+          "role": "source"
+        },
+        {
+          "entity_type": "process",
+          "name": "quote-to-order"
+        }
+      ],
+      "tags": [
+        "spreadsheet-to-system"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "an administrator uploads the order workbook",
+        "then": "the server extracts private, versioned workbook rules",
+        "kind": "data",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "b0f79ab2-736a-5ef8-af91-1fb07cf30f59",
+      "type": "constraint",
+      "statement": "In Client W's ordering portal customers cannot enter prices or discounts; pricing comes only from server-side rules.",
+      "confidence": 0.93,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L15",
+          "quote": "Customers cannot enter prices or discounts."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "role",
+          "name": "Wholesale customer"
+        },
+        {
+          "entity_type": "process",
+          "name": "quote-to-order"
+        }
+      ],
+      "tags": [],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "condition": "a customer configures an order in the portal",
+        "consequence": "price and discount fields are not editable by the customer",
+        "kind": "commercial"
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "a9c957cb-ed38-57e0-974b-80a5eaa187a7",
+      "type": "rule",
+      "statement": "For Client W, installation, GST and rounding are calculated by the server, not by the customer or the browser.",
+      "confidence": 0.94,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L15",
+          "quote": "The server calculates installation, GST and ROUNDUP."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "regulation",
+          "name": "NZ GST"
+        }
+      ],
+      "tags": [
+        "deterministic-calculation"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "an order is configured",
+        "then": "the server calculates installation, GST and ROUNDUP",
+        "kind": "calculation",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "8feefbf9-bfee-5fd7-9b54-89892b330850",
+      "type": "rule",
+      "statement": "Before invoicing, Client W's staff review documented adjustments, freeze the order and create a 60% deposit draft.",
+      "confidence": 0.9,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L15",
+          "quote": "Employees review documented adjustments, freeze the order and create a **60% deposit** draft."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "role",
+          "name": "Operations staff"
+        }
+      ],
+      "tags": [
+        "approval-gate"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "staff accept an order",
+        "then": "review documented adjustments, freeze the order, create a 60% deposit draft",
+        "kind": "approval",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "77829c74-efe3-5ff8-b374-88423ba561be",
+      "type": "decision",
+      "statement": "Client W's fulfilment is modelled as separate actions (manual receipt, supplier reference, transit, partial arrival, delivery) instead of one status field.",
+      "confidence": 0.8,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L15",
+          "quote": "Manual receipt, supplier reference, transit, partial arrival and delivery are separate actions."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "process",
+          "name": "order fulfilment"
+        }
+      ],
+      "tags": [],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "decision": "record each fulfilment event as its own action",
+        "rationale": null,
+        "decided_by_role": null,
+        "alternatives_rejected": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "2cee9953-7c1e-5522-9122-29cca073ff1f",
+      "type": "rule",
+      "statement": "Batch operations in Client W's system report a result per item and reuse idempotency keys when retried.",
+      "confidence": 0.92,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L15",
+          "quote": "Batch operations report each result and reuse idempotency keys on retry."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "technology",
+          "name": "idempotency keys"
+        }
+      ],
+      "tags": [
+        "reliability"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "a batch operation is retried",
+        "then": "reuse the same idempotency keys and report each item's result",
+        "kind": "data",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "c7f2ec37-760f-5826-80a8-f6b463444aac",
+      "type": "fact",
+      "statement": "Client W's production-information and job-sheet spreadsheets are generated from the frozen order, not from editable data.",
+      "confidence": 0.9,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L17",
+          "quote": "Production-information and job-sheet XLSX files come from the frozen order."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "deliverable",
+          "name": "job sheet"
+        }
+      ],
+      "tags": [],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "subject": "production-information and job-sheet XLSX files",
+        "predicate": "are generated from",
+        "object": "the frozen order"
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "e23e13bf-7370-51bf-868e-4a0cb0b0b2f7",
+      "type": "rule",
+      "statement": "In Client W's workflow, sending a document and confirming payment are separate steps.",
+      "confidence": 0.88,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L17",
+          "quote": "Sending and payment confirmation are separate."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [],
+      "tags": [
+        "approval-gate"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "an invoice or deposit request is sent",
+        "then": "payment confirmation is recorded as a separate action",
+        "kind": "approval",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "5002269f-9f2f-58b6-a179-d1d99eb2a945",
+      "type": "constraint",
+      "statement": "Client W's real workbooks, price matrices, customer data and credentials must stay out of the public code repository.",
+      "confidence": 0.95,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L19",
+          "quote": "Real workbooks, private price matrices, extracted customer data and credentials are not committed to this public repository."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "regulation",
+          "name": "privacy"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "condition": "the code repository is public",
+        "consequence": "real workbooks, price matrices, customer data and credentials are kept private",
+        "kind": "data"
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "d2f5e169-b51b-5b59-ac47-bad0ade152be",
+      "type": "rule",
+      "statement": "If a pricing rule is missing or invalid, Client W's system refuses to price instead of guessing.",
+      "confidence": 0.93,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L19",
+          "quote": "Missing/invalid rules block pricing."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [],
+      "tags": [
+        "fail-closed"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "a required pricing rule is missing or invalid",
+        "then": "block pricing",
+        "kind": "calculation",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "69ca1799-bd05-559e-8b59-59f9c056114d",
+      "type": "open_question",
+      "statement": "Client W still has to define business rules for supplier layout, monthly rebate tiers, partial-arrival billing, refunds/corrections and the final invoice format.",
+      "confidence": 0.95,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L19",
+          "quote": "Formal supplier layout, monthly rebate tiers, partial-arrival billing, refunds/corrections and final invoice format still require business rules."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [],
+      "tags": [],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "question": "What are the business rules for supplier layout, rebate tiers, partial-arrival billing, refunds/corrections and the final invoice format?",
+        "owner_role": "Client operations owner",
+        "blocking": true
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "b5bdacf3-beb6-5c17-8eac-8838c3722502",
+      "type": "open_question",
+      "statement": "For Client W it is unconfirmed whether two inactive payment/quotation issuers are factory suppliers.",
+      "confidence": 0.9,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L32",
+          "quote": "Two payment/quotation issuers are inactive candidates whose role as factory suppliers is unconfirmed."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "organisation",
+          "name": "supplier candidates"
+        }
+      ],
+      "tags": [],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "question": "Are the two inactive payment/quotation issuers factory suppliers?",
+        "owner_role": "Client operations owner",
+        "blocking": false
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "4eb01d6e-93fb-556d-910d-391384e6a2ca",
+      "type": "fact",
+      "statement": "Client W's dashboard figures are labelled as examples, not real business results.",
+      "confidence": 0.9,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-w-readme",
+          "document_version": 1,
+          "locator": "L19",
+          "quote": "Dashboard figures are labelled examples."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-W",
+        "project_ref": "case-w",
+        "client_ref": "Client W",
+        "industry": "window furnishings wholesale",
+        "process": "quote-to-order",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "wholesale_distribution"
+          ],
+          "process": [
+            "quote_to_order"
+          ]
+        }
+      },
+      "entities": [],
+      "tags": [
+        "honest-demo"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "subject": "dashboard figures",
+        "predicate": "are labelled as",
+        "object": "examples"
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "c72219ec-9501-5a34-8195-9e7c6df1bbd7",
+      "type": "rule",
+      "statement": "In Client K's assessment pipeline the AI model only classifies transactions; it never computes totals.",
+      "confidence": 0.97,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-k-readme",
+          "document_version": 1,
+          "locator": "L30",
+          "quote": "The model classifies. It never computes totals."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-K",
+        "project_ref": "case-k",
+        "client_ref": "Client K",
+        "industry": "lending assessment",
+        "process": "statement-to-servicing-report",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "finance_lending"
+          ],
+          "process": [
+            "document_processing"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "technology",
+          "name": "LLM classifier"
+        },
+        {
+          "entity_type": "document_type",
+          "name": "bank statement"
+        }
+      ],
+      "tags": [
+        "deterministic-calculation"
+      ],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "when": "statement transactions need categorising",
+        "then": "the model returns labels only; totals are computed by code",
+        "kind": "calculation",
+        "exceptions": []
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "ab84937f-ab2d-58ba-89f2-70c00dc3a36c",
+      "type": "fact",
+      "statement": "Every figure in Client K's report is produced by tested code, and the model's output is schema-validated JSON labels.",
+      "confidence": 0.95,
+      "origin": "extracted",
+      "status": "candidate",
+      "citations": [
+        {
+          "document_id": "doc-case-k-readme",
+          "document_version": 1,
+          "locator": "L40",
+          "quote": "Every number an underwriter reads was produced by Python and covered by a test. The model's output is JSON labels, validated against a schema."
+        }
+      ],
+      "scope": {
+        "space_code": "CLIENT-K",
+        "project_ref": "case-k",
+        "client_ref": "Client K",
+        "industry": "lending assessment",
+        "process": "statement-to-servicing-report",
+        "visibility": "internal",
+        "facets": {
+          "industry": [
+            "finance_lending"
+          ],
+          "process": [
+            "document_processing"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "role",
+          "name": "Underwriter"
+        }
+      ],
+      "tags": [],
+      "extracted_by": "gpt-4.1-mini@kx-v1 (worked example, hand-run by Claude)",
+      "attributes": {
+        "subject": "every reported number",
+        "predicate": "is produced by",
+        "object": "tested Python code"
+      },
+      "validity": {
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "id": "0f52a9cd-e48d-539b-825d-307f5e5eb7ae",
+      "type": "insight",
+      "origin": "synthesised",
+      "status": "candidate",
+      "confidence": 0.85,
+      "statement": "Across two unrelated projects, trust came from keeping every money figure in deterministic, tested code while AI or users only supplied labels and choices.",
+      "attributes": {
+        "observation": "Both a wholesale ordering system and a lending assessment pipeline keep calculations server-side and let AI/customers only classify or choose.",
+        "implication": "INNOPRO proposals should promise AI for interpretation and code for numbers; this is a selling point for finance-adjacent clients.",
+        "generality": "cross_case"
+      },
+      "citations": [],
+      "supporting_unit_ids": [
+        "a9c957cb-ed38-57e0-974b-80a5eaa187a7",
+        "b0f79ab2-736a-5ef8-af91-1fb07cf30f59",
+        "c72219ec-9501-5a34-8195-9e7c6df1bbd7",
+        "ab84937f-ab2d-58ba-89f2-70c00dc3a36c"
+      ],
+      "scope": {
+        "space_code": "LIBRARY",
+        "visibility": "internal",
+        "facets": {
+          "topic": [
+            "ai_automation",
+            "data_quality"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "solution_pattern",
+          "name": "model classifies, code computes"
+        }
+      ],
+      "tags": [
+        "cross-case",
+        "deterministic-calculation"
+      ],
+      "extracted_by": "synthesis@kx-v1 (worked example)",
+      "validity": {}
+    },
+    {
+      "id": "325ddeb1-531c-5e34-805b-5e90ea7673c7",
+      "type": "pattern",
+      "origin": "synthesised",
+      "status": "candidate",
+      "confidence": 0.8,
+      "statement": "Pattern 'AI labels, code computes': let models and users classify or choose, compute every amount in tested code, and refuse to compute when a rule is missing.",
+      "attributes": {
+        "name": "AI labels, code computes",
+        "problem": "LLMs and free-text inputs are unreliable for arithmetic and pricing, which destroys trust in reports and quotes.",
+        "solution": "Restrict AI/user input to labels and choices validated against a schema; compute totals, tax and rounding in tested code; fail closed when rules are missing.",
+        "when_to_use": "Quotes, invoices, assessments, expense claims or any output where a number is relied on.",
+        "when_not_to_use": "Exploratory analysis where approximate answers are acceptable and clearly labelled.",
+        "steps": [
+          "Define the label schema",
+          "Encode calculation rules as versioned code/data",
+          "Validate model output against the schema",
+          "Block when a rule is missing",
+          "Test every calculation path",
+          "Show source and rule version next to each number"
+        ]
+      },
+      "citations": [],
+      "supporting_unit_ids": [
+        "a9c957cb-ed38-57e0-974b-80a5eaa187a7",
+        "d2f5e169-b51b-5b59-ac47-bad0ade152be",
+        "c72219ec-9501-5a34-8195-9e7c6df1bbd7"
+      ],
+      "scope": {
+        "space_code": "LIBRARY",
+        "visibility": "internal",
+        "facets": {
+          "topic": [
+            "ai_automation",
+            "data_quality"
+          ]
+        }
+      },
+      "entities": [
+        {
+          "entity_type": "solution_pattern",
+          "name": "AI labels, code computes"
+        }
+      ],
+      "tags": [
+        "playbook"
+      ],
+      "extracted_by": "synthesis@kx-v1 (worked example)",
+      "validity": {}
+    }
+  ]
+}

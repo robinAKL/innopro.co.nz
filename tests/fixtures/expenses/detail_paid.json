@@ -1,0 +1,103 @@
+{
+  "id": "ae02acb7-184a-468a-86c9-4e7a123728ce",
+  "ref": "E-2026-0001",
+  "submitter": "00000000-0000-0000-0000-00000000000a",
+  "status": "paid",
+  "merchant": "Warehouse Stationery",
+  "description": "Printer paper and toner",
+  "expense_date": "2026-09-27",
+  "category": "office_supplies",
+  "currency": "NZD",
+  "amount": "86.25",
+  "amount_nzd": "86.25",
+  "gst_amount": "11.25",
+  "payment_method": "Visa ****1234",
+  "notes": null,
+  "receipt_name": null,
+  "receipt_mime": null,
+  "extraction": null,
+  "approver": "00000000-0000-0000-0000-00000000000b",
+  "decided_at": "2026-11-06T01:23:06.588486+00:00",
+  "reject_reason": null,
+  "paid_by": "00000000-0000-0000-0000-00000000000b",
+  "paid_at": "2026-11-06T01:23:06.588486+00:00",
+  "paid_reference": "ANZ transfer",
+  "submitted_at": "2026-11-06T01:23:06.588486+00:00",
+  "created_at": "2026-11-06T01:23:06.588486+00:00",
+  "updated_at": "2026-11-06T01:23:06.588486+00:00",
+  "submitter_name": "Partner A",
+  "approver_name": "Partner B",
+  "paid_by_name": "Partner B",
+  "has_receipt": false,
+  "status_label": "Paid",
+  "status_label_zh": "已付款",
+  "category_label": "Office supplies",
+  "category_label_zh": "办公用品",
+  "mine": false,
+  "can": {
+    "submit": false,
+    "withdraw": false,
+    "discard": false,
+    "approve": false,
+    "reject": false,
+    "paid": false,
+    "edit": false
+  },
+  "checks": [
+    {
+      "code": "gst",
+      "level": "ok",
+      "message": "GST 11.25 matches 3/23 of total."
+    },
+    {
+      "code": "tsi",
+      "level": "ok",
+      "message": "[<=200] Expected record details present. Record-keeping prompt based on Inland Revenue IR320 taxable-supply-information tiers; not tax advice — the accountant confirms GST claims."
+    },
+    {
+      "code": "receipt",
+      "level": "warn",
+      "message": "No receipt attached."
+    }
+  ],
+  "submit_blockers": [],
+  "duplicates": [],
+  "events": [
+    {
+      "action": "created",
+      "from_status": null,
+      "to_status": "draft",
+      "note": "fixture",
+      "at": "2026-11-06T01:23:06.588486+00:00",
+      "actor": "00000000-0000-0000-0000-00000000000a",
+      "actor_name": "Partner A"
+    },
+    {
+      "action": "submit",
+      "from_status": "draft",
+      "to_status": "submitted",
+      "note": null,
+      "at": "2026-11-06T01:23:06.588486+00:00",
+      "actor": "00000000-0000-0000-0000-00000000000a",
+      "actor_name": "Partner A"
+    },
+    {
+      "action": "approve",
+      "from_status": "submitted",
+      "to_status": "approved",
+      "note": null,
+      "at": "2026-11-06T01:23:06.588486+00:00",
+      "actor": "00000000-0000-0000-0000-00000000000b",
+      "actor_name": "Partner B"
+    },
+    {
+      "action": "paid",
+      "from_status": "approved",
+      "to_status": "paid",
+      "note": "ANZ transfer",
+      "at": "2026-11-06T01:23:06.588486+00:00",
+      "actor": "00000000-0000-0000-0000-00000000000b",
+      "actor_name": "Partner B"
+    }
+  ]
+}

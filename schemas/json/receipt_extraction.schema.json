@@ -1,0 +1,293 @@
+{
+  "$defs": {
+    "DocumentKind": {
+      "enum": [
+        "tax_invoice",
+        "receipt",
+        "screenshot",
+        "bank_line",
+        "other"
+      ],
+      "title": "DocumentKind",
+      "type": "string"
+    },
+    "LineItem": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "LineItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exactly what the extractor returns. Every field is optional except kind; confidence per field.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/DocumentKind"
+    },
+    "merchant_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Merchant Name"
+    },
+    "merchant_gst_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Merchant Gst Number"
+    },
+    "invoice_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Invoice Number"
+    },
+    "issue_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issue Date"
+    },
+    "currency": {
+      "default": "NZD",
+      "maxLength": 3,
+      "minLength": 3,
+      "title": "Currency",
+      "type": "string"
+    },
+    "total_amount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Amount paid, as printed (GST-inclusive in NZ).",
+      "title": "Total Amount"
+    },
+    "gst_amount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "GST as printed; null if not shown.",
+      "title": "Gst Amount"
+    },
+    "amount_excl_gst": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "GST-exclusive amount, only if printed.",
+      "title": "Amount Excl Gst"
+    },
+    "gst_inclusive_statement": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "True if the document says prices include GST (e.g. 'incl. GST'). Informational only.",
+      "title": "Gst Inclusive Statement"
+    },
+    "gst_standard_rate_all_items_statement": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "True only if the document states GST is included AND charged at the standard rate on all listed goods/services (the full IR320 payment-information option 1 statement).",
+      "title": "Gst Standard Rate All Items Statement"
+    },
+    "recipient_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recipient Name"
+    },
+    "recipient_identifier": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Buyer identifier as printed: address, phone, email, NZBN, trading name or website.",
+      "title": "Recipient Identifier"
+    },
+    "payment_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Payment Method"
+    },
+    "line_items": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LineItem"
+      },
+      "title": "Line Items",
+      "type": "array"
+    },
+    "suggested_category": {
+      "anyOf": [
+        {
+          "enum": [
+            "travel",
+            "accommodation",
+            "meals_entertainment",
+            "software_subscription",
+            "hardware",
+            "office_supplies",
+            "telecom",
+            "professional_services",
+            "training",
+            "marketing",
+            "vehicle_fuel",
+            "parking",
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Suggested Category"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "field_confidence": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Field Confidence",
+      "type": "object"
+    }
+  },
+  "required": [
+    "kind"
+  ],
+  "title": "ReceiptExtraction",
+  "type": "object"
+}

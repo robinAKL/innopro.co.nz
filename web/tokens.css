@@ -1,0 +1,68 @@
+/* Compatibility layer for /admin (T-01).
+   The single source of truth is /assets/brand/tokens.css (T-02 design system).
+   This file only maps the variable names used by admin.css / base.css onto
+   brand tokens, so /admin and the website render from the same palette, type
+   and motion. Do not add raw colours here — add them to the brand tokens. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&display=swap');
+@import url('/assets/brand/tokens.css');
+
+:root {
+  color-scheme: light dark;
+
+  /* surfaces & text */
+  --color-black: var(--ink-950);
+  --color-black-2: var(--ink-900);
+  --color-black-3: var(--ink-850);
+  --color-cream: var(--champagne-100);
+  --color-champagne: var(--champagne-200);
+  --color-white: var(--light-surface);
+  --color-ink: var(--light-text);
+  --color-ink-soft: var(--light-text-muted);
+  --color-muted-dark: var(--color-text-muted);
+  --color-muted-light: var(--light-text-subtle);
+
+  /* gold */
+  --color-gold: var(--gold-500);
+  --color-gold-light: var(--gold-300);
+  --gradient-gold: var(--gold-gradient);
+  --color-focus: var(--color-ring);
+
+  /* lines */
+  --color-line-dark: rgb(214 181 116 / 34%);
+  --color-line-light: rgb(20 20 20 / 19%);
+  --color-backdrop: rgb(11 11 12 / 65%);
+
+  /* status on light admin surfaces */
+  --color-success: var(--light-success);
+  --color-success-soft: rgb(70 107 78 / 11%);
+  --color-success-strong-soft: rgb(70 107 78 / 17%);
+  --color-warning: var(--light-warning);
+  --color-error: var(--light-danger);
+  --color-error-soft: rgb(165 67 54 / 9%);
+  --color-error-border: rgb(165 67 54 / 36%);
+  --color-error-hover: rgb(165 67 54 / 8%);
+
+  /* type */
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  /* admin density (tighter than marketing scale, per design-system.md) */
+  --space-1: 0.35rem;
+  --space-2: 0.6rem;
+  --space-3: 0.9rem;
+  --space-4: 1.25rem;
+  --space-5: 1.75rem;
+  --space-6: 2.5rem;
+  --space-7: 3.75rem;
+  --space-8: 5.5rem;
+
+  /* shape & motion */
+  --radius-small: var(--radius-sm);
+  --radius-medium: var(--radius-md);
+  --radius-large: var(--radius-lg);
+  --rule-hair: 1px;
+  --dur-micro: var(--dur-fast);
+  --dur-short: var(--dur-base);
+  --shadow-soft: 0 18px 44px rgb(0 0 0 / 18%);
+}

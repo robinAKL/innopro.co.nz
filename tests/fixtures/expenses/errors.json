@@ -1,0 +1,38 @@
+{
+  "approve_own_claim": {
+    "status": 403,
+    "body": {
+      "detail": "you cannot approve, reject or mark paid your own claim"
+    }
+  },
+  "reject_without_reason": {
+    "status": 422,
+    "body": {
+      "detail": "a reason is required to reject a claim"
+    }
+  },
+  "submit_incomplete": {
+    "status": 422,
+    "body": {
+      "detail": "cannot submit yet: missing merchant; missing amount in NZD"
+    }
+  },
+  "wrong_state": {
+    "status": 409,
+    "body": {
+      "detail": "cannot approve a claim that is draft"
+    }
+  },
+  "receipt_type": {
+    "status": 415,
+    "body": {
+      "detail": "receipts can be JPG, PNG, WebP or PDF"
+    }
+  },
+  "signed_out": {
+    "status": 401,
+    "body": {
+      "detail": "sign-in required"
+    }
+  }
+}

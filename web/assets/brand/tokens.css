@@ -1,0 +1,123 @@
+/* ==========================================================================
+   INNOPRO Design Tokens — single source of truth for the website and /admin
+   Derived from the INNOPRO business card: matte black + brushed gold +
+   champagne. Direction validated with ui-ux-pro-max ("Luxury/Premium Brand"
+   palette, "Trust & Authority + Conversion" pattern, "Premium Sans" type).
+   Components must use semantic tokens (--color-*), never raw hex.
+   ========================================================================== */
+
+/* DM Sans is loaded by each page's <link> (website) or by /tokens.css (admin), not imported here:
+   an @import here sits at the end of a chain of stylesheets that all block first paint. */
+
+:root {
+  /* ---- Brand primitives ------------------------------------------------ */
+  --ink-950: #0b0b0c;   /* card black */
+  --ink-900: #111113;
+  --ink-850: #17171a;
+  --ink-800: #1e1e22;
+  --ink-700: #2a2a2f;
+  --ink-600: #3a3a40;
+  --ink-400: #8a8780;
+  --ink-300: #b3afa6;
+  --ink-200: #d9d4c9;
+
+  --gold-700: #8a6a2c;
+  --gold-600: #a7813d;
+  --gold-500: #c29b55;  /* brand gold (mid) */
+  --gold-400: #d6b574;
+  --gold-300: #e6cd96;  /* highlight */
+  --gold-gradient: linear-gradient(135deg, #a7813d 0%, #d6b574 45%, #e9d3a0 60%, #b8914a 100%);
+
+  --champagne-100: #f7f0e1;
+  --champagne-200: #efe2c6;
+  --champagne-300: #e3d0a6;
+
+  /* ---- Semantic: dark surface (default) ------------------------------- */
+  --color-bg: var(--ink-950);
+  --color-bg-raised: var(--ink-900);
+  --color-surface: var(--ink-850);
+  --color-surface-2: var(--ink-800);
+  --color-border: #2c2b2e;
+  --color-border-strong: #45423d;
+  --color-text: #f2eee6;          /* 17.0:1 on ink-950 */
+  --color-text-muted: #b3afa6;    /*  9.0:1 on ink-950 */
+  --color-text-subtle: #8f8b84;   /*  5.8:1 on ink-950, 5.3:1 on surface */
+  --color-accent: var(--gold-400);/* 10.0:1 on ink-950 — safe for text */
+  --color-accent-strong: var(--gold-300);
+  --color-on-accent: var(--ink-950);
+  --color-ring: var(--gold-300);
+
+  /* ---- Semantic: champagne surface (use .surface-light) -------------- */
+  --light-bg: var(--champagne-100);
+  --light-surface: #fffaf0;
+  --light-border: #dccaa3;
+  --light-text: #141414;          /* 16.2:1 on champagne-100 */
+  --light-text-muted: #4a4640;    /*  8.3:1 on champagne-100 */
+  --light-accent: #7a5c22;        /*  5.5:1 on champagne-100 — gold-as-text on light */
+
+  /* ---- Status (admin) -------------------------------------------------- */
+  --color-success: #6fbf8e;
+  --color-warning: #e2b553;
+  --color-danger: #e5786d;
+  --color-info: #7fb0d9;
+  --color-success-bg: rgba(111, 191, 142, .12);
+  --color-warning-bg: rgba(226, 181, 83, .12);
+  --color-danger-bg: rgba(229, 120, 109, .12);
+  --color-info-bg: rgba(127, 176, 217, .12);
+  /* status as text on champagne/light surfaces (all ≥ 5.3:1 on champagne-100) */
+  --light-success: #466b4e;
+  --light-warning: #835815;
+  --light-danger: #a54336;
+  --light-text-subtle: #6b6253;   /* 5.3:1 on champagne-100 */
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem);
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --tracking-eyebrow: .22em;   /* card: "BUSINESS & TECHNOLOGY CONSULTING" */
+  --tracking-wordmark: .04em;
+
+  /* ---- Space (spacious marketing scale; admin may use --space-1..6) ---- */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* ---- Shape & depth --------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-gold: 0 10px 30px -10px rgba(194, 155, 85, .45);
+
+  /* ---- Motion (subtle; ui-ux-pro-max motion dial 3) -------------------- */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-reveal: 380ms;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-reveal: 0ms; }
+}
