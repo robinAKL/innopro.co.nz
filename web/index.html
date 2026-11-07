@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/home/home.css?v=0.8.9">
+  <link rel="stylesheet" href="assets/css/home/home.css?v=0.9.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,8 +49,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Meet Super Agent, your in‑house AI team.</h1>
-          <p class="lead">Connected to your staff, systems and channels, on your own servers.</p>
+          <h1 id="hero-title">Your digital team, working inside your business.</h1>
+          <p class="lead">Give Super Agent an instruction. It follows your strategy and knowledge, works across your tools, and brings the result back for your approval.</p>
           <div class="actions">
             <a class="btn" href="contact.html">Book a discovery call</a>
             <a class="btn btn--quiet" href="#super-agent">What it takes on</a>
@@ -58,49 +58,33 @@
         </div>
 
         <figure class="agent-figure" aria-labelledby="agent-visual-caption">
-          <div class="agent-stage" role="img" aria-label="Conceptual flow: approved business knowledge enters a local Super Agent, a staff member reviews its draft, and approved actions connect to business systems.">
-            <svg class="agent-wires" viewBox="0 0 720 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <defs>
-                <radialGradient id="coreAura"><stop offset="0" stop-color="#d6b574" stop-opacity=".22"/><stop offset="1" stop-color="#d6b574" stop-opacity="0"/></radialGradient>
-                <linearGradient id="wireGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b6742" stop-opacity=".15"/><stop offset=".5" stop-color="#e5c77f"/><stop offset="1" stop-color="#7b6742" stop-opacity=".2"/></linearGradient>
-              </defs>
-              <ellipse class="agent-orbit agent-orbit--outer" cx="365" cy="250" rx="212" ry="178"/>
-              <ellipse class="agent-orbit agent-orbit--inner" cx="365" cy="250" rx="160" ry="138" transform="rotate(-28 365 250)"/>
-              <circle class="agent-aura" cx="365" cy="250" r="172" fill="url(#coreAura)"/>
-              <path class="agent-wire" d="M176 165 C235 165 245 206 292 219"/>
-              <path class="agent-wire agent-wire--bright" d="M437 288 C485 308 487 359 535 370"/>
-              <path class="agent-wire agent-wire--out" d="M616 405 C648 423 667 428 690 428"/>
-              <path class="agent-pulse" d="M176 165 C235 165 245 206 292 219"/>
-              <path class="agent-pulse agent-pulse--second" d="M437 288 C485 308 487 359 535 370"/>
-              <g class="agent-neural" fill="none" stroke="url(#wireGold)" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M337 216 C321 198 330 178 346 176 C353 158 382 161 388 181 C407 184 411 207 396 219 C408 236 397 253 382 256 C375 272 352 272 345 255 C326 249 322 231 337 216Z"/>
-                <path d="M358 178 C350 195 356 202 365 209 C353 219 355 236 365 253 M388 182 C380 192 382 201 371 211 C384 220 379 238 382 254 M334 211 C345 213 352 211 365 209 C371 201 378 198 388 196 M333 231 C346 228 355 231 365 239 C373 232 384 231 398 235"/>
-                <circle cx="346" cy="178" r="3"/><circle cx="387" cy="182" r="3"/><circle cx="330" cy="211" r="3"/><circle cx="400" cy="235" r="3"/><circle cx="365" cy="209" r="4"/><circle cx="365" cy="239" r="3"/><circle cx="344" cy="255" r="3"/><circle cx="382" cy="254" r="3"/>
-              </g>
-              <circle class="agent-spark" cx="222" cy="168" r="3"/><circle class="agent-spark agent-spark--b" cx="475" cy="306" r="3"/>
-            </svg>
-            <span class="agent-network-tag">ON YOUR PREMISES <i></i> LOCAL MODEL</span>
-            <div class="agent-card agent-card--knowledge">
-              <span class="agent-card-kicker">BUSINESS CONTEXT</span>
-              <strong>Knowledge you approve</strong>
-              <span class="agent-source"><i></i> Products &amp; pricing</span>
-              <span class="agent-source"><i></i> Procedures &amp; past work</span>
+          <div class="agent-stage" role="img" aria-label="Conceptual workflow: a staff member asks Super Agent to handle today's quote requests. Super Agent checks company policy and knowledge, coordinates four specialist digital employees, uses email, CRM, order and customer channels, then returns the prepared work for staff approval.">
+            <div class="workflow-instruction">
+              <span class="workflow-person" aria-hidden="true">Y</span>
+              <span><small>YOUR TEAM</small><strong>Reply to today's quote requests</strong></span>
             </div>
-            <div class="agent-core-card">
-              <span class="core-index">01 <span>INTELLIGENCE</span></span>
-              <div class="core-emblem" aria-hidden="true"><span class="core-emblem-ring"></span><span class="core-emblem-ring core-emblem-ring--two"></span><span class="core-emblem-node"></span></div>
-              <strong>Super Agent</strong>
-              <span class="core-caption">Local reasoning. Business context.</span>
+            <div class="workflow-agent">
+              <span class="agent-avatar" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="agent-intro"><small>COORDINATING THE WORK</small><strong>Super Agent</strong></span>
+              <span class="agent-status"><i></i> Planning</span>
+              <div class="agent-libraries" aria-label="Company guidance used by Super Agent">
+                <span><b aria-hidden="true">▤</b> Strategy &amp; policies</span>
+                <span><b aria-hidden="true">⌕</b> Company knowledge</span>
+              </div>
+              <div class="workflow-plan" aria-label="Super Agent work plan: read policy, assign roles, draft work">
+                <span class="is-current"><b>01</b> Read policy</span><span><b>02</b> Assign roles</span><span><b>03</b> Draft work</span>
+              </div>
             </div>
-            <div class="agent-card agent-card--review">
-              <span class="agent-card-kicker">PEOPLE IN CONTROL</span>
-              <strong>Review before action</strong>
-              <span class="review-sample"><span>Quote response</span><b>READY TO REVIEW</b></span>
-              <span class="review-approval"><i></i> Staff approval required</span>
+            <div class="workflow-team" aria-label="Specialist digital employees">
+              <article class="specialist specialist--sales"><span class="specialist-icon" aria-hidden="true">S</span><span><small>SALES</small><strong>Prepare a quote</strong></span></article>
+              <article class="specialist specialist--service"><span class="specialist-icon" aria-hidden="true">C</span><span><small>CUSTOMER SERVICE</small><strong>Draft a reply</strong></span></article>
+              <article class="specialist specialist--orders"><span class="specialist-icon" aria-hidden="true">O</span><span><small>ORDERS &amp; DELIVERY</small><strong>Check order status</strong></span></article>
+              <article class="specialist specialist--finance"><span class="specialist-icon" aria-hidden="true">F</span><span><small>ADMIN &amp; FINANCE</small><strong>Prepare invoice notes</strong></span></article>
             </div>
-            <div class="agent-systems"><span class="systems-arrow">↗</span><span>Email&nbsp; · &nbsp;Orders&nbsp; · &nbsp;Systems</span></div>
+            <div class="workflow-tools"><small>WORKS THROUGH YOUR TOOLS</small><div><span>Email</span><span>CRM</span><span>Orders / ERP</span><span>Web &amp; social</span><span>Phone</span></div></div>
+            <div class="workflow-approval"><span class="approval-check" aria-hidden="true">✓</span><span><small>BACK TO YOUR TEAM</small><strong>Ready for your approval</strong></span><span class="approval-arrow" aria-hidden="true">↗</span></div>
           </div>
-          <figcaption id="agent-visual-caption">Conceptual flow: Super Agent uses approved business knowledge on your own server. Staff review drafts before actions reach connected systems.</figcaption>
+          <figcaption id="agent-visual-caption">Conceptual example: a staff instruction guides Super Agent and four specialist roles, informed by company policy and knowledge, through connected tools. Prepared actions return to staff for approval.</figcaption>
         </figure>
       </div>
     </section>
@@ -108,14 +92,32 @@
     <section class="work" id="super-agent" aria-labelledby="agent-title">
       <div class="container work-grid">
         <div class="work-head reveal">
-          <h2 id="agent-title">Eight jobs, from lead to delivery.</h2>
-          <p class="lead">Drafted from your own knowledge and systems.</p>
+          <span class="section-kicker">What a Super Agent can do</span>
+          <h2 id="agent-title">One digital team for the work that keeps a small business running.</h2>
+          <p class="lead">From the first inquiry to the delivered order, Super Agent drafts and prepares the routine work in each step, using your own knowledge and systems. Your people stay the decision-makers.</p>
         </div>
         <ol class="work-rows">
-          <li class="reveal"><h3>Win customers</h3><ul class="jobs"><li>Finding leads</li><li>Converting inquiries</li></ul></li>
-          <li class="reveal"><h3>Run the day</h3><ul class="jobs"><li>Email replies</li><li>Workflows</li><li>Admin</li></ul></li>
-          <li class="reveal"><h3>Supply and delivery</h3><ul class="jobs"><li>Ordering</li><li>Purchasing</li><li>Delivery tracking</li></ul></li>
+          <li class="reveal"><h3>Win customers</h3><ul class="jobs">
+            <li><strong>Finding leads</strong><span>Researches prospects from the sources you choose and drafts first-contact messages for review.</span></li>
+            <li><strong>Converting inquiries</strong><span>Answers inquiries from your product and price knowledge, drafts quotes and follow-ups, and keeps customer records current.</span></li>
+          </ul></li>
+          <li class="reveal"><h3>Run the day</h3><ul class="jobs">
+            <li><strong>Email replies</strong><span>Sorts the inbox, drafts replies in your tone from past correspondence, and flags what needs a person.</span></li>
+            <li><strong>Workflows</strong><span>Moves each job to the next step, chases missing information and keeps every case traceable.</span></li>
+            <li><strong>Admin</strong><span>Prepares documents, records and routine reports from your templates and systems.</span></li>
+          </ul></li>
+          <li class="reveal"><h3>Supply &amp; delivery</h3><ul class="jobs">
+            <li><strong>Ordering</strong><span>Turns customer orders into entries in your order system and checks them against stock and pricing.</span></li>
+            <li><strong>Purchasing</strong><span>Drafts purchase orders from your reorder rules and supplier terms, ready for approval.</span></li>
+            <li><strong>Delivery tracking</strong><span>Checks courier status, updates records and drafts a customer update when a parcel is delayed.</span></li>
+          </ul></li>
         </ol>
+        <ul class="work-principles">
+          <li><strong>Your servers, your network</strong><span>We supply and set up the hardware and a local model on your premises. Your data never leaves your network.</span></li>
+          <li><strong>Works from your knowledge</strong><span>Product sheets, price lists, procedures and past correspondence you approve, and nothing else.</span></li>
+          <li><strong>People approve</strong><span>It drafts, checks and prepares; your staff decide what gets sent, ordered or changed.</span></li>
+        </ul>
+        <p class="work-link"><a class="text-link" href="services.html#agent">How a Super Agent project works <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
 
@@ -167,16 +169,62 @@
     <section class="consult" id="services" aria-labelledby="svc-title">
       <div class="container consult-grid">
         <div class="consult-head reveal">
+          <span class="section-kicker">Business &amp; Technology Consulting</span>
           <h2 id="svc-title">From business problem to working system.</h2>
-          <p class="lead">Discover, design, build, embed. Your team reviews each stage.</p>
+          <p class="lead">Alongside Super Agent, we map where work gets stuck, choose the changes with the clearest value, then build or connect what the team needs to make them stick.</p>
         </div>
+        <figure class="flow-compare reveal" aria-labelledby="flow-compare-caption">
+          <div class="flow flow--before"><span class="flow-label">Before</span>
+            <ol class="flow-steps"><li>Email inquiry</li><li>Spreadsheet</li><li>Re-keyed into CRM</li><li>Quote by hand</li></ol>
+            <p class="flow-note">Copied by hand at every step</p>
+          </div>
+          <div class="flow flow--after"><span class="flow-label">After</span>
+            <ol class="flow-steps"><li>Inquiry form</li><li>One connected record</li><li>Quote &amp; approval</li></ol>
+            <p class="flow-note">Entered once, traceable end to end</p>
+          </div>
+          <figcaption id="flow-compare-caption">Illustrative inquiry-to-quote workflow, before and after.</figcaption>
+        </figure>
         <ul class="index">
-          <li><a href="services.html#growth"><span class="index-name">Revenue Growth</span><span class="index-line">Inquiry, quoting and follow-up in one flow</span></a></li>
-          <li><a href="services.html#cost"><span class="index-name">Cost Reduction</span><span class="index-line">Less re-keying, fewer manual checks</span></a></li>
-          <li><a href="services.html#workflow"><span class="index-name">Workflow Optimisation</span><span class="index-line">Rules and handoffs people can follow</span></a></li>
-          <li><a href="services.html#automation"><span class="index-name">AI Automation</span><span class="index-line">AI reads, code calculates, people review</span></a></li>
-          <li><a href="services.html#integration"><span class="index-name">AI Solutions and Integration</span><span class="index-line">Portals and links to your systems</span></a></li>
-          <li><a href="services.html#strategy"><span class="index-name">Digital Strategy</span><span class="index-line">A scoped plan and a route to production</span></a></li>
+          <li><a href="services.html#growth"><span class="index-name">Revenue Growth</span> <span class="index-line">Connect inquiry, quoting and follow-up workflows so teams can manage opportunities with clearer next steps. <b>Learn more</b></span></a></li>
+          <li><a href="services.html#cost"><span class="index-name">Cost Reduction</span> <span class="index-line">Review repeat data entry, manual calculations and disconnected tools to find work worth simplifying. <b>Learn more</b></span></a></li>
+          <li><a href="services.html#workflow"><span class="index-name">Workflow Optimisation</span> <span class="index-line">Make business rules, handoffs and exceptions visible, then shape a workflow people can follow. <b>Learn more</b></span></a></li>
+          <li><a href="services.html#automation"><span class="index-name">AI Automation</span> <span class="index-line">Combine AI extraction and classification with code-based calculations, exception review and traceable reports. <b>Learn more</b></span></a></li>
+          <li><a href="services.html#integration"><span class="index-name">AI Solutions &amp; Integration</span> <span class="index-line">Build purpose-fit portals, workspaces and integrations around your team's existing systems and data. <b>Learn more</b></span></a></li>
+          <li><a href="services.html#strategy"><span class="index-name">Digital Strategy</span> <span class="index-line">Turn a business priority into a scoped technical plan, success measures and a staged route to production. <b>Learn more</b></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="approach-head">
+          <span class="section-kicker">How we work</span>
+          <h2 id="approach-title">From first conversation to measurable result.</h2>
+          <p class="lead">We work with your team from the first workflow map through production rollout and handover.</p>
+        </div>
+        <ol class="approach-steps">
+          <li><span class="approach-number">01</span><h3>Discover</h3><p>We map the current workflow, its data, constraints and the outcome your team wants to improve.</p><span class="step-output">You get: a workflow map</span></li>
+          <li><span class="approach-number">02</span><h3>Design</h3><p>We make the business rules and edge cases explicit, then agree scope and how the result will be evaluated.</p><span class="step-output">You get: scope and acceptance examples</span></li>
+          <li><span class="approach-number">03</span><h3>Build</h3><p>We develop the software, integrations and automations with practical checks and human review where needed.</p><span class="step-output">You get: a working system, tested</span></li>
+          <li><span class="approach-number">04</span><h3>Embed &amp; measure</h3><p>We test with users, support rollout, document the system and improve it against agreed measures.</p><span class="step-output">You get: rollout, handover and measures</span></li>
+        </ol>
+        <p class="steps-legend"><span class="gate" aria-hidden="true"></span>Your team reviews the result of each stage before the next one starts.</p>
+      </div>
+    </section>
+
+    <section class="principles" aria-labelledby="principles-title">
+      <div class="container principles-grid">
+        <div class="principles-intro">
+          <span class="section-kicker">Why INNOPRO</span>
+          <h2 id="principles-title">Business context, engineering and rollout together.</h2>
+          <p class="lead">We connect the business problem to a system people can use, then carry the work through testing, release and handover.</p>
+          <a class="text-link" href="about.html">About INNOPRO <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="principle-list">
+          <li><span>01</span><div><h3>Business goal first</h3><p>Commercial priorities shape the build and its acceptance measures.</p></div></li>
+          <li><span>02</span><div><h3>Use the right method</h3><p>AI for interpretation, deterministic rules for exact calculations and people for exceptions.</p></div></li>
+          <li><span>03</span><div><h3>Prove it in the workflow</h3><p>Evaluate the system against agreed examples and real user needs before wider rollout.</p></div></li>
+          <li><span>04</span><div><h3>Traceable by design</h3><p>Keep access, data sources and important decisions visible in the system.</p></div></li>
         </ul>
       </div>
     </section>
@@ -184,51 +232,21 @@
     <section class="close" aria-labelledby="eng-title">
       <div class="container close-grid">
         <div class="close-head">
+          <span class="section-kicker">Ways to start</span>
           <h2 id="eng-title">Start small. Scale what works.</h2>
           <p class="close-acts"><a class="btn" href="contact.html">Book a discovery call</a><a class="btn btn--quiet" href="about.html">Why INNOPRO</a></p>
         </div>
         <dl class="ways">
-          <div><dt>Opportunity Assessment</dt><dd>One workflow reviewed, a prioritised plan.</dd></div>
-          <div><dt>Automation Sprint</dt><dd>One workflow, from discovery to handover.</dd></div>
-          <div><dt>Advisory Partner</dt><dd>Ongoing business and technical guidance.</dd></div>
+          <div><dt><span class="offer-tag">Fixed scope</span>Opportunity Assessment</dt><dd>Review a business workflow, surface friction and dependencies, and produce a prioritised implementation plan.</dd></div>
+          <div><dt><span class="offer-tag">One workflow</span>Automation Sprint</dt><dd>Take one bounded workflow from discovery through a working automation, evaluation and team handover.</dd></div>
+          <div><dt><span class="offer-tag">Ongoing</span>Advisory Partner</dt><dd>Ongoing business and technical guidance across priorities, architecture, delivery decisions and adoption.</dd></div>
         </dl>
-      </div>
-    </section>
-
-    <section class="approach" aria-labelledby="approach-title">
-      <div class="container">
-        <div class="approach-head">
-          <span class="section-kicker">A clear path from idea to use</span>
-          <h2 id="approach-title">From first conversation to working system.</h2>
-        </div>
-        <ol class="approach-steps">
-          <li><span class="approach-number">01</span><h3>Discover</h3><p>Map the workflow, data, constraints and outcome your team wants.</p><span class="step-output">You get a workflow map</span></li>
-          <li><span class="approach-number">02</span><h3>Design</h3><p>Agree the business rules, edge cases, scope and how to evaluate it.</p><span class="step-output">You get a clear plan</span></li>
-          <li><span class="approach-number">03</span><h3>Build</h3><p>Develop and test the system, with people reviewing decisions where needed.</p><span class="step-output">You get a working system</span></li>
-          <li><span class="approach-number">04</span><h3>Embed &amp; measure</h3><p>Support rollout, document the work and improve against agreed measures.</p><span class="step-output">You get handover and measures</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="principles" aria-labelledby="principles-title">
-      <div class="container principles-grid">
-        <div class="principles-intro">
-          <span class="section-kicker">How we work</span>
-          <h2 id="principles-title">Business context, engineering and rollout together.</h2>
-          <a class="text-link" href="about.html">About INNOPRO <span aria-hidden="true">↗</span></a>
-        </div>
-        <ul class="principle-list">
-          <li><span>01</span><div><h3>Business goal first</h3><p>Commercial priorities shape the build and its measures.</p></div></li>
-          <li><span>02</span><div><h3>Use the right method</h3><p>AI for interpretation, rules for exact calculations, people for exceptions.</p></div></li>
-          <li><span>03</span><div><h3>Prove it in the workflow</h3><p>Evaluate against agreed examples and real user needs.</p></div></li>
-          <li><span>04</span><div><h3>Traceable by design</h3><p>Keep access, data sources and important decisions visible.</p></div></li>
-        </ul>
       </div>
     </section>
 
     <section class="final-cta" aria-labelledby="final-cta-title">
       <div class="container final-cta-inner">
-        <div><span class="section-kicker">Start with one useful step</span><h2 id="final-cta-title">Have a workflow bottleneck or system to build?</h2><p>Let's define the right next step for your team.</p></div>
+        <div><span class="section-kicker">Let's talk</span><h2 id="final-cta-title">Have a workflow bottleneck or business system to build? Let's define the next useful step.</h2></div>
         <a class="btn" href="contact.html">Book a discovery call <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -238,24 +256,28 @@
     <div class="container footer-grid">
       <div class="footer-mast">
         <a class="brand brand--mast" href="index.html" aria-label="INNOPRO home"><img src="assets/brand/innopro-mark.svg" alt="" width="40" height="46"><span>INNOPRO</span></a>
-        <p>Turning Ideas into Business Value.</p>
+        <p>Business &amp; Technology Consulting.<br>Turning Ideas into Business Value.</p>
       </div>
-      <ul class="footer-links" aria-label="Services">
+      <div class="footer-column"><h2>Services</h2><ul class="footer-links">
         <li><a href="services.html#agent">Super Agent</a></li>
         <li><a href="services.html#growth">Revenue Growth</a></li>
         <li><a href="services.html#cost">Cost Reduction</a></li>
         <li><a href="services.html#workflow">Workflow Optimisation</a></li>
         <li><a href="services.html#automation">AI Automation</a></li>
-      </ul>
-      <ul class="footer-links" aria-label="Company">
+        <li><a href="services.html#strategy">Digital Strategy</a></li>
+      </ul></div>
+      <div class="footer-column"><h2>Company</h2><ul class="footer-links">
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="admin/">Team workspace</a></li>
+      </ul></div>
+      <div class="footer-column"><h2>Contact</h2><ul class="footer-links">
         <li><a href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a></li>
-      </ul>
-      <p class="footer-legal">&copy; <span id="year">2026</span> INNOPRO, New Zealand</p>
+        <li>New Zealand</li>
+      </ul></div>
+      <p class="footer-legal"><span>&copy; <span id="year">2026</span> INNOPRO. All rights reserved.</span><span>innopro.co.nz</span></p>
     </div>
   </footer>
-  <script src="assets/js/site.js?v=0.8.9" defer></script>
+  <script src="assets/js/site.js?v=0.9.0" defer></script>
 </body>
 </html>
