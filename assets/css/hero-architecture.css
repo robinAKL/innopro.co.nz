@@ -1,0 +1,140 @@
+/* Homepage architecture. Colours inherit the INNOPRO brand tokens. */
+.hero { padding-block: clamp(48px, 5vw, 76px) clamp(56px, 5vw, 80px); }
+.hero-grid.hero-grid--agent { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(28px, 3vw, 48px); }
+.hero-copy { display: grid; gap: 20px; }
+.hero-copy .lead { font-size: 1.25rem; }
+.hero .hero-lines { display: none; }
+.hero::after {
+  background: radial-gradient(ellipse at 88% 9%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 46%),
+    radial-gradient(ellipse at 58% 65%, color-mix(in srgb, var(--color-accent) 4%, transparent), transparent 48%);
+}
+.agent-figure {
+  --orb-size: 82px;
+  --diagram-energy: var(--color-accent-strong);
+  --diagram-line: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  --diagram-fill: color-mix(in srgb, var(--color-bg-raised) 88%, transparent);
+  min-width: 0; width: 100%; margin: 0; color: var(--color-text); font: 400 12px/1.35 var(--font-sans);
+}
+.agent-board { position: relative; width: 100%; aspect-ratio: 720 / 650; isolation: isolate; }
+.architecture-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.architecture-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; color: var(--diagram-energy); }
+.architecture-wires .wire { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
+.architecture-wires .wire-halo { fill: none; stroke: currentColor; stroke-width: 3; opacity: .42; filter: url(#architecture-glow); }
+.architecture-wires .wire-flow { fill: none; stroke: var(--champagne-100); stroke-width: 1.65; stroke-linecap: round; stroke-dasharray: 2 62; opacity: .8; animation: architecture-flow 7s linear infinite; filter: drop-shadow(0 0 3px var(--diagram-energy)); }
+@keyframes architecture-flow { to { stroke-dashoffset: -256; } }
+.architecture-wires .port { fill: var(--color-accent-strong); }
+.architecture-wires .port-halo { fill: var(--color-accent); opacity: .5; filter: url(#architecture-glow); }
+.architecture-node {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; padding: 8px 6px; text-align: center;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-surface) 74%, transparent), var(--diagram-fill));
+  border: 1px solid var(--diagram-line); border-radius: 9px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent-strong) 4%, transparent);
+}
+.architecture-node > svg, .architecture-tools svg, .architecture-gateway > svg {
+  width: 29px; height: 29px; flex: none; color: var(--color-accent);
+  fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round;
+}
+.architecture-node strong { font-size: 12px; font-weight: 500; }
+.architecture-node small { color: var(--color-text-muted); font-size: 11px; line-height: 1.4; }
+.architecture-people { left: 34%; top: 0; width: 32%; height: 15%; gap: 6px; }
+.architecture-people > svg { width: 106px; height: 40px; stroke-width: 1; }
+.architecture-people strong { color: var(--color-accent-strong); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.architecture-knowledge { left: 5%; top: 32%; width: 26%; height: 18%; transform: translateY(-50%); }
+.architecture-review { left: 69%; top: 32%; width: 26%; height: 18%; transform: translateY(-50%); }
+.architecture-knowledge, .architecture-review { min-height: 104px; }
+.architecture-core { position: absolute; left: 39%; top: 32%; width: 22%; height: auto; transform: translateY(calc(var(--orb-size) / -2)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.architecture-core h2 { position: absolute; top: -38px; width: 180%; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--color-accent-strong); text-transform: uppercase; }
+.architecture-core p { position: absolute; top: -20px; width: 180%; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); }
+.architecture-orb {
+  position: relative; display: grid; place-items: center; flex: none; width: var(--orb-size); height: var(--orb-size); border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 20%, var(--color-bg)) 0%, var(--color-bg) 64%);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
+  box-shadow: 0 0 13px color-mix(in srgb, var(--color-accent) 20%, transparent), 0 0 48px color-mix(in srgb, var(--color-accent) 15%, transparent), inset 0 0 22px color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+.architecture-orb::before { content: ""; position: absolute; inset: -7px; border: 1px solid var(--diagram-line); border-radius: 50%; }
+.architecture-orb::after { content: ""; position: absolute; inset: 9px; border: 1px dashed color-mix(in srgb, var(--color-accent) 24%, transparent); border-radius: 50%; }
+.architecture-orb svg { width: 61%; height: 61%; fill: none; stroke: var(--diagram-energy); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-accent) 65%, transparent)); }
+.architecture-local { display: flex; align-items: center; gap: 5px; margin-top: 13px; padding-inline: 5px; background: var(--color-bg); color: var(--color-text-muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.architecture-local::before { content: ""; width: 4px; height: 4px; background: var(--color-accent); border-radius: 50%; box-shadow: 0 0 7px var(--color-accent); }
+.architecture-agents { position: absolute; top: 56%; left: 9%; width: 82%; height: 11.5%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.architecture-agents .architecture-node { position: relative; min-width: 0; padding: 7px 3px; }
+.architecture-agents .architecture-node > svg { width: 25px; height: 25px; }
+.architecture-agents strong { font-size: 12px; }
+.architecture-tools {
+  position: absolute; top: 71%; left: 0; width: 100%; height: 15.5%; padding: 12px 10px 9px;
+  border: 1px solid var(--diagram-line); border-radius: 9px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 64%, var(--color-bg)), var(--color-bg-raised));
+  box-shadow: 0 6px 35px color-mix(in srgb, var(--color-accent) 4%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+.architecture-tools h3 { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); padding-inline: 9px; background: var(--color-bg-raised); color: var(--color-accent); font-size: 9px; font-weight: 500; letter-spacing: .14em; white-space: nowrap; text-transform: uppercase; }
+.architecture-tools ul { list-style: none; margin: 0; padding: 0; height: 100%; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.architecture-tools li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-size: 11px; line-height: 1.25; }
+.architecture-tools li + li { border-left: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent); }
+.architecture-tools svg { width: 24px; height: 24px; color: var(--color-accent); }
+.architecture-world { position: absolute; left: 0; top: 89%; width: 100%; height: 140px; display: grid; justify-items: center; align-content: start; }
+.architecture-world::before { content: ""; position: absolute; inset: -25px 8% -5px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--diagram-energy) 12%, transparent), transparent 65%); filter: blur(8px); }
+.architecture-gateway {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%;
+  border: 1px solid var(--diagram-energy); background: var(--color-bg-raised);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--diagram-energy) 28%, transparent), 0 0 35px color-mix(in srgb, var(--diagram-energy) 12%, transparent);
+}
+.architecture-gateway > svg { width: 27px; height: 27px; color: var(--diagram-energy); }
+.architecture-world > span { position: absolute; top: 4px; left: calc(50% + 30px); max-width: calc(50% - 30px); color: var(--color-text-muted); }
+.architecture-world > span strong { display: block; font-size: 10px; letter-spacing: .06em; font-weight: 500; text-transform: uppercase; color: var(--color-accent-strong); }
+.architecture-world > span small { display: block; margin-top: 3px; font-size: 10px; }
+.architecture-world .architecture-map { position: absolute; top: -2px; width: 100%; height: 145px; color: var(--diagram-energy); overflow: visible; }
+.architecture-map .map-node { fill: var(--champagne-100); }
+.architecture-map .map-stream { fill: none; stroke: var(--champagne-100); stroke-width: 1.1; stroke-dasharray: 2 50; opacity: .75; animation: architecture-flow 8s linear infinite; }
+.architecture-map .map-pulse { fill: none; stroke: var(--diagram-energy); stroke-width: .7; transform-box: fill-box; transform-origin: center; animation: architecture-pulse 3.5s ease-out infinite; }
+@keyframes architecture-pulse { 0% { transform: scale(.45); opacity: .8; } 85%, 100% { transform: scale(1.9); opacity: 0; } }
+.agent-figure figcaption { position: relative; margin: 95px auto 0; max-width: 49ch; color: var(--color-text-subtle); font-size: 11px; line-height: 1.65; text-align: center; }
+.agent-figure figcaption span { color: var(--color-text-muted); }
+@media (min-width: 1081px) and (max-width: 1250px) {
+  .agent-figure { --orb-size: 76px; }
+  .architecture-local { margin-top: 10px; font-size: 8px; }
+  .architecture-core h2 { font-size: 11px; }
+  .architecture-core p { font-size: 8px; }
+  .architecture-node { gap: 3px; }
+  .architecture-node strong { font-size: 11px; }
+  .architecture-people strong { font-size: 9px; }
+  .architecture-agents { gap: 7px; }
+  .architecture-agents strong { font-size: 10px; }
+}
+@media (max-width: 1080px) {
+  .hero-grid.hero-grid--agent { grid-template-columns: 1fr; gap: 48px; }
+  .hero-copy { max-width: 650px; }
+  .agent-figure { max-width: 720px; margin-inline: auto; }
+}
+/* Reflow on phones instead of shrinking the diagram's labels. */
+@media (max-width: 680px) {
+  .agent-figure { --orb-size: 88px; }
+  .hero { padding-block: 38px 52px; }
+  .hero-grid.hero-grid--agent { gap: 42px; }
+  .hero-copy .lead { font-size: var(--text-lg); }
+  .agent-board { display: grid; aspect-ratio: auto; gap: 18px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "people people" "knowledge review" "core core" "agents agents" "tools tools" "world world"; }
+  .architecture-people, .architecture-knowledge, .architecture-review, .architecture-core, .architecture-agents, .architecture-tools, .architecture-world { position: relative; inset: auto; width: auto; height: auto; }
+  .architecture-people { grid-area: people; justify-self: center; width: 75%; min-height: 91px; }
+  .architecture-knowledge { grid-area: knowledge; min-height: 126px; transform: none; }
+  .architecture-review { grid-area: review; min-height: 126px; transform: none; }
+  .architecture-node strong { font-size: 12px; }
+  .architecture-node small { font-size: 11px; }
+  .architecture-people strong { font-size: 10px; }
+  .architecture-core { grid-area: core; padding-block: 13px 8px; transform: none; }
+  .architecture-core h2 { position: static; width: auto; font-size: 13px; }
+  .architecture-core p { position: static; width: auto; margin-top: 3px; font-size: 10px; }
+  .architecture-orb { margin-top: 18px; }
+  .architecture-local { font-size: 10px; margin-top: 18px; }
+  .architecture-agents { grid-area: agents; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-inline: 10px; }
+  .architecture-agents .architecture-node { min-height: 82px; gap: 7px; }
+  .architecture-tools { grid-area: tools; padding: 21px 9px 15px; margin-top: 5px; }
+  .architecture-tools h3 { font-size: 10px; z-index: 1; }
+  .architecture-tools ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 0; }
+  .architecture-tools li { font-size: 12px; gap: 7px; min-height: 60px; }
+  .architecture-tools li:nth-child(5) { border-left: 0; }
+  .architecture-world { grid-area: world; height: 148px; }
+  .architecture-world .architecture-map { top: 3px; height: 139px; }
+  .agent-figure figcaption { font-size: 11px; margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .agent-figure *, .agent-figure *::before, .agent-figure *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .architecture-wires .wire-flow, .architecture-map .map-pulse, .architecture-map .map-stream { display: none; } }
