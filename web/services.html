@@ -20,11 +20,13 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,300..400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="assets/brand/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/v2.css?v=1.1.0">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-pre");setTimeout(function(){document.documentElement.classList.remove("js-pre")},2500)}</script>
 </head>
-<body>
+<body class="k-site">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -37,28 +39,47 @@
         <svg aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg>
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
         <a href="services.html" aria-current="page">Services</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="btn btn--primary" href="contact.html">Book a discovery call</a>
+        <a class="btn btn--primary magnetic" href="contact.html">Book a discovery call</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="hero-lines" aria-hidden="true"><svg viewBox="0 0 800 500" fill="none"><defs><linearGradient id="hl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c29b55" stop-opacity="0"/><stop offset=".5" stop-color="#d6b574"/><stop offset="1" stop-color="#e6cd96" stop-opacity=".2"/></linearGradient></defs><g stroke="url(#hl)" stroke-width="1.2"><path d="M120 500 L760 130"/><path d="M360 500 V300 L800 45"/><path d="M560 500 V318 L800 180"/></g></svg></div>
-      <div class="container">
-        <span class="eyebrow">Services</span>
-        <h1 id="page-title">Build around the work your business <span class="gold-text">needs to get done.</span></h1>
-        <p class="lead">We pair business analysis with hands-on software and AI implementation, from discovery and technical scope through production and handover.</p>
+    <section class="k-hero k-hero--page" aria-labelledby="page-title">
+      <canvas class="k-hero__field" aria-hidden="true"></canvas>
+      <div class="k-hero__glow" aria-hidden="true"></div>
+      <div class="container k-hero__inner">
+        <p class="k-kicker" data-anim="fade"><span class="k-dot" aria-hidden="true"></span>Services &middot; From discovery to handover</p>
+        <h1 id="page-title" class="k-display">
+          <span class="k-line"><span>Build around</span></span>
+          <span class="k-line"><span><em class="k-serif">the work</em> that</span></span>
+          <span class="k-line"><span><span class="gold-text">matters.</span></span></span>
+        </h1>
+        <div class="k-hero__foot">
+          <p class="k-lead" data-anim="fade">We pair business analysis with hands-on software and AI implementation, from discovery and technical scope through production and handover.</p>
+          <div class="k-actions" data-anim="fade"><a class="btn btn--primary magnetic" href="#agent">See the services <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></div>
+        </div>
       </div>
     </section>
-    <section class="section">
+    <nav class="k-subnav" aria-label="Services">
+      <ul>
+        <li><a href="#agent"><span>01</span>Super Agent</a></li>
+        <li><a href="#growth"><span>02</span>Revenue Growth</a></li>
+        <li><a href="#cost"><span>03</span>Cost Reduction</a></li>
+        <li><a href="#workflow"><span>04</span>Workflow</a></li>
+        <li><a href="#automation"><span>05</span>AI Automation</a></li>
+        <li><a href="#integration"><span>06</span>Integration</a></li>
+        <li><a href="#strategy"><span>07</span>Strategy</a></li>
+      </ul>
+    </nav>
+    <section class="k-services-list" aria-label="Services in detail">
       <div class="container">
-        <article class="service-row service-row--lead reveal" id="agent">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-bot"/></svg></span><span class="num">01</span><h2 class="h3">On-premises Super Agent</h2></div>
+        <article class="service-row service-row--lead" id="agent">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-bot"/></svg></span><span class="num" data-anim="rise">01</span><h2 class="h3">On-premises Super Agent</h2></div>
             <p class="lead">AI digital employees installed on your own servers or in your server room, running a local model on the business knowledge you approve. Your data never leaves your network, and your staff stay in charge.</p></header>
           <div class="service-body">
             <figure class="pipeline" aria-labelledby="agent-flow-caption">
@@ -72,8 +93,8 @@
             </figure>
             <div class="cols cols--3"><div><h4>Where it helps</h4><ul class="tick-list"><li>Finding and qualifying leads</li><li>Sales follow-up and conversion</li><li>Everyday email replies</li><li>Workflows and admin</li><li>Ordering and purchasing</li><li>Delivery tracking</li></ul></div><div><h4>What we do</h4><ul class="tick-list"><li>Choose the first workflows with your team</li><li>Supply and set up the hardware, local model and agent on your premises</li><li>Load the knowledge you approve and keep it current</li><li>Define what it may draft, and what people must approve</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>A working Super Agent inside your network, with your data kept on site</li><li>Clear approval points and an activity log</li><li>Handover so your team can run and adjust it</li></ul></div></div>
           </div>
-        </article><article class="service-row reveal" id="growth">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-growth"/></svg></span><span class="num">02</span><h2 class="h3">Revenue Growth</h2></div>
+        </article><article class="service-row" id="growth">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-growth"/></svg></span><span class="num" data-anim="rise">02</span><h2 class="h3">Revenue Growth</h2></div>
             <p class="lead">Design inquiry, quoting and follow-up workflows that help teams manage customer opportunities clearly.</p></header>
           <div class="service-body service-body--chart">
             <figure class="chart" aria-labelledby="growth-caption">
@@ -105,8 +126,8 @@
             </figure>
             <div class="cols"><div><h4>What we do</h4><ul class="tick-list"><li>Map how inquiries move to quotes and decisions</li><li>Shape CRM stages around the actual sales process</li><li>Connect customer records with follow-up tasks</li><li>Make quote changes and approvals traceable</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>Defined stages and next actions</li><li>A connected inquiry-to-quote workflow</li><li>Reports tied to the records behind them</li></ul></div></div>
           </div>
-        </article><article class="service-row reveal" id="cost">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-cost"/></svg></span><span class="num">03</span><h2 class="h3">Cost Reduction</h2></div>
+        </article><article class="service-row" id="cost">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-cost"/></svg></span><span class="num" data-anim="rise">03</span><h2 class="h3">Cost Reduction</h2></div>
             <p class="lead">Find repeat data entry, manual calculations, disconnected tools and process rework, then choose what to simplify first.</p></header>
           <div class="service-body service-body--chart">
             <figure class="chart" aria-labelledby="cost-caption">
@@ -129,12 +150,12 @@
             </figure>
             <div class="cols"><div><h4>What we do</h4><ul class="tick-list"><li>Trace where information is copied between files and systems</li><li>Review manual calculations and reconciliation steps</li><li>Assess integrations, licences and operating costs</li><li>Compare process changes, automation and custom software</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>A prioritised plan with effort and dependencies</li><li>Clear options for simplifying repeated work</li><li>Implementation steps sized to your team</li></ul></div></div>
           </div>
-        </article><article class="service-row reveal" id="workflow">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-workflow"/></svg></span><span class="num">04</span><h2 class="h3">Workflow Optimisation</h2></div>
+        </article><article class="service-row" id="workflow">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-workflow"/></svg></span><span class="num" data-anim="rise">04</span><h2 class="h3">Workflow Optimisation</h2></div>
             <p class="lead">Make business rules, handoffs and exceptions visible so people can follow and improve the workflow.</p></header>
           <div class="service-body"><div class="cols"><div><h4>What we do</h4><ul class="tick-list"><li>Map statuses, roles, data and handoffs</li><li>Clarify business rules and edge cases</li><li>Reduce duplicate fields and re-keying</li><li>Design approvals, audit records and exception paths</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>A documented workflow with clear ownership</li><li>Visible status and traceable decisions</li><li>Human review where rules need judgement</li></ul></div></div></div>
-        </article><article class="service-row reveal" id="automation">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-bot"/></svg></span><span class="num">05</span><h2 class="h3">AI Automation</h2></div>
+        </article><article class="service-row" id="automation">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-bot"/></svg></span><span class="num" data-anim="rise">05</span><h2 class="h3">AI Automation</h2></div>
             <p class="lead">Use models for document interpretation, and deterministic code for totals, rules and other exact calculations.</p></header>
           <div class="service-body">
             <figure class="pipeline" aria-labelledby="pipeline-caption">
@@ -147,18 +168,27 @@
               <figcaption id="pipeline-caption">Who does what in an INNOPRO automation: AI reads, code calculates, people review exceptions.</figcaption>
             </figure>
             <div class="cols"><div><h4>What we do</h4><ul class="tick-list"><li>Extract and normalise documents into structured records</li><li>Classify ambiguous items with AI and human review</li><li>Keep calculations in tested, deterministic code</li><li>Route uncertain cases to a person</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>Structured outputs linked to their source</li><li>Auditable calculations and decision points</li><li>Reports people can review and correct</li></ul></div></div></div>
-        </article><article class="service-row reveal" id="integration">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-network"/></svg></span><span class="num">06</span><h2 class="h3">AI Solutions &amp; Systems Integration</h2></div>
+        </article><article class="service-row" id="integration">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-network"/></svg></span><span class="num" data-anim="rise">06</span><h2 class="h3">AI Solutions &amp; Systems Integration</h2></div>
             <p class="lead">Build custom portals and operational workspaces that fit the systems, records and controls your team already uses.</p></header>
           <div class="service-body"><div class="cols"><div><h4>What we do</h4><ul class="tick-list"><li>Build customer and staff portals</li><li>Connect APIs, data sources and existing business tools</li><li>Design identity, roles and access boundaries</li><li>Add search or AI assistance over approved company files</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>Connected records across the workflow</li><li>Clear access and review points</li><li>Documented, maintainable systems</li></ul></div></div></div>
-        </article><article class="service-row reveal" id="strategy">
-          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-compass"/></svg></span><span class="num">07</span><h2 class="h3">Digital Strategy &amp; Advisory</h2></div>
+        </article><article class="service-row" id="strategy">
+          <header class="service-head"><div class="meta"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-compass"/></svg></span><span class="num" data-anim="rise">07</span><h2 class="h3">Digital Strategy &amp; Advisory</h2></div>
             <p class="lead">Scope the real workflow and integration constraints before choosing tools or promising an outcome.</p></header>
           <div class="service-body"><div class="cols"><div><h4>What we do</h4><ul class="tick-list"><li>Identify business workflows worth improving</li><li>Assess data, integrations, risk and team readiness</li><li>Define success measures and acceptance examples</li><li>Plan a staged path from prototype to production</li></ul></div><div><h4>What you get</h4><ul class="tick-list"><li>A technical plan linked to business priorities</li><li>Clear dependencies, risks and decision points</li><li>A practical rollout and handover approach</li></ul></div></div></div>
         </article>
       </div>
     </section>
-    <section class="section section--tight"><div class="container"><div class="cta-band reveal"><div style="display:grid;gap:.75rem"><span class="eyebrow">Let's talk</span><h2>Not sure where to start? Let's talk through your options.</h2></div><a class="btn btn--primary" href="contact.html">Book a discovery call <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></div></div></section>
+    <section class="k-cta" aria-labelledby="cta-title">
+      <div class="k-cta__glow" aria-hidden="true"></div>
+      <div class="container">
+        <h2 id="cta-title" class="k-cta__title" data-split>Not sure where <em class="k-serif">to start?</em> Let&rsquo;s talk it through.</h2>
+        <div class="k-actions k-actions--center">
+          <a class="btn btn--primary btn--xl magnetic" href="contact.html">Book a discovery call <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
+          <a class="k-cta__mail" href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -168,13 +198,17 @@
           <a class="brand" href="index.html" aria-label="INNOPRO home"><img src="assets/brand/innopro-mark.svg" alt="" width="30" height="34"><span class="brand-word gold-text">INNOPRO</span></a>
           <p>Business &amp; Technology Consulting.<br>Turning Ideas into Business Value.</p>
         </div>
-        <div><h2>Services</h2><ul><li><a href="services.html#agent">Super Agent</a></li><li><a href="services.html#growth">Revenue Growth</a></li><li><a href="services.html#cost">Cost Reduction</a></li><li><a href="services.html#workflow">Workflow Optimisation</a></li><li><a href="services.html#automation">AI Automation</a></li></ul></div>
-        <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="admin/">Team workspace</a></li></ul></div>
+        <div><h2>Products</h2><ul><li><a href="https://superagent4u.com/" target="_blank" rel="noopener">Super Agent</a></li><li><a href="https://agent-room.com/" target="_blank" rel="noopener">Agent Room</a></li><li><a href="https://mail-copilot.com/" target="_blank" rel="noopener">Mail Copilot</a></li><li><a href="https://taxtidy.club/" target="_blank" rel="noopener">TaxTidy</a></li></ul></div>
+        <div><h2>Company</h2><ul><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="admin/">Team workspace</a></li></ul></div>
         <div><h2>Contact</h2><ul><li><a href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a></li><li>New Zealand</li></ul></div>
       </div>
-      <div class="footer-base"><span>&copy; <span id="year">2026</span> INNOPRO. All rights reserved.</span><span>innopro.co.nz</span></div>
+      <div class="footer-base"><span>&copy; <span id="year">2026</span> INNOPRO. All rights reserved.</span><span>Products by Kiwi Knowledge</span></div>
     </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/motion.js?v=1.1.0" defer></script>
 </body>
 </html>
