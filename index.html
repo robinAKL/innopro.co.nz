@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>INNOPRO — Super Agent On-premises AI &amp; Technology Consulting, New Zealand</title>
-  <meta name="description" content="INNOPRO installs Super Agent, AI digital employees that run on your own servers with a local model, plus custom software, AI automation and integrations for New Zealand businesses.">
+  <title>INNOPRO — AI products &amp; technology consulting, New Zealand</title>
+  <meta name="description" content="INNOPRO brings Super Agent, Agent Room, Mail Copilot and TaxTidy to New Zealand businesses, with the consulting, software and integrations to make AI work inside your business.">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:title" content="INNOPRO — Turning Ideas into Business Value">
-  <meta property="og:description" content="Super Agent: AI digital employees on your own servers, with a local model and data that stays in your network. Plus workflow consulting, custom software and integrations.">
+  <meta property="og:description" content="Super Agent, Agent Room, Mail Copilot and TaxTidy: AI that drafts, checks and prepares the work, while your people make the decisions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://innopro.co.nz/">
   <meta property="og:site_name" content="INNOPRO">
@@ -20,12 +20,14 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&amp;display=swap">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,300..400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="assets/brand/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/hero-architecture.css?v=0.9.4">
+  <link rel="stylesheet" href="assets/css/v2.css?v=1.1.0">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-pre");setTimeout(function(){document.documentElement.classList.remove("js-pre")},2500)}</script>
 </head>
-<body>
+<body class="k-site">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -38,316 +40,237 @@
         <svg aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg>
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
+        <a href="#products">Products</a>
         <a href="services.html">Services</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="btn btn--primary" href="contact.html">Book a discovery call</a>
+        <a class="btn btn--primary magnetic" href="contact.html">Book a discovery call</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero: mission + credibility (Trust & Authority pattern) -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-lines" aria-hidden="true">
-        <svg viewBox="0 0 800 500" fill="none">
-          <defs><linearGradient id="hl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c29b55" stop-opacity="0"/><stop offset=".5" stop-color="#d6b574"/><stop offset="1" stop-color="#e6cd96" stop-opacity=".2"/></linearGradient></defs>
-          <g stroke="url(#hl)" stroke-width="1.2">
-            <path d="M120 500 L760 130"/>
-            <path d="M360 500 V300 L800 45"/>
-            <path d="M560 500 V318 L800 180"/>
-            <path d="M250 500 L800 182"/>
-          </g>
-        </svg>
-      </div>
-      <div class="container hero-grid hero-grid--agent">
-        <div class="hero-copy">
-          <span class="eyebrow">Super Agent &middot; On-premises AI</span>
-          <h1 id="hero-title" class="display">Your digital team, working <span class="gold-text">inside your business.</span></h1>
-          <p class="lead">Give Super Agent an instruction. It follows your strategy and knowledge, works across your tools, and brings the result back for your approval.</p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="contact.html">Book a discovery call <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="#super-agent">See what it can do</a>
+    <!-- 1. Hero -->
+    <section class="k-hero" aria-labelledby="hero-title">
+      <canvas class="k-hero__field" aria-hidden="true"></canvas>
+      <div class="k-hero__glow" aria-hidden="true"></div>
+      <div class="container k-hero__inner">
+        <p class="k-kicker" data-anim="fade"><span class="k-dot" aria-hidden="true"></span>AI products &amp; technology consulting &middot; New Zealand</p>
+        <h1 id="hero-title" class="k-display">
+          <span class="k-line"><span>AI that works</span></span>
+          <span class="k-line"><span><em class="k-serif">inside</em> your</span></span>
+          <span class="k-line"><span class="gold-text">business.</span></span>
+        </h1>
+        <div class="k-hero__foot">
+          <p class="k-lead" data-anim="fade">Four products from the Kiwi Knowledge family, and a team that makes them fit the way you already work. AI drafts, checks and prepares. Your people decide.</p>
+          <div class="k-actions" data-anim="fade">
+            <a class="btn btn--primary magnetic" href="#products">Explore the products <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
+            <a class="btn btn--ghost magnetic" href="contact.html">Book a discovery call</a>
           </div>
         </div>
-        <figure class="agent-figure" aria-labelledby="agent-visual-caption">
-          <svg class="architecture-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <symbol id="arch-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M5 9h22M5 23h22M16 3v26"/></symbol>
-              <symbol id="arch-database" viewBox="0 0 32 32"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v8c0 5 22 5 22 0V7M5 15v9c0 5 22 5 22 0v-9M5 19c0 5 22 5 22 0"/></symbol>
-              <symbol id="arch-check" viewBox="0 0 32 32"><path d="M27 12a12 12 0 1 1-8-8M11 15l5 5L28 6"/></symbol>
-              <symbol id="arch-sales" viewBox="0 0 32 32"><path d="m4 10 7-5 6 3 5-2 7 6-5 12-6 3-6-3-4-1L2 13M10 8l6 7 4-3 7 7M9 17l9 9M13 14l11 10M3 9l-3 5m27-6 5 5"/></symbol>
-              <symbol id="arch-support" viewBox="0 0 32 32"><path d="M5 18v-3a11 11 0 0 1 22 0v9c0 4-5 5-10 5M5 14H3v10h6V14zm22 0h2v10h-6V14z"/><rect x="13" y="27" width="6" height="3" rx="1.5"/></symbol>
-              <symbol id="arch-box" viewBox="0 0 32 32"><path d="m16 3 12 6v15l-12 6-12-6V9zM4 9l12 6 12-6M16 15v15M10 6l12 6v6"/></symbol>
-              <symbol id="arch-finance" viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="25" rx="3"/><path d="M10 10h12M10 15h3m6 0h3m-12 5h3m6 0h3m-12 5h3m6 0h3"/></symbol>
-              <symbol id="arch-mail" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="m4 8 12 10L28 8"/></symbol>
-              <symbol id="arch-chat" viewBox="0 0 32 32"><path d="M27 5H5a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h5v6l8-6h9a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3Z"/><path d="M9 12h14M9 17h9"/></symbol>
-              <symbol id="arch-phone" viewBox="0 0 32 32"><path d="m6 3 6 6-4 5c2 4 6 8 10 10l5-4 6 6-3 4C15 30 2 17 2 6Z"/></symbol>
-              <symbol id="arch-mobile" viewBox="0 0 32 32"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M13 6h6M14 26h4"/></symbol>
-              <symbol id="arch-crm" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="3"/><path d="M3 10h26M13 10v18M17 15h7M17 20h7"/><circle cx="8" cy="16" r="2"/><path d="M5 23c0-4 6-4 6 0"/></symbol>
-              <symbol id="arch-erp" viewBox="0 0 32 32"><rect x="11" y="2" width="10" height="8" rx="2"/><rect x="1" y="22" width="10" height="8" rx="2"/><rect x="21" y="22" width="10" height="8" rx="2"/><path d="M16 10v6M6 22v-6h20v6"/></symbol>
-              <symbol id="arch-media" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="m13 11 8 5-8 5z"/></symbol>
-              <symbol id="arch-feedback" viewBox="0 0 32 32"><path d="M27 17v10H4V4h13M13 18l2-7L25 1l6 6-10 10zM22 4l6 6"/></symbol>
-              <symbol id="arch-brain" viewBox="0 0 64 64"><path d="M31 12c-5-8-17-5-17 4-8 1-11 9-7 15-7 7-3 17 5 18 1 9 14 13 19 5V12Zm2 0c5-8 17-5 17 4 8 1 11 9 7 15 7 7 3 17-5 18-1 9-14 13-19 5V12Z"/><path d="M23 16c-6 1-7 8-3 11-7 2-7 12-1 14-5 6-1 11 4 11M41 16c6 1 7 8 3 11 7 2 7 12 1 14 5 6 1 11-4 11M31 31h-7m9 7h7M10 32h7m30 0h7M24 41v6m16-26v6"/><circle cx="24" cy="31" r="2"/><circle cx="40" cy="38" r="2"/></symbol>
-              <symbol id="arch-people" viewBox="0 0 106 40">
-                <g fill="currentColor" fill-opacity=".12"><path d="M36 38v-8c0-14 32-14 32 0v8Z"/><path d="M6 36v-7c0-12 25-12 25 0v7ZM74 36v-7c0-12 25-12 25 0v7Z"/><ellipse cx="52" cy="12" rx="8" ry="10"/><ellipse cx="19" cy="13" rx="6.5" ry="8"/><ellipse cx="87" cy="13" rx="6.5" ry="8"/></g>
-                <path d="M36 38v-8c0-14 32-14 32 0v8M6 36v-7c0-12 25-12 25 0v7M74 36v-7c0-12 25-12 25 0v7M52 25v11m-6-9 6 5 6-5"/><ellipse cx="52" cy="12" rx="8" ry="10"/><ellipse cx="19" cy="13" rx="6.5" ry="8"/><ellipse cx="87" cy="13" rx="6.5" ry="8"/>
-              </symbol>
-              <filter id="architecture-glow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1440" height="2400"><feGaussianBlur stdDeviation="3"/></filter>
-              <marker id="architecture-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="m2 1 4 2-4 2" fill="none" stroke="currentColor" stroke-width="1"/></marker>
-            </defs>
-          </svg>
-          <div class="agent-board">
-            <svg class="architecture-wires" fill="none" aria-hidden="true"></svg>
-            <div class="architecture-node architecture-people">
-              <svg aria-hidden="true"><use href="#arch-people"/></svg>
-              <strong>Human managers / strategy</strong>
-            </div>
-            <div class="architecture-node architecture-knowledge">
-              <svg aria-hidden="true"><use href="#arch-database"/></svg><strong>Company<br>Knowledge Base</strong><small>Your data &amp; policies</small>
-            </div>
-            <div class="architecture-core">
-              <h2>Super Agent</h2><p>Orchestrator core</p>
-              <div class="architecture-orb"><svg aria-hidden="true"><use href="#arch-brain"/></svg></div>
-              <span class="architecture-local">Local intelligence</span>
-            </div>
-            <div class="architecture-node architecture-review">
-              <svg aria-hidden="true"><use href="#arch-check"/></svg><strong>Human review</strong><small>Approval &amp; feedback</small>
-            </div>
-            <div class="architecture-agents" role="group" aria-label="Specialist digital agents">
-              <div class="architecture-node"><svg aria-hidden="true"><use href="#arch-sales"/></svg><strong>Sales Agent</strong></div>
-              <div class="architecture-node"><svg aria-hidden="true"><use href="#arch-support"/></svg><strong>Support Agent</strong></div>
-              <div class="architecture-node"><svg aria-hidden="true"><use href="#arch-box"/></svg><strong>Orders Agent</strong></div>
-              <div class="architecture-node"><svg aria-hidden="true"><use href="#arch-finance"/></svg><strong>Finance Agent</strong></div>
-            </div>
-            <div class="architecture-tools">
-              <h3>Integration network</h3>
-              <ul>
-                <li><svg aria-hidden="true"><use href="#arch-mail"/></svg><span>Email</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-chat"/></svg><span>Web chat</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-phone"/></svg><span>Phone</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-mobile"/></svg><span>Mobile app</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-crm"/></svg><span>CRM</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-erp"/></svg><span>ERP</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-media"/></svg><span>Social media</span></li>
-                <li><svg aria-hidden="true"><use href="#arch-feedback"/></svg><span>Feedback</span></li>
+      </div>
+      <a class="k-scroll" href="#statement" aria-label="Scroll to the next section"><span></span></a>
+    </section>
+
+    <!-- Product marquee -->
+    <div class="k-marquee" aria-hidden="true">
+      <div class="k-marquee__track">
+        <span>Super Agent</span><i></i><span>Agent Room</span><i></i><span>Mail Copilot</span><i></i><span>TaxTidy</span><i></i>
+        <span>Super Agent</span><i></i><span>Agent Room</span><i></i><span>Mail Copilot</span><i></i><span>TaxTidy</span><i></i>
+      </div>
+    </div>
+
+    <!-- 2. Statement: words light up as you scroll -->
+    <section class="k-statement" id="statement" aria-label="Our approach">
+      <div class="container">
+        <p class="k-statement__text" data-words>We build AI that takes on the routine work of a small business, from the inbox to the tax return, and leaves every decision that matters with your people.</p>
+      </div>
+    </section>
+
+    <!-- 3. Products: horizontal pinned showcase on desktop, stacked on mobile -->
+    <section class="k-products" id="products" aria-labelledby="products-title">
+      <div class="k-products__pin">
+        <div class="k-products__head container">
+          <div>
+            <span class="eyebrow">The product family</span>
+            <h2 id="products-title" class="k-h2">Four products. <em class="k-serif">One</em> way of working.</h2>
+          </div>
+          <div class="k-progress" aria-hidden="true"><span class="k-progress__bar"></span><span class="k-progress__count"><b>01</b> / 04</span></div>
+        </div>
+
+        <div class="k-products__track">
+          <!-- Super Agent -->
+          <article class="k-product" aria-labelledby="p1-title" style="--hue: 38">
+            <div class="k-product__copy">
+              <span class="k-product__num">01</span>
+              <h3 id="p1-title" class="k-product__name">Super Agent</h3>
+              <p class="k-product__tag">A digital team that runs on <em class="k-serif">your own</em> servers.</p>
+              <ul class="k-product__list">
+                <li>A local model on hardware we install, so your data stays in your network</li>
+                <li>Works from your price lists, procedures and past emails</li>
+                <li>Sales, inbox, orders and admin agents, coordinated by one core</li>
               </ul>
+              <a class="k-product__link" href="https://superagent4u.com/" target="_blank" rel="noopener">superagent4u.com <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
             </div>
-            <div class="architecture-world">
-              <div class="architecture-gateway"><svg aria-hidden="true"><use href="#arch-globe"/></svg></div>
-              <span><strong>Internet gateway</strong><small>External services</small></span>
-              <svg class="architecture-map" viewBox="0 0 580 150" fill="none" aria-hidden="true">
-                <defs>
-                  <pattern id="architecture-dots" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".65" fill="currentColor"/></pattern>
-                  <radialGradient id="architecture-map-fade"><stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
-                  <radialGradient id="architecture-mesh-fade"><stop offset=".3" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
-                  <mask id="architecture-mesh-mask"><rect width="580" height="150" fill="url(#architecture-mesh-fade)"/></mask>
-                  <filter id="architecture-map-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2"/></filter>
-                  <path id="architecture-map-routes" d="M290 71Q214.24 41.00 138.47 76.72 M290 71Q239.17 41.00 188.34 112.48 M290 71Q357.39 41.00 424.78 75.28 M290 71Q382.76 41.00 475.53 112.77"/>
-                </defs>
-                <ellipse cx="290" cy="90" rx="270" ry="60" fill="url(#architecture-map-fade)"/>
-                <g mask="url(#architecture-mesh-mask)">
-                  <path d="M256.57 56.99L267.71 56.99 M256.57 56.99L256.34 61.46 M256.57 56.99L245.12 61.47 M267.71 56.99L278.86 56.99 M267.71 56.99L267.56 61.46 M267.71 56.99L256.34 61.46 M278.86 56.99L290.00 56.99 M278.86 56.99L278.78 61.45 M278.86 56.99L267.56 61.46 M290.00 56.99L301.14 56.99 M290.00 56.99L290.00 61.45 M290.00 56.99L278.78 61.45 M301.14 56.99L312.29 56.99 M301.14 56.99L301.22 61.45 M301.14 56.99L290.00 61.45 M312.29 56.99L323.43 56.99 M312.29 56.99L312.44 61.46 M312.29 56.99L301.22 61.45 M323.43 56.99L323.66 61.46 M323.43 56.99L312.44 61.46 M177.80 61.48L189.02 61.49 M177.80 61.48L177.02 65.90 M177.80 61.48L188.32 65.92 M189.02 61.49L200.24 61.49 M189.02 61.49L188.32 65.92 M189.02 61.49L199.62 65.93 M200.24 61.49L211.46 61.49 M200.24 61.49L199.62 65.93 M200.24 61.49L210.92 65.92 M211.46 61.49L222.68 61.48 M211.46 61.49L210.92 65.92 M211.46 61.49L222.21 65.90 M222.68 61.48L233.90 61.48 M222.68 61.48L222.21 65.90 M222.68 61.48L233.51 65.87 M233.90 61.48L245.12 61.47 M233.90 61.48L233.51 65.87 M233.90 61.48L244.81 65.84 M245.12 61.47L256.34 61.46 M245.12 61.47L244.81 65.84 M245.12 61.47L256.11 65.81 M256.34 61.46L267.56 61.46 M256.34 61.46L256.11 65.81 M256.34 61.46L267.40 65.78 M267.56 61.46L278.78 61.45 M267.56 61.46L267.40 65.78 M267.56 61.46L278.70 65.76 M278.78 61.45L290.00 61.45 M278.78 61.45L278.70 65.76 M278.78 61.45L290.00 65.76 M290.00 61.45L301.22 61.45 M290.00 61.45L290.00 65.76 M290.00 61.45L301.30 65.76 M301.22 61.45L312.44 61.46 M301.22 61.45L301.30 65.76 M301.22 61.45L312.60 65.78 M312.44 61.46L323.66 61.46 M312.44 61.46L312.60 65.78 M312.44 61.46L323.89 65.81 M323.66 61.46L334.88 61.47 M323.66 61.46L323.89 65.81 M323.66 61.46L335.19 65.84 M334.88 61.47L346.10 61.48 M334.88 61.47L335.19 65.84 M334.88 61.47L346.49 65.87 M346.10 61.48L357.32 61.48 M346.10 61.48L346.49 65.87 M346.10 61.48L357.79 65.90 M357.32 61.48L368.54 61.48 M357.32 61.48L357.79 65.90 M357.32 61.48L369.08 65.92 M368.54 61.48L379.76 61.49 M368.54 61.48L369.08 65.92 M368.54 61.48L380.38 65.92 M379.76 61.49L390.98 61.49 M379.76 61.49L380.38 65.92 M379.76 61.49L391.68 65.91 M390.98 61.49L402.20 61.49 M390.98 61.49L391.68 65.91 M390.98 61.49L402.98 65.90 M402.20 61.49L402.98 65.90 M402.20 61.49L414.27 65.89 M131.83 65.87L143.13 65.85 M131.83 65.87L130.75 69.95 M131.83 65.87L119.38 70.10 M143.13 65.85L154.43 65.85 M143.13 65.85L142.12 69.86 M143.13 65.85L130.75 69.95 M154.43 65.85L165.73 65.87 M154.43 65.85L153.50 69.86 M154.43 65.85L142.12 69.86 M165.73 65.87L177.02 65.90 M165.73 65.87L164.88 69.95 M165.73 65.87L153.50 69.86 M177.02 65.90L188.32 65.92 M177.02 65.90L176.25 70.06 M177.02 65.90L164.88 69.95 M188.32 65.92L199.62 65.93 M188.32 65.92L187.62 70.17 M188.32 65.92L176.25 70.06 M199.62 65.93L210.92 65.92 M199.62 65.93L199.00 70.21 M199.62 65.93L187.62 70.17 M210.92 65.92L222.21 65.90 M210.92 65.92L210.38 70.19 M210.92 65.92L199.00 70.21 M222.21 65.90L233.51 65.87 M222.21 65.90L221.75 70.12 M222.21 65.90L210.38 70.19 M233.51 65.87L244.81 65.84 M233.51 65.87L233.12 70.00 M233.51 65.87L221.75 70.12 M244.81 65.84L256.11 65.81 M244.81 65.84L244.50 69.87 M244.81 65.84L233.12 70.00 M256.11 65.81L267.40 65.78 M256.11 65.81L255.88 69.74 M256.11 65.81L244.50 69.87 M267.40 65.78L278.70 65.76 M267.40 65.78L267.25 69.63 M267.40 65.78L255.88 69.74 M278.70 65.76L290.00 65.76 M278.70 65.76L278.62 69.56 M278.70 65.76L267.25 69.63 M290.00 65.76L301.30 65.76 M290.00 65.76L290.00 69.53 M290.00 65.76L278.62 69.56 M301.30 65.76L312.60 65.78 M301.30 65.76L301.38 69.56 M301.30 65.76L290.00 69.53 M312.60 65.78L323.89 65.81 M312.60 65.78L312.75 69.63 M312.60 65.78L301.38 69.56 M323.89 65.81L335.19 65.84 M323.89 65.81L324.12 69.74 M323.89 65.81L312.75 69.63 M335.19 65.84L346.49 65.87 M335.19 65.84L335.50 69.87 M335.19 65.84L324.12 69.74 M346.49 65.87L357.79 65.90 M346.49 65.87L346.88 69.99 M346.49 65.87L335.50 69.87 M357.79 65.90L369.08 65.92 M357.79 65.90L358.25 70.09 M357.79 65.90L346.88 69.99 M369.08 65.92L380.38 65.92 M369.08 65.92L369.62 70.14 M369.08 65.92L358.25 70.09 M380.38 65.92L391.68 65.91 M380.38 65.92L381.00 70.13 M380.38 65.92L369.62 70.14 M391.68 65.91L402.98 65.90 M391.68 65.91L392.38 70.07 M391.68 65.91L381.00 70.13 M402.98 65.90L414.27 65.89 M402.98 65.90L403.75 69.99 M402.98 65.90L392.38 70.07 M414.27 65.89L425.57 65.89 M414.27 65.89L415.12 69.92 M414.27 65.89L403.75 69.99 M425.57 65.89L436.87 65.91 M425.57 65.89L426.50 69.92 M425.57 65.89L415.12 69.92 M436.87 65.91L448.17 65.93 M436.87 65.91L437.88 69.99 M436.87 65.91L426.50 69.92 M448.17 65.93L449.25 70.10 M448.17 65.93L437.88 69.99 M108.00 70.25L119.38 70.10 M108.00 70.25L106.76 74.19 M108.00 70.25L118.21 73.72 M119.38 70.10L130.75 69.95 M119.38 70.10L118.21 73.72 M119.38 70.10L129.67 73.26 M130.75 69.95L142.12 69.86 M130.75 69.95L129.67 73.26 M130.75 69.95L141.12 72.98 M142.12 69.86L153.50 69.86 M142.12 69.86L141.12 72.98 M142.12 69.86L152.57 72.98 M153.50 69.86L164.88 69.95 M153.50 69.86L152.57 72.98 M153.50 69.86L164.02 73.24 M164.88 69.95L176.25 70.06 M164.88 69.95L164.02 73.24 M164.88 69.95L175.48 73.62 M176.25 70.06L187.62 70.17 M176.25 70.06L175.48 73.62 M176.25 70.06L186.93 73.95 M187.62 70.17L199.00 70.21 M187.62 70.17L186.93 73.95 M187.62 70.17L198.38 74.10 M199.00 70.21L210.38 70.19 M199.00 70.21L198.38 74.10 M199.00 70.21L209.83 74.05 M210.38 70.19L221.75 70.12 M210.38 70.19L209.83 74.05 M210.38 70.19L221.29 73.82 M221.75 70.12L233.12 70.00 M221.75 70.12L221.29 73.82 M221.75 70.12L232.74 73.47 M233.12 70.00L244.50 69.87 M233.12 70.00L232.74 73.47 M233.12 70.00L244.19 73.07 M244.50 69.87L255.88 69.74 M244.50 69.87L244.19 73.07 M244.50 69.87L255.64 72.67 M255.88 69.74L267.25 69.63 M255.88 69.74L255.64 72.67 M255.88 69.74L267.10 72.33 M267.25 69.63L278.62 69.56 M267.25 69.63L267.10 72.33 M267.25 69.63L278.55 72.10 M278.62 69.56L290.00 69.53 M278.62 69.56L278.55 72.10 M278.62 69.56L290.00 72.02 M290.00 69.53L301.38 69.56 M290.00 69.53L290.00 72.02 M290.00 69.53L301.45 72.10 M301.38 69.56L312.75 69.63 M301.38 69.56L301.45 72.10 M301.38 69.56L312.90 72.33 M312.75 69.63L324.12 69.74 M312.75 69.63L312.90 72.33 M312.75 69.63L324.36 72.66 M324.12 69.74L335.50 69.87 M324.12 69.74L324.36 72.66 M324.12 69.74L335.81 73.05 M335.50 69.87L346.88 69.99 M335.50 69.87L335.81 73.05 M335.50 69.87L347.26 73.42 M346.88 69.99L358.25 70.09 M346.88 69.99L347.26 73.42 M346.88 69.99L358.71 73.69 M358.25 70.09L369.62 70.14 M358.25 70.09L358.71 73.69 M358.25 70.09L370.17 73.81 M369.62 70.14L381.00 70.13 M369.62 70.14L370.17 73.81 M369.62 70.14L381.62 73.72 M381.00 70.13L392.38 70.07 M381.00 70.13L381.62 73.72 M381.00 70.13L393.07 73.45 M392.38 70.07L403.75 69.99 M392.38 70.07L393.07 73.45 M392.38 70.07L404.52 73.11 M403.75 69.99L415.12 69.92 M403.75 69.99L404.52 73.11 M403.75 69.99L415.98 72.85 M415.12 69.92L426.50 69.92 M415.12 69.92L415.98 72.85 M415.12 69.92L427.43 72.83 M426.50 69.92L437.88 69.99 M426.50 69.92L427.43 72.83 M426.50 69.92L438.88 73.07 M437.88 69.99L449.25 70.10 M437.88 69.99L438.88 73.07 M437.88 69.99L450.33 73.51 M449.25 70.10L460.62 70.24 M449.25 70.10L450.33 73.51 M449.25 70.10L461.79 74.00 M460.62 70.24L472.00 70.35 M460.62 70.24L461.79 74.00 M460.62 70.24L473.24 74.42 M472.00 70.35L473.24 74.42 M472.00 70.35L484.69 74.71 M83.86 74.80L95.31 74.56 M83.86 74.80L82.46 79.03 M83.86 74.80L70.93 79.32 M95.31 74.56L106.76 74.19 M95.31 74.56L93.99 78.49 M95.31 74.56L82.46 79.03 M106.76 74.19L118.21 73.72 M106.76 74.19L105.52 77.62 M106.76 74.19L93.99 78.49 M118.21 73.72L129.67 73.26 M118.21 73.72L117.05 76.51 M118.21 73.72L105.52 77.62 M129.67 73.26L141.12 72.98 M129.67 73.26L128.58 75.45 M129.67 73.26L117.05 76.51 M141.12 72.98L152.57 72.98 M141.12 72.98L140.11 74.79 M141.12 72.98L128.58 75.45 M152.57 72.98L164.02 73.24 M152.57 72.98L151.64 74.80 M152.57 72.98L140.11 74.79 M164.02 73.24L175.48 73.62 M164.02 73.24L163.17 75.40 M164.02 73.24L151.64 74.80 M175.48 73.62L186.93 73.95 M175.48 73.62L174.70 76.28 M175.48 73.62L163.17 75.40 M186.93 73.95L198.38 74.10 M186.93 73.95L186.23 77.03 M186.93 73.95L174.70 76.28 M198.38 74.10L209.83 74.05 M198.38 74.10L197.76 77.37 M198.38 74.10L186.23 77.03 M209.83 74.05L221.29 73.82 M209.83 74.05L209.29 77.23 M209.83 74.05L197.76 77.37 M221.29 73.82L232.74 73.47 M221.29 73.82L220.82 76.67 M221.29 73.82L209.29 77.23 M232.74 73.47L244.19 73.07 M232.74 73.47L232.35 75.83 M232.74 73.47L220.82 76.67 M244.19 73.07L255.64 72.67 M244.19 73.07L243.88 74.87 M244.19 73.07L232.35 75.83 M255.64 72.67L267.10 72.33 M255.64 72.67L255.41 73.91 M255.64 72.67L243.88 74.87 M267.10 72.33L278.55 72.10 M267.10 72.33L266.94 73.09 M267.10 72.33L255.41 73.91 M278.55 72.10L290.00 72.02 M278.55 72.10L278.47 72.55 M278.55 72.10L266.94 73.09 M290.00 72.02L301.45 72.10 M290.00 72.02L290.00 72.36 M290.00 72.02L278.47 72.55 M301.45 72.10L312.90 72.33 M301.45 72.10L301.53 72.55 M301.45 72.10L290.00 72.36 M312.90 72.33L324.36 72.66 M312.90 72.33L313.06 73.09 M312.90 72.33L301.53 72.55 M324.36 72.66L335.81 73.05 M324.36 72.66L324.59 73.89 M324.36 72.66L313.06 73.09 M335.81 73.05L347.26 73.42 M335.81 73.05L336.12 74.81 M335.81 73.05L324.59 73.89 M347.26 73.42L358.71 73.69 M347.26 73.42L347.65 75.68 M347.26 73.42L336.12 74.81 M358.71 73.69L370.17 73.81 M358.71 73.69L359.18 76.32 M358.71 73.69L347.65 75.68 M370.17 73.81L381.62 73.72 M370.17 73.81L370.71 76.55 M370.17 73.81L359.18 76.32 M381.62 73.72L393.07 73.45 M381.62 73.72L382.24 76.28 M381.62 73.72L370.71 76.55 M393.07 73.45L404.52 73.11 M393.07 73.45L393.77 75.55 M393.07 73.45L382.24 76.28 M404.52 73.11L415.98 72.85 M404.52 73.11L405.30 74.64 M404.52 73.11L393.77 75.55 M415.98 72.85L427.43 72.83 M415.98 72.85L416.83 73.96 M415.98 72.85L405.30 74.64 M427.43 72.83L438.88 73.07 M427.43 72.83L428.36 73.88 M427.43 72.83L416.83 73.96 M438.88 73.07L450.33 73.51 M438.88 73.07L439.89 74.51 M438.88 73.07L428.36 73.88 M450.33 73.51L461.79 74.00 M450.33 73.51L451.42 75.64 M450.33 73.51L439.89 74.51 M461.79 74.00L473.24 74.42 M461.79 74.00L462.95 76.92 M461.79 74.00L451.42 75.64 M473.24 74.42L484.69 74.71 M473.24 74.42L474.48 78.00 M473.24 74.42L462.95 76.92 M484.69 74.71L496.14 74.87 M484.69 74.71L486.01 78.75 M484.69 74.71L474.48 78.00 M496.14 74.87L497.54 79.17 M496.14 74.87L486.01 78.75 M70.93 79.32L82.46 79.03 M70.93 79.32L69.46 83.69 M70.93 79.32L81.07 83.21 M82.46 79.03L93.99 78.49 M82.46 79.03L81.07 83.21 M82.46 79.03L92.68 82.28 M93.99 78.49L105.52 77.62 M93.99 78.49L92.68 82.28 M93.99 78.49L104.29 80.80 M105.52 77.62L117.05 76.51 M105.52 77.62L104.29 80.80 M105.52 77.62L115.89 78.92 M117.05 76.51L128.58 75.45 M117.05 76.51L115.89 78.92 M117.05 76.51L127.50 77.10 M128.58 75.45L140.11 74.79 M128.58 75.45L127.50 77.10 M128.58 75.45L139.11 75.98 M140.11 74.79L151.64 74.80 M140.11 74.79L139.11 75.98 M140.11 74.79L150.71 75.97 M151.64 74.80L163.17 75.40 M151.64 74.80L150.71 75.97 M151.64 74.80L162.32 76.99 M163.17 75.40L174.70 76.28 M163.17 75.40L162.32 76.99 M163.17 75.40L173.93 78.45 M174.70 76.28L186.23 77.03 M174.70 76.28L173.93 78.45 M174.70 76.28L185.54 79.67 M186.23 77.03L197.76 77.37 M186.23 77.03L185.54 79.67 M186.23 77.03L197.14 80.17 M197.76 77.37L209.29 77.23 M197.76 77.37L197.14 80.17 M197.76 77.37L208.75 79.82 M209.29 77.23L220.82 76.67 M209.29 77.23L208.75 79.82 M209.29 77.23L220.36 78.74 M220.82 76.67L232.35 75.83 M220.82 76.67L220.36 78.74 M220.82 76.67L231.96 77.16 M232.35 75.83L243.88 74.87 M232.35 75.83L231.96 77.16 M232.35 75.83L243.57 75.34 M243.88 74.87L255.41 73.91 M243.88 74.87L243.57 75.34 M243.88 74.87L255.18 73.55 M255.41 73.91L266.94 73.09 M255.41 73.91L255.18 73.55 M255.41 73.91L266.79 72.03 M266.94 73.09L278.47 72.55 M266.94 73.09L266.79 72.03 M266.94 73.09L278.39 71.01 M278.47 72.55L290.00 72.36 M278.47 72.55L278.39 71.01 M278.47 72.55L290.00 70.66 M290.00 72.36L301.53 72.55 M290.00 72.36L290.00 70.66 M290.00 72.36L301.61 71.01 M301.53 72.55L313.06 73.09 M301.53 72.55L301.61 71.01 M301.53 72.55L313.21 72.02 M313.06 73.09L324.59 73.89 M313.06 73.09L313.21 72.02 M313.06 73.09L324.82 73.52 M324.59 73.89L336.12 74.81 M324.59 73.89L324.82 73.52 M324.59 73.89L336.43 75.24 M336.12 74.81L347.65 75.68 M336.12 74.81L336.43 75.24 M336.12 74.81L348.04 76.89 M347.65 75.68L359.18 76.32 M347.65 75.68L348.04 76.89 M347.65 75.68L359.64 78.11 M359.18 76.32L370.71 76.55 M359.18 76.32L359.64 78.11 M359.18 76.32L371.25 78.59 M370.71 76.55L382.24 76.28 M370.71 76.55L371.25 78.59 M370.71 76.55L382.86 78.15 M382.24 76.28L393.77 75.55 M382.24 76.28L382.86 78.15 M382.24 76.28L394.46 76.89 M393.77 75.55L405.30 74.64 M393.77 75.55L394.46 76.89 M393.77 75.55L406.07 75.30 M405.30 74.64L416.83 73.96 M405.30 74.64L406.07 75.30 M405.30 74.64L417.68 74.11 M416.83 73.96L428.36 73.88 M416.83 73.96L417.68 74.11 M416.83 73.96L429.29 73.98 M428.36 73.88L439.89 74.51 M428.36 73.88L429.29 73.98 M428.36 73.88L440.89 75.10 M439.89 74.51L451.42 75.64 M439.89 74.51L440.89 75.10 M439.89 74.51L452.50 77.13 M451.42 75.64L462.95 76.92 M451.42 75.64L452.50 77.13 M451.42 75.64L464.11 79.40 M462.95 76.92L474.48 78.00 M462.95 76.92L464.11 79.40 M462.95 76.92L475.71 81.33 M474.48 78.00L486.01 78.75 M474.48 78.00L475.71 81.33 M474.48 78.00L487.32 82.66 M486.01 78.75L497.54 79.17 M486.01 78.75L487.32 82.66 M486.01 78.75L498.93 83.42 M497.54 79.17L509.07 79.38 M497.54 79.17L498.93 83.42 M497.54 79.17L510.54 83.78 M509.07 79.38L510.54 83.78 M509.07 79.38L522.14 83.93 M57.86 83.90L69.46 83.69 M57.86 83.90L56.31 88.37 M57.86 83.90L44.62 88.46 M69.46 83.69L81.07 83.21 M69.46 83.69L67.99 88.11 M69.46 83.69L56.31 88.37 M81.07 83.21L92.68 82.28 M81.07 83.21L79.68 87.51 M81.07 83.21L67.99 88.11 M92.68 82.28L104.29 80.80 M92.68 82.28L91.36 86.35 M92.68 82.28L79.68 87.51 M104.29 80.80L115.89 78.92 M104.29 80.80L103.05 84.51 M104.29 80.80L91.36 86.35 M115.89 78.92L127.50 77.10 M115.89 78.92L114.73 82.17 M115.89 78.92L103.05 84.51 M127.50 77.10L139.11 75.98 M127.50 77.10L126.42 79.90 M127.50 77.10L114.73 82.17 M139.11 75.98L150.71 75.97 M139.11 75.98L138.10 78.49 M139.11 75.98L126.42 79.90 M150.71 75.97L162.32 76.99 M150.71 75.97L149.79 78.46 M150.71 75.97L138.10 78.49 M162.32 76.99L173.93 78.45 M162.32 76.99L161.47 79.67 M162.32 76.99L149.79 78.46 M173.93 78.45L185.54 79.67 M173.93 78.45L173.15 81.41 M173.93 78.45L161.47 79.67 M185.54 79.67L197.14 80.17 M185.54 79.67L184.84 82.80 M185.54 79.67L173.15 81.41 M197.14 80.17L208.75 79.82 M197.14 80.17L196.52 83.24 M197.14 80.17L184.84 82.80 M208.75 79.82L220.36 78.74 M208.75 79.82L208.21 82.56 M208.75 79.82L196.52 83.24 M220.36 78.74L231.96 77.16 M220.36 78.74L219.89 80.90 M220.36 78.74L208.21 82.56 M231.96 77.16L243.57 75.34 M231.96 77.16L231.58 78.57 M231.96 77.16L219.89 80.90 M243.57 75.34L255.18 73.55 M243.57 75.34L243.26 75.91 M243.57 75.34L231.58 78.57 M255.18 73.55L266.79 72.03 M255.18 73.55L254.95 73.30 M255.18 73.55L243.26 75.91 M266.79 72.03L278.39 71.01 M266.79 72.03L266.63 71.09 M266.79 72.03L254.95 73.30 M278.39 71.01L290.00 70.66 M278.39 71.01L278.32 69.61 M278.39 71.01L266.63 71.09 M290.00 70.66L301.61 71.01 M290.00 70.66L290.00 69.08 M290.00 70.66L278.32 69.61 M301.61 71.01L313.21 72.02 M301.61 71.01L301.68 69.60 M301.61 71.01L290.00 69.08 M313.21 72.02L324.82 73.52 M313.21 72.02L313.37 71.08 M313.21 72.02L301.68 69.60 M324.82 73.52L336.43 75.24 M324.82 73.52L325.05 73.26 M324.82 73.52L313.37 71.08 M336.43 75.24L348.04 76.89 M336.43 75.24L336.74 75.79 M336.43 75.24L325.05 73.26 M348.04 76.89L359.64 78.11 M348.04 76.89L348.42 78.23 M348.04 76.89L336.74 75.79 M359.64 78.11L371.25 78.59 M359.64 78.11L360.11 80.13 M359.64 78.11L348.42 78.23 M371.25 78.59L382.86 78.15 M371.25 78.59L371.79 81.06 M371.25 78.59L360.11 80.13 M382.86 78.15L394.46 76.89 M382.86 78.15L383.48 80.80 M382.86 78.15L371.79 81.06 M394.46 76.89L406.07 75.30 M394.46 76.89L395.16 79.46 M394.46 76.89L383.48 80.80 M406.07 75.30L417.68 74.11 M406.07 75.30L406.85 77.64 M406.07 75.30L395.16 79.46 M417.68 74.11L429.29 73.98 M417.68 74.11L418.53 76.27 M417.68 74.11L406.85 77.64 M429.29 73.98L440.89 75.10 M429.29 73.98L430.21 76.17 M429.29 73.98L418.53 76.27 M440.89 75.10L452.50 77.13 M440.89 75.10L441.90 77.57 M440.89 75.10L430.21 76.17 M452.50 77.13L464.11 79.40 M452.50 77.13L453.58 80.07 M452.50 77.13L441.90 77.57 M464.11 79.40L475.71 81.33 M464.11 79.40L465.27 82.86 M464.11 79.40L453.58 80.07 M475.71 81.33L487.32 82.66 M475.71 81.33L476.95 85.23 M475.71 81.33L465.27 82.86 M487.32 82.66L498.93 83.42 M487.32 82.66L488.64 86.86 M487.32 82.66L476.95 85.23 M498.93 83.42L510.54 83.78 M498.93 83.42L500.32 87.79 M498.93 83.42L488.64 86.86 M510.54 83.78L522.14 83.93 M510.54 83.78L512.01 88.23 M510.54 83.78L500.32 87.79 M522.14 83.93L523.69 88.41 M522.14 83.93L512.01 88.23 M44.62 88.46L56.31 88.37 M44.62 88.46L43.00 92.97 M44.62 88.46L54.76 92.88 M56.31 88.37L67.99 88.11 M56.31 88.37L54.76 92.88 M56.31 88.37L66.52 92.65 M67.99 88.11L79.68 87.51 M67.99 88.11L66.52 92.65 M67.99 88.11L78.29 92.10 M79.68 87.51L91.36 86.35 M79.68 87.51L78.29 92.10 M79.68 87.51L90.05 91.04 M91.36 86.35L103.05 84.51 M91.36 86.35L90.05 91.04 M91.36 86.35L101.81 89.36 M103.05 84.51L114.73 82.17 M103.05 84.51L101.81 89.36 M103.05 84.51L113.57 87.22 M114.73 82.17L126.42 79.90 M114.73 82.17L113.57 87.22 M114.73 82.17L125.33 85.15 M126.42 79.90L138.10 78.49 M126.42 79.90L125.33 85.15 M126.42 79.90L137.10 83.84 M138.10 78.49L149.79 78.46 M138.10 78.49L137.10 83.84 M138.10 78.49L148.86 83.77 M149.79 78.46L161.47 79.67 M149.79 78.46L148.86 83.77 M149.79 78.46L160.62 84.80 M161.47 79.67L173.15 81.41 M161.47 79.67L160.62 84.80 M161.47 79.67L172.38 86.26 M173.15 81.41L184.84 82.80 M173.15 81.41L172.38 86.26 M173.15 81.41L184.14 87.34 M184.84 82.80L196.52 83.24 M184.84 82.80L184.14 87.34 M184.84 82.80L195.90 87.46 M196.52 83.24L208.21 82.56 M196.52 83.24L195.90 87.46 M196.52 83.24L207.67 86.45 M208.21 82.56L219.89 80.90 M208.21 82.56L207.67 86.45 M208.21 82.56L219.43 84.45 M219.89 80.90L231.58 78.57 M219.89 80.90L219.43 84.45 M219.89 80.90L231.19 81.77 M231.58 78.57L243.26 75.91 M231.58 78.57L231.19 81.77 M231.58 78.57L242.95 78.74 M243.26 75.91L254.95 73.30 M243.26 75.91L242.95 78.74 M243.26 75.91L254.71 75.77 M254.95 73.30L266.63 71.09 M254.95 73.30L254.71 75.77 M254.95 73.30L266.48 73.27 M266.63 71.09L278.32 69.61 M266.63 71.09L266.48 73.27 M266.63 71.09L278.24 71.59 M278.32 69.61L290.00 69.08 M278.32 69.61L278.24 71.59 M278.32 69.61L290.00 71.00 M290.00 69.08L301.68 69.60 M290.00 69.08L290.00 71.00 M290.00 69.08L301.76 71.59 M301.68 69.60L313.37 71.08 M301.68 69.60L301.76 71.59 M301.68 69.60L313.52 73.26 M313.37 71.08L325.05 73.26 M313.37 71.08L313.52 73.26 M313.37 71.08L325.29 75.74 M325.05 73.26L336.74 75.79 M325.05 73.26L325.29 75.74 M325.05 73.26L337.05 78.64 M336.74 75.79L348.42 78.23 M336.74 75.79L337.05 78.64 M336.74 75.79L348.81 81.49 M348.42 78.23L360.11 80.13 M348.42 78.23L348.81 81.49 M348.42 78.23L360.57 83.83 M360.11 80.13L371.79 81.06 M360.11 80.13L360.57 83.83 M360.11 80.13L372.33 85.25 M371.79 81.06L383.48 80.80 M371.79 81.06L372.33 85.25 M371.79 81.06L384.10 85.53 M383.48 80.80L395.16 79.46 M383.48 80.80L384.10 85.53 M383.48 80.80L395.86 84.76 M395.16 79.46L406.85 77.64 M395.16 79.46L395.86 84.76 M395.16 79.46L407.62 83.49 M406.85 77.64L418.53 76.27 M406.85 77.64L407.62 83.49 M406.85 77.64L419.38 82.50 M418.53 76.27L430.21 76.17 M418.53 76.27L419.38 82.50 M418.53 76.27L431.14 82.51 M430.21 76.17L441.90 77.57 M430.21 76.17L431.14 82.51 M430.21 76.17L442.90 83.75 M441.90 77.57L453.58 80.07 M441.90 77.57L442.90 83.75 M441.90 77.57L454.67 85.88 M453.58 80.07L465.27 82.86 M453.58 80.07L454.67 85.88 M453.58 80.07L466.43 88.24 M465.27 82.86L476.95 85.23 M465.27 82.86L466.43 88.24 M465.27 82.86L478.19 90.24 M476.95 85.23L488.64 86.86 M476.95 85.23L478.19 90.24 M476.95 85.23L489.95 91.61 M488.64 86.86L500.32 87.79 M488.64 86.86L489.95 91.61 M488.64 86.86L501.71 92.40 M500.32 87.79L512.01 88.23 M500.32 87.79L501.71 92.40 M500.32 87.79L513.48 92.77 M512.01 88.23L523.69 88.41 M512.01 88.23L513.48 92.77 M512.01 88.23L525.24 92.93 M523.69 88.41L535.38 88.48 M523.69 88.41L525.24 92.93 M523.69 88.41L537.00 92.98 M535.38 88.48L537.00 92.98 M43.00 92.97L54.76 92.88 M43.00 92.97L41.38 97.48 M54.76 92.88L66.52 92.65 M54.76 92.88L53.21 97.42 M54.76 92.88L41.38 97.48 M66.52 92.65L78.29 92.10 M66.52 92.65L65.05 97.27 M66.52 92.65L53.21 97.42 M78.29 92.10L90.05 91.04 M78.29 92.10L76.89 96.90 M78.29 92.10L65.05 97.27 M90.05 91.04L101.81 89.36 M90.05 91.04L88.73 96.20 M90.05 91.04L76.89 96.90 M101.81 89.36L113.57 87.22 M101.81 89.36L100.57 95.07 M101.81 89.36L88.73 96.20 M113.57 87.22L125.33 85.15 M113.57 87.22L112.41 93.64 M113.57 87.22L100.57 95.07 M125.33 85.15L137.10 83.84 M125.33 85.15L124.25 92.25 M125.33 85.15L112.41 93.64 M137.10 83.84L148.86 83.77 M137.10 83.84L136.09 91.35 M137.10 83.84L124.25 92.25 M148.86 83.77L160.62 84.80 M148.86 83.77L147.93 91.26 M148.86 83.77L136.09 91.35 M160.62 84.80L172.38 86.26 M160.62 84.80L159.77 91.86 M160.62 84.80L147.93 91.26 M172.38 86.26L184.14 87.34 M172.38 86.26L171.61 92.70 M172.38 86.26L159.77 91.86 M184.14 87.34L195.90 87.46 M184.14 87.34L183.45 93.20 M184.14 87.34L171.61 92.70 M195.90 87.46L207.67 86.45 M195.90 87.46L195.29 92.97 M195.90 87.46L183.45 93.20 M207.67 86.45L219.43 84.45 M207.67 86.45L207.12 91.88 M207.67 86.45L195.29 92.97 M219.43 84.45L231.19 81.77 M219.43 84.45L218.96 90.02 M219.43 84.45L207.12 91.88 M231.19 81.77L242.95 78.74 M231.19 81.77L230.80 87.61 M231.19 81.77L218.96 90.02 M242.95 78.74L254.71 75.77 M242.95 78.74L242.64 84.92 M242.95 78.74L230.80 87.61 M254.71 75.77L266.48 73.27 M254.71 75.77L254.48 82.30 M254.71 75.77L242.64 84.92 M266.48 73.27L278.24 71.59 M266.48 73.27L266.32 80.09 M266.48 73.27L254.48 82.30 M278.24 71.59L290.00 71.00 M278.24 71.59L278.16 78.61 M278.24 71.59L266.32 80.09 M290.00 71.00L301.76 71.59 M290.00 71.00L290.00 78.08 M290.00 71.00L278.16 78.61 M301.76 71.59L313.52 73.26 M301.76 71.59L301.84 78.60 M301.76 71.59L290.00 78.08 M313.52 73.26L325.29 75.74 M313.52 73.26L313.68 80.08 M313.52 73.26L301.84 78.60 M325.29 75.74L337.05 78.64 M325.29 75.74L325.52 82.28 M325.29 75.74L313.68 80.08 M337.05 78.64L348.81 81.49 M337.05 78.64L337.36 84.86 M337.05 78.64L325.52 82.28 M348.81 81.49L360.57 83.83 M348.81 81.49L349.20 87.45 M348.81 81.49L337.36 84.86 M360.57 83.83L372.33 85.25 M360.57 83.83L361.04 89.68 M360.57 83.83L349.20 87.45 M372.33 85.25L384.10 85.53 M372.33 85.25L372.88 91.25 M372.33 85.25L361.04 89.68 M384.10 85.53L395.86 84.76 M384.10 85.53L384.71 92.00 M384.10 85.53L372.88 91.25 M395.86 84.76L407.62 83.49 M395.86 84.76L396.55 92.00 M395.86 84.76L384.71 92.00 M407.62 83.49L419.38 82.50 M407.62 83.49L408.39 91.56 M407.62 83.49L396.55 92.00 M419.38 82.50L431.14 82.51 M419.38 82.50L420.23 91.18 M419.38 82.50L408.39 91.56 M431.14 82.51L442.90 83.75 M431.14 82.51L432.07 91.30 M431.14 82.51L420.23 91.18 M442.90 83.75L454.67 85.88 M442.90 83.75L443.91 92.08 M442.90 83.75L432.07 91.30 M454.67 85.88L466.43 88.24 M454.67 85.88L455.75 93.35 M454.67 85.88L443.91 92.08 M466.43 88.24L478.19 90.24 M466.43 88.24L467.59 94.73 M466.43 88.24L455.75 93.35 M478.19 90.24L489.95 91.61 M478.19 90.24L479.43 95.90 M478.19 90.24L467.59 94.73 M489.95 91.61L501.71 92.40 M489.95 91.61L491.27 96.70 M489.95 91.61L479.43 95.90 M501.71 92.40L513.48 92.77 M501.71 92.40L503.11 97.15 M501.71 92.40L491.27 96.70 M513.48 92.77L525.24 92.93 M513.48 92.77L514.95 97.37 M513.48 92.77L503.11 97.15 M525.24 92.93L537.00 92.98 M525.24 92.93L526.79 97.46 M525.24 92.93L514.95 97.37 M537.00 92.98L538.62 97.49 M537.00 92.98L526.79 97.46 M41.38 97.48L53.21 97.42 M41.38 97.48L51.67 101.96 M53.21 97.42L65.05 97.27 M53.21 97.42L51.67 101.96 M53.21 97.42L63.58 101.89 M65.05 97.27L76.89 96.90 M65.05 97.27L63.58 101.89 M65.05 97.27L75.50 101.71 M76.89 96.90L88.73 96.20 M76.89 96.90L75.50 101.71 M76.89 96.90L87.42 101.36 M88.73 96.20L100.57 95.07 M88.73 96.20L87.42 101.36 M88.73 96.20L99.33 100.81 M100.57 95.07L112.41 93.64 M100.57 95.07L99.33 100.81 M100.57 95.07L111.25 100.11 M112.41 93.64L124.25 92.25 M112.41 93.64L111.25 100.11 M112.41 93.64L123.17 99.42 M124.25 92.25L136.09 91.35 M124.25 92.25L123.17 99.42 M124.25 92.25L135.08 98.97 M136.09 91.35L147.93 91.26 M136.09 91.35L135.08 98.97 M136.09 91.35L147.00 98.88 M147.93 91.26L159.77 91.86 M147.93 91.26L147.00 98.88 M147.93 91.26L158.92 99.11 M159.77 91.86L171.61 92.70 M159.77 91.86L158.92 99.11 M159.77 91.86L170.83 99.40 M171.61 92.70L183.45 93.20 M171.61 92.70L170.83 99.40 M171.61 92.70L182.75 99.48 M183.45 93.20L195.29 92.97 M183.45 93.20L182.75 99.48 M183.45 93.20L194.67 99.11 M195.29 92.97L207.12 91.88 M195.29 92.97L194.67 99.11 M195.29 92.97L206.58 98.24 M207.12 91.88L218.96 90.02 M207.12 91.88L206.58 98.24 M207.12 91.88L218.50 96.90 M218.96 90.02L230.80 87.61 M218.96 90.02L218.50 96.90 M218.96 90.02L230.42 95.21 M230.80 87.61L242.64 84.92 M230.80 87.61L230.42 95.21 M230.80 87.61L242.33 93.36 M242.64 84.92L254.48 82.30 M242.64 84.92L242.33 93.36 M242.64 84.92L254.25 91.55 M254.48 82.30L266.32 80.09 M254.48 82.30L254.25 91.55 M254.48 82.30L266.17 90.03 M266.32 80.09L278.16 78.61 M266.32 80.09L266.17 90.03 M266.32 80.09L278.08 89.01 M278.16 78.61L290.00 78.08 M278.16 78.61L278.08 89.01 M278.16 78.61L290.00 88.66 M290.00 78.08L301.84 78.60 M290.00 78.08L290.00 88.66 M290.00 78.08L301.92 89.01 M301.84 78.60L313.68 80.08 M301.84 78.60L301.92 89.01 M301.84 78.60L313.83 90.03 M313.68 80.08L325.52 82.28 M313.68 80.08L313.83 90.03 M313.68 80.08L325.75 91.55 M325.52 82.28L337.36 84.86 M325.52 82.28L325.75 91.55 M325.52 82.28L337.67 93.34 M337.36 84.86L349.20 87.45 M337.36 84.86L337.67 93.34 M337.36 84.86L349.58 95.16 M349.20 87.45L361.04 89.68 M349.20 87.45L349.58 95.16 M349.20 87.45L361.50 96.78 M361.04 89.68L372.88 91.25 M361.04 89.68L361.50 96.78 M361.04 89.68L373.42 98.03 M372.88 91.25L384.71 92.00 M372.88 91.25L373.42 98.03 M372.88 91.25L385.33 98.83 M384.71 92.00L396.55 92.00 M384.71 92.00L385.33 98.83 M384.71 92.00L397.25 99.19 M396.55 92.00L408.39 91.56 M396.55 92.00L397.25 99.19 M396.55 92.00L409.17 99.27 M408.39 91.56L420.23 91.18 M408.39 91.56L409.17 99.27 M408.39 91.56L421.08 99.28 M420.23 91.18L432.07 91.30 M420.23 91.18L421.08 99.28 M420.23 91.18L433.00 99.42 M432.07 91.30L443.91 92.08 M432.07 91.30L433.00 99.42 M432.07 91.30L444.92 99.79 M443.91 92.08L455.75 93.35 M443.91 92.08L444.92 99.79 M443.91 92.08L456.83 100.32 M455.75 93.35L467.59 94.73 M455.75 93.35L456.83 100.32 M455.75 93.35L468.75 100.89 M467.59 94.73L479.43 95.90 M467.59 94.73L468.75 100.89 M467.59 94.73L480.67 101.36 M479.43 95.90L491.27 96.70 M479.43 95.90L480.67 101.36 M479.43 95.90L492.58 101.68 M491.27 96.70L503.11 97.15 M491.27 96.70L492.58 101.68 M491.27 96.70L504.50 101.86 M503.11 97.15L514.95 97.37 M503.11 97.15L504.50 101.86 M503.11 97.15L516.42 101.95 M514.95 97.37L526.79 97.46 M514.95 97.37L516.42 101.95 M514.95 97.37L528.33 101.98 M526.79 97.46L538.62 97.49 M526.79 97.46L528.33 101.98 M51.67 101.96L63.58 101.89 M63.58 101.89L75.50 101.71 M63.58 101.89L62.11 106.46 M75.50 101.71L87.42 101.36 M75.50 101.71L74.11 106.40 M75.50 101.71L62.11 106.46 M87.42 101.36L99.33 100.81 M87.42 101.36L86.10 106.27 M87.42 101.36L74.11 106.40 M99.33 100.81L111.25 100.11 M99.33 100.81L98.10 106.07 M99.33 100.81L86.10 106.27 M111.25 100.11L123.17 99.42 M111.25 100.11L110.09 105.82 M111.25 100.11L98.10 106.07 M123.17 99.42L135.08 98.97 M123.17 99.42L122.08 105.57 M123.17 99.42L110.09 105.82 M135.08 98.97L147.00 98.88 M135.08 98.97L134.08 105.39 M135.08 98.97L122.08 105.57 M147.00 98.88L158.92 99.11 M147.00 98.88L146.07 105.34 M147.00 98.88L134.08 105.39 M158.92 99.11L170.83 99.40 M158.92 99.11L158.07 105.38 M158.92 99.11L146.07 105.34 M170.83 99.40L182.75 99.48 M170.83 99.40L170.06 105.42 M170.83 99.40L158.07 105.38 M182.75 99.48L194.67 99.11 M182.75 99.48L182.05 105.34 M182.75 99.48L170.06 105.42 M194.67 99.11L206.58 98.24 M194.67 99.11L194.05 105.05 M194.67 99.11L182.05 105.34 M206.58 98.24L218.50 96.90 M206.58 98.24L206.04 104.53 M206.58 98.24L194.05 105.05 M218.50 96.90L230.42 95.21 M218.50 96.90L218.04 103.79 M218.50 96.90L206.04 104.53 M230.42 95.21L242.33 93.36 M230.42 95.21L230.03 102.87 M230.42 95.21L218.04 103.79 M242.33 93.36L254.25 91.55 M242.33 93.36L242.02 101.88 M242.33 93.36L230.03 102.87 M254.25 91.55L266.17 90.03 M254.25 91.55L254.02 100.91 M254.25 91.55L242.02 101.88 M266.17 90.03L278.08 89.01 M266.17 90.03L266.01 100.09 M266.17 90.03L254.02 100.91 M278.08 89.01L290.00 88.66 M278.08 89.01L278.01 99.55 M278.08 89.01L266.01 100.09 M290.00 88.66L301.92 89.01 M290.00 88.66L290.00 99.36 M290.00 88.66L278.01 99.55 M301.92 89.01L313.83 90.03 M301.92 89.01L301.99 99.55 M301.92 89.01L290.00 99.36 M313.83 90.03L325.75 91.55 M313.83 90.03L313.99 100.09 M313.83 90.03L301.99 99.55 M325.75 91.55L337.67 93.34 M325.75 91.55L325.98 100.91 M325.75 91.55L313.99 100.09 M337.67 93.34L349.58 95.16 M337.67 93.34L337.98 101.87 M337.67 93.34L325.98 100.91 M349.58 95.16L361.50 96.78 M349.58 95.16L349.97 102.86 M349.58 95.16L337.98 101.87 M361.50 96.78L373.42 98.03 M361.50 96.78L361.96 103.76 M361.50 96.78L349.97 102.86 M373.42 98.03L385.33 98.83 M373.42 98.03L373.96 104.49 M373.42 98.03L361.96 103.76 M385.33 98.83L397.25 99.19 M385.33 98.83L385.95 105.02 M385.33 98.83L373.96 104.49 M397.25 99.19L409.17 99.27 M397.25 99.19L397.95 105.35 M397.25 99.19L385.95 105.02 M409.17 99.27L421.08 99.28 M409.17 99.27L409.94 105.52 M409.17 99.27L397.95 105.35 M421.08 99.28L433.00 99.42 M421.08 99.28L421.93 105.63 M421.08 99.28L409.94 105.52 M433.00 99.42L444.92 99.79 M433.00 99.42L433.93 105.73 M433.00 99.42L421.93 105.63 M444.92 99.79L456.83 100.32 M444.92 99.79L445.92 105.86 M444.92 99.79L433.93 105.73 M456.83 100.32L468.75 100.89 M456.83 100.32L457.92 106.02 M456.83 100.32L445.92 105.86 M468.75 100.89L480.67 101.36 M468.75 100.89L469.91 106.19 M468.75 100.89L457.92 106.02 M480.67 101.36L492.58 101.68 M480.67 101.36L481.90 106.32 M480.67 101.36L469.91 106.19 M492.58 101.68L504.50 101.86 M492.58 101.68L493.90 106.41 M492.58 101.68L481.90 106.32 M504.50 101.86L516.42 101.95 M504.50 101.86L505.89 106.46 M504.50 101.86L493.90 106.41 M516.42 101.95L528.33 101.98 M516.42 101.95L517.89 106.49 M516.42 101.95L505.89 106.46 M528.33 101.98L517.89 106.49 M62.11 106.46L74.11 106.40 M62.11 106.46L72.71 110.97 M74.11 106.40L86.10 106.27 M74.11 106.40L72.71 110.97 M74.11 106.40L84.79 110.94 M86.10 106.27L98.10 106.07 M86.10 106.27L84.79 110.94 M86.10 106.27L96.86 110.89 M98.10 106.07L110.09 105.82 M98.10 106.07L96.86 110.89 M98.10 106.07L108.93 110.82 M110.09 105.82L122.08 105.57 M110.09 105.82L108.93 110.82 M110.09 105.82L121.00 110.75 M122.08 105.57L134.08 105.39 M122.08 105.57L121.00 110.75 M122.08 105.57L133.07 110.70 M134.08 105.39L146.07 105.34 M134.08 105.39L133.07 110.70 M134.08 105.39L145.14 110.68 M146.07 105.34L158.07 105.38 M146.07 105.34L145.14 110.68 M146.07 105.34L157.21 110.67 M158.07 105.38L170.06 105.42 M158.07 105.38L157.21 110.67 M158.07 105.38L169.29 110.64 M170.06 105.42L182.05 105.34 M170.06 105.42L169.29 110.64 M170.06 105.42L181.36 110.57 M182.05 105.34L194.05 105.05 M182.05 105.34L181.36 110.57 M182.05 105.34L193.43 110.43 M194.05 105.05L206.04 104.53 M194.05 105.05L193.43 110.43 M194.05 105.05L205.50 110.19 M206.04 104.53L218.04 103.79 M206.04 104.53L205.50 110.19 M206.04 104.53L217.57 109.87 M218.04 103.79L230.03 102.87 M218.04 103.79L217.57 109.87 M218.04 103.79L229.64 109.49 M230.03 102.87L242.02 101.88 M230.03 102.87L229.64 109.49 M230.03 102.87L241.71 109.07 M242.02 101.88L254.02 100.91 M242.02 101.88L241.71 109.07 M242.02 101.88L253.79 108.67 M254.02 100.91L266.01 100.09 M254.02 100.91L253.79 108.67 M254.02 100.91L265.86 108.33 M266.01 100.09L278.01 99.55 M266.01 100.09L265.86 108.33 M266.01 100.09L277.93 108.10 M278.01 99.55L290.00 99.36 M278.01 99.55L277.93 108.10 M278.01 99.55L290.00 108.02 M290.00 99.36L301.99 99.55 M290.00 99.36L290.00 108.02 M290.00 99.36L302.07 108.10 M301.99 99.55L313.99 100.09 M301.99 99.55L302.07 108.10 M301.99 99.55L314.14 108.33 M313.99 100.09L325.98 100.91 M313.99 100.09L314.14 108.33 M313.99 100.09L326.21 108.67 M325.98 100.91L337.98 101.87 M325.98 100.91L326.21 108.67 M325.98 100.91L338.29 109.07 M337.98 101.87L349.97 102.86 M337.98 101.87L338.29 109.07 M337.98 101.87L350.36 109.49 M349.97 102.86L361.96 103.76 M349.97 102.86L350.36 109.49 M349.97 102.86L362.43 109.87 M361.96 103.76L373.96 104.49 M361.96 103.76L362.43 109.87 M361.96 103.76L374.50 110.19 M373.96 104.49L385.95 105.02 M373.96 104.49L374.50 110.19 M373.96 104.49L386.57 110.44 M385.95 105.02L397.95 105.35 M385.95 105.02L386.57 110.44 M385.95 105.02L398.64 110.60 M397.95 105.35L409.94 105.52 M397.95 105.35L398.64 110.60 M397.95 105.35L410.71 110.71 M409.94 105.52L421.93 105.63 M409.94 105.52L410.71 110.71 M409.94 105.52L422.79 110.78 M421.93 105.63L433.93 105.73 M421.93 105.63L422.79 110.78 M421.93 105.63L434.86 110.82 M433.93 105.73L445.92 105.86 M433.93 105.73L434.86 110.82 M433.93 105.73L446.93 110.86 M445.92 105.86L457.92 106.02 M445.92 105.86L446.93 110.86 M445.92 105.86L459.00 110.90 M457.92 106.02L469.91 106.19 M457.92 106.02L459.00 110.90 M457.92 106.02L471.07 110.94 M469.91 106.19L481.90 106.32 M469.91 106.19L471.07 110.94 M469.91 106.19L483.14 110.96 M481.90 106.32L493.90 106.41 M481.90 106.32L483.14 110.96 M481.90 106.32L495.21 110.98 M493.90 106.41L505.89 106.46 M493.90 106.41L495.21 110.98 M493.90 106.41L507.29 110.99 M505.89 106.46L517.89 106.49 M505.89 106.46L507.29 110.99 M72.71 110.97L84.79 110.94 M84.79 110.94L96.86 110.89 M96.86 110.89L108.93 110.82 M96.86 110.89L95.62 115.48 M108.93 110.82L121.00 110.75 M108.93 110.82L107.77 115.46 M108.93 110.82L95.62 115.48 M121.00 110.75L133.07 110.70 M121.00 110.75L119.92 115.45 M121.00 110.75L107.77 115.46 M133.07 110.70L145.14 110.68 M133.07 110.70L132.07 115.44 M133.07 110.70L119.92 115.45 M145.14 110.68L157.21 110.67 M145.14 110.68L144.21 115.43 M145.14 110.68L132.07 115.44 M157.21 110.67L169.29 110.64 M157.21 110.67L156.36 115.42 M157.21 110.67L144.21 115.43 M169.29 110.64L181.36 110.57 M169.29 110.64L168.51 115.41 M169.29 110.64L156.36 115.42 M181.36 110.57L193.43 110.43 M181.36 110.57L180.66 115.37 M181.36 110.57L168.51 115.41 M193.43 110.43L205.50 110.19 M193.43 110.43L192.81 115.32 M193.43 110.43L180.66 115.37 M205.50 110.19L217.57 109.87 M205.50 110.19L204.96 115.24 M205.50 110.19L192.81 115.32 M217.57 109.87L229.64 109.49 M217.57 109.87L217.11 115.14 M217.57 109.87L204.96 115.24 M229.64 109.49L241.71 109.07 M229.64 109.49L229.26 115.01 M229.64 109.49L217.11 115.14 M241.71 109.07L253.79 108.67 M241.71 109.07L241.40 114.87 M241.71 109.07L229.26 115.01 M253.79 108.67L265.86 108.33 M253.79 108.67L253.55 114.74 M253.79 108.67L241.40 114.87 M265.86 108.33L277.93 108.10 M265.86 108.33L265.70 114.63 M265.86 108.33L253.55 114.74 M277.93 108.10L290.00 108.02 M277.93 108.10L277.85 114.56 M277.93 108.10L265.70 114.63 M290.00 108.02L302.07 108.10 M290.00 108.02L290.00 114.53 M290.00 108.02L277.85 114.56 M302.07 108.10L314.14 108.33 M302.07 108.10L302.15 114.56 M302.07 108.10L290.00 114.53 M314.14 108.33L326.21 108.67 M314.14 108.33L314.30 114.63 M314.14 108.33L302.15 114.56 M326.21 108.67L338.29 109.07 M326.21 108.67L326.45 114.74 M326.21 108.67L314.30 114.63 M338.29 109.07L350.36 109.49 M338.29 109.07L338.60 114.87 M338.29 109.07L326.45 114.74 M350.36 109.49L362.43 109.87 M350.36 109.49L350.74 115.01 M350.36 109.49L338.60 114.87 M362.43 109.87L374.50 110.19 M362.43 109.87L362.89 115.14 M362.43 109.87L350.74 115.01 M374.50 110.19L386.57 110.44 M374.50 110.19L375.04 115.24 M374.50 110.19L362.89 115.14 M386.57 110.44L398.64 110.60 M386.57 110.44L387.19 115.33 M386.57 110.44L375.04 115.24 M398.64 110.60L410.71 110.71 M398.64 110.60L399.34 115.38 M398.64 110.60L387.19 115.33 M410.71 110.71L422.79 110.78 M410.71 110.71L411.49 115.42 M410.71 110.71L399.34 115.38 M422.79 110.78L434.86 110.82 M422.79 110.78L423.64 115.45 M422.79 110.78L411.49 115.42 M434.86 110.82L446.93 110.86 M434.86 110.82L435.79 115.47 M434.86 110.82L423.64 115.45 M446.93 110.86L459.00 110.90 M446.93 110.86L447.93 115.48 M446.93 110.86L435.79 115.47 M459.00 110.90L471.07 110.94 M459.00 110.90L460.08 115.48 M459.00 110.90L447.93 115.48 M471.07 110.94L483.14 110.96 M471.07 110.94L472.23 115.49 M471.07 110.94L460.08 115.48 M483.14 110.96L495.21 110.98 M483.14 110.96L484.38 115.49 M483.14 110.96L472.23 115.49 M495.21 110.98L507.29 110.99 M495.21 110.98L484.38 115.49 M95.62 115.48L107.77 115.46 M107.77 115.46L119.92 115.45 M107.77 115.46L118.83 119.99 M119.92 115.45L132.07 115.44 M119.92 115.45L118.83 119.99 M119.92 115.45L131.06 119.99 M132.07 115.44L144.21 115.43 M132.07 115.44L131.06 119.99 M132.07 115.44L143.29 119.99 M144.21 115.43L156.36 115.42 M144.21 115.43L143.29 119.99 M144.21 115.43L155.51 119.98 M156.36 115.42L168.51 115.41 M156.36 115.42L155.51 119.98 M156.36 115.42L167.74 119.98 M168.51 115.41L180.66 115.37 M168.51 115.41L167.74 119.98 M168.51 115.41L179.96 119.97 M180.66 115.37L192.81 115.32 M180.66 115.37L179.96 119.97 M180.66 115.37L192.19 119.96 M192.81 115.32L204.96 115.24 M192.81 115.32L192.19 119.96 M192.81 115.32L204.42 119.93 M204.96 115.24L217.11 115.14 M204.96 115.24L204.42 119.93 M204.96 115.24L216.64 119.91 M217.11 115.14L229.26 115.01 M217.11 115.14L216.64 119.91 M217.11 115.14L228.87 119.88 M229.26 115.01L241.40 114.87 M229.26 115.01L228.87 119.88 M229.26 115.01L241.10 119.84 M241.40 114.87L253.55 114.74 M241.40 114.87L241.10 119.84 M241.40 114.87L253.32 119.81 M253.55 114.74L265.70 114.63 M253.55 114.74L253.32 119.81 M253.55 114.74L265.55 119.78 M265.70 114.63L277.85 114.56 M265.70 114.63L265.55 119.78 M265.70 114.63L277.77 119.76 M277.85 114.56L290.00 114.53 M277.85 114.56L277.77 119.76 M277.85 114.56L290.00 119.76 M290.00 114.53L302.15 114.56 M290.00 114.53L290.00 119.76 M290.00 114.53L302.23 119.76 M302.15 114.56L314.30 114.63 M302.15 114.56L302.23 119.76 M302.15 114.56L314.45 119.78 M314.30 114.63L326.45 114.74 M314.30 114.63L314.45 119.78 M314.30 114.63L326.68 119.81 M326.45 114.74L338.60 114.87 M326.45 114.74L326.68 119.81 M326.45 114.74L338.90 119.84 M338.60 114.87L350.74 115.01 M338.60 114.87L338.90 119.84 M338.60 114.87L351.13 119.88 M350.74 115.01L362.89 115.14 M350.74 115.01L351.13 119.88 M350.74 115.01L363.36 119.91 M362.89 115.14L375.04 115.24 M362.89 115.14L363.36 119.91 M362.89 115.14L375.58 119.94 M375.04 115.24L387.19 115.33 M375.04 115.24L375.58 119.94 M375.04 115.24L387.81 119.96 M387.19 115.33L399.34 115.38 M387.19 115.33L387.81 119.96 M387.19 115.33L400.04 119.97 M399.34 115.38L411.49 115.42 M399.34 115.38L400.04 119.97 M399.34 115.38L412.26 119.98 M411.49 115.42L423.64 115.45 M411.49 115.42L412.26 119.98 M411.49 115.42L424.49 119.99 M423.64 115.45L435.79 115.47 M423.64 115.45L424.49 119.99 M423.64 115.45L436.71 119.99 M435.79 115.47L447.93 115.48 M435.79 115.47L436.71 119.99 M435.79 115.47L448.94 120.00 M447.93 115.48L460.08 115.48 M447.93 115.48L448.94 120.00 M447.93 115.48L461.17 120.00 M460.08 115.48L472.23 115.49 M460.08 115.48L461.17 120.00 M472.23 115.49L484.38 115.49 M118.83 119.99L131.06 119.99 M131.06 119.99L143.29 119.99 M143.29 119.99L155.51 119.98 M155.51 119.98L167.74 119.98 M167.74 119.98L179.96 119.97 M167.74 119.98L166.96 124.50 M179.96 119.97L192.19 119.96 M179.96 119.97L179.27 124.49 M179.96 119.97L166.96 124.50 M192.19 119.96L204.42 119.93 M192.19 119.96L191.57 124.49 M192.19 119.96L179.27 124.49 M204.42 119.93L216.64 119.91 M204.42 119.93L203.88 124.49 M204.42 119.93L191.57 124.49 M216.64 119.91L228.87 119.88 M216.64 119.91L216.18 124.48 M216.64 119.91L203.88 124.49 M228.87 119.88L241.10 119.84 M228.87 119.88L228.48 124.48 M228.87 119.88L216.18 124.48 M241.10 119.84L253.32 119.81 M241.10 119.84L240.79 124.47 M241.10 119.84L228.48 124.48 M253.32 119.81L265.55 119.78 M253.32 119.81L253.09 124.46 M253.32 119.81L240.79 124.47 M265.55 119.78L277.77 119.76 M265.55 119.78L265.39 124.46 M265.55 119.78L253.09 124.46 M277.77 119.76L290.00 119.76 M277.77 119.76L277.70 124.45 M277.77 119.76L265.39 124.46 M290.00 119.76L302.23 119.76 M290.00 119.76L290.00 124.45 M290.00 119.76L277.70 124.45 M302.23 119.76L314.45 119.78 M302.23 119.76L302.30 124.45 M302.23 119.76L290.00 124.45 M314.45 119.78L326.68 119.81 M314.45 119.78L314.61 124.46 M314.45 119.78L302.30 124.45 M326.68 119.81L338.90 119.84 M326.68 119.81L326.91 124.46 M326.68 119.81L314.61 124.46 M338.90 119.84L351.13 119.88 M338.90 119.84L339.21 124.47 M338.90 119.84L326.91 124.46 M351.13 119.88L363.36 119.91 M351.13 119.88L351.52 124.48 M351.13 119.88L339.21 124.47 M363.36 119.91L375.58 119.94 M363.36 119.91L363.82 124.48 M363.36 119.91L351.52 124.48 M375.58 119.94L387.81 119.96 M375.58 119.94L376.12 124.49 M375.58 119.94L363.82 124.48 M387.81 119.96L400.04 119.97 M387.81 119.96L388.43 124.49 M387.81 119.96L376.12 124.49 M400.04 119.97L412.26 119.98 M400.04 119.97L400.73 124.49 M400.04 119.97L388.43 124.49 M412.26 119.98L424.49 119.99 M412.26 119.98L413.04 124.50 M412.26 119.98L400.73 124.49 M424.49 119.99L436.71 119.99 M424.49 119.99L413.04 124.50 M436.71 119.99L448.94 120.00 M448.94 120.00L461.17 120.00 M166.96 124.50L179.27 124.49 M179.27 124.49L191.57 124.49 M191.57 124.49L203.88 124.49 M203.88 124.49L216.18 124.48 M216.18 124.48L228.48 124.48 M228.48 124.48L240.79 124.47 M240.79 124.47L253.09 124.46 M240.79 124.47L252.86 128.99 M253.09 124.46L265.39 124.46 M253.09 124.46L252.86 128.99 M253.09 124.46L265.24 128.99 M265.39 124.46L277.70 124.45 M265.39 124.46L265.24 128.99 M265.39 124.46L277.62 128.99 M277.70 124.45L290.00 124.45 M277.70 124.45L277.62 128.99 M277.70 124.45L290.00 128.99 M290.00 124.45L302.30 124.45 M290.00 124.45L290.00 128.99 M290.00 124.45L302.38 128.99 M302.30 124.45L314.61 124.46 M302.30 124.45L302.38 128.99 M302.30 124.45L314.76 128.99 M314.61 124.46L326.91 124.46 M314.61 124.46L314.76 128.99 M314.61 124.46L327.14 128.99 M326.91 124.46L339.21 124.47 M326.91 124.46L327.14 128.99 M339.21 124.47L351.52 124.48 M351.52 124.48L363.82 124.48 M363.82 124.48L376.12 124.49 M376.12 124.49L388.43 124.49 M388.43 124.49L400.73 124.49 M400.73 124.49L413.04 124.50 M252.86 128.99L265.24 128.99 M265.24 128.99L277.62 128.99 M277.62 128.99L290.00 128.99 M290.00 128.99L302.38 128.99 M302.38 128.99L314.76 128.99 M314.76 128.99L327.14 128.99" stroke="currentColor" stroke-width=".55" opacity=".28"/>
-                  <g fill="currentColor" opacity=".5"><circle cx="256.57" cy="56.99" r=".65"/><circle cx="267.71" cy="56.99" r=".65"/><circle cx="278.86" cy="56.99" r=".65"/><circle cx="290.00" cy="56.99" r=".65"/><circle cx="301.14" cy="56.99" r=".65"/><circle cx="312.29" cy="56.99" r=".65"/><circle cx="323.43" cy="56.99" r=".65"/><circle cx="177.80" cy="61.48" r=".65"/><circle cx="189.02" cy="61.49" r=".65"/><circle cx="200.24" cy="61.49" r=".65"/><circle cx="211.46" cy="61.49" r=".65"/><circle cx="222.68" cy="61.48" r=".65"/><circle cx="233.90" cy="61.48" r=".65"/><circle cx="245.12" cy="61.47" r=".65"/><circle cx="256.34" cy="61.46" r=".65"/><circle cx="267.56" cy="61.46" r=".65"/><circle cx="278.78" cy="61.45" r=".65"/><circle cx="290.00" cy="61.45" r=".65"/><circle cx="301.22" cy="61.45" r=".65"/><circle cx="312.44" cy="61.46" r=".65"/><circle cx="323.66" cy="61.46" r=".65"/><circle cx="334.88" cy="61.47" r=".65"/><circle cx="346.10" cy="61.48" r=".65"/><circle cx="357.32" cy="61.48" r=".65"/><circle cx="368.54" cy="61.48" r=".65"/><circle cx="379.76" cy="61.49" r=".65"/><circle cx="390.98" cy="61.49" r=".65"/><circle cx="402.20" cy="61.49" r=".65"/><circle cx="131.83" cy="65.87" r=".65"/><circle cx="143.13" cy="65.85" r=".65"/><circle cx="154.43" cy="65.85" r=".65"/><circle cx="165.73" cy="65.87" r=".65"/><circle cx="177.02" cy="65.90" r=".65"/><circle cx="188.32" cy="65.92" r=".65"/><circle cx="199.62" cy="65.93" r=".65"/><circle cx="210.92" cy="65.92" r=".65"/><circle cx="222.21" cy="65.90" r=".65"/><circle cx="233.51" cy="65.87" r=".65"/><circle cx="244.81" cy="65.84" r=".65"/><circle cx="256.11" cy="65.81" r=".65"/><circle cx="267.40" cy="65.78" r=".65"/><circle cx="278.70" cy="65.76" r=".65"/><circle cx="290.00" cy="65.76" r=".65"/><circle cx="301.30" cy="65.76" r=".65"/><circle cx="312.60" cy="65.78" r=".65"/><circle cx="323.89" cy="65.81" r=".65"/><circle cx="335.19" cy="65.84" r=".65"/><circle cx="346.49" cy="65.87" r=".65"/><circle cx="357.79" cy="65.90" r=".65"/><circle cx="369.08" cy="65.92" r=".65"/><circle cx="380.38" cy="65.92" r=".65"/><circle cx="391.68" cy="65.91" r=".65"/><circle cx="402.98" cy="65.90" r=".65"/><circle cx="414.27" cy="65.89" r=".65"/><circle cx="425.57" cy="65.89" r=".65"/><circle cx="436.87" cy="65.91" r=".65"/><circle cx="448.17" cy="65.93" r=".65"/><circle cx="108.00" cy="70.25" r=".65"/><circle cx="119.38" cy="70.10" r=".65"/><circle cx="130.75" cy="69.95" r=".65"/><circle cx="142.12" cy="69.86" r=".65"/><circle cx="153.50" cy="69.86" r=".65"/><circle cx="164.88" cy="69.95" r=".65"/><circle cx="176.25" cy="70.06" r=".65"/><circle cx="187.62" cy="70.17" r=".65"/><circle cx="199.00" cy="70.21" r=".65"/><circle cx="210.38" cy="70.19" r=".65"/><circle cx="221.75" cy="70.12" r=".65"/><circle cx="233.12" cy="70.00" r=".65"/><circle cx="244.50" cy="69.87" r=".65"/><circle cx="255.88" cy="69.74" r=".65"/><circle cx="267.25" cy="69.63" r=".65"/><circle cx="278.62" cy="69.56" r=".65"/><circle cx="290.00" cy="69.53" r=".65"/><circle cx="301.38" cy="69.56" r=".65"/><circle cx="312.75" cy="69.63" r=".65"/><circle cx="324.12" cy="69.74" r=".65"/><circle cx="335.50" cy="69.87" r=".65"/><circle cx="346.88" cy="69.99" r=".65"/><circle cx="358.25" cy="70.09" r=".65"/><circle cx="369.62" cy="70.14" r=".65"/><circle cx="381.00" cy="70.13" r=".65"/><circle cx="392.38" cy="70.07" r=".65"/><circle cx="403.75" cy="69.99" r=".65"/><circle cx="415.12" cy="69.92" r=".65"/><circle cx="426.50" cy="69.92" r=".65"/><circle cx="437.88" cy="69.99" r=".65"/><circle cx="449.25" cy="70.10" r=".65"/><circle cx="460.62" cy="70.24" r=".65"/><circle cx="472.00" cy="70.35" r=".65"/><circle cx="83.86" cy="74.80" r=".65"/><circle cx="95.31" cy="74.56" r=".65"/><circle cx="106.76" cy="74.19" r=".65"/><circle cx="118.21" cy="73.72" r=".65"/><circle cx="129.67" cy="73.26" r=".65"/><circle cx="141.12" cy="72.98" r=".65"/><circle cx="152.57" cy="72.98" r=".65"/><circle cx="164.02" cy="73.24" r=".65"/><circle cx="175.48" cy="73.62" r=".65"/><circle cx="186.93" cy="73.95" r=".65"/><circle cx="198.38" cy="74.10" r=".65"/><circle cx="209.83" cy="74.05" r=".65"/><circle cx="221.29" cy="73.82" r=".65"/><circle cx="232.74" cy="73.47" r=".65"/><circle cx="244.19" cy="73.07" r=".65"/><circle cx="255.64" cy="72.67" r=".65"/><circle cx="267.10" cy="72.33" r=".65"/><circle cx="278.55" cy="72.10" r=".65"/><circle cx="290.00" cy="72.02" r=".65"/><circle cx="301.45" cy="72.10" r=".65"/><circle cx="312.90" cy="72.33" r=".65"/><circle cx="324.36" cy="72.66" r=".65"/><circle cx="335.81" cy="73.05" r=".65"/><circle cx="347.26" cy="73.42" r=".65"/><circle cx="358.71" cy="73.69" r=".65"/><circle cx="370.17" cy="73.81" r=".65"/><circle cx="381.62" cy="73.72" r=".65"/><circle cx="393.07" cy="73.45" r=".65"/><circle cx="404.52" cy="73.11" r=".65"/><circle cx="415.98" cy="72.85" r=".65"/><circle cx="427.43" cy="72.83" r=".65"/><circle cx="438.88" cy="73.07" r=".65"/><circle cx="450.33" cy="73.51" r=".65"/><circle cx="461.79" cy="74.00" r=".65"/><circle cx="473.24" cy="74.42" r=".65"/><circle cx="484.69" cy="74.71" r=".65"/><circle cx="496.14" cy="74.87" r=".65"/><circle cx="70.93" cy="79.32" r=".65"/><circle cx="82.46" cy="79.03" r=".65"/><circle cx="93.99" cy="78.49" r=".65"/><circle cx="105.52" cy="77.62" r=".65"/><circle cx="117.05" cy="76.51" r=".65"/><circle cx="128.58" cy="75.45" r=".65"/><circle cx="140.11" cy="74.79" r=".65"/><circle cx="151.64" cy="74.80" r=".65"/><circle cx="163.17" cy="75.40" r=".65"/><circle cx="174.70" cy="76.28" r=".65"/><circle cx="186.23" cy="77.03" r=".65"/><circle cx="197.76" cy="77.37" r=".65"/><circle cx="209.29" cy="77.23" r=".65"/><circle cx="220.82" cy="76.67" r=".65"/><circle cx="232.35" cy="75.83" r=".65"/><circle cx="243.88" cy="74.87" r=".65"/><circle cx="255.41" cy="73.91" r=".65"/><circle cx="266.94" cy="73.09" r=".65"/><circle cx="278.47" cy="72.55" r=".65"/><circle cx="290.00" cy="72.36" r=".65"/><circle cx="301.53" cy="72.55" r=".65"/><circle cx="313.06" cy="73.09" r=".65"/><circle cx="324.59" cy="73.89" r=".65"/><circle cx="336.12" cy="74.81" r=".65"/><circle cx="347.65" cy="75.68" r=".65"/><circle cx="359.18" cy="76.32" r=".65"/><circle cx="370.71" cy="76.55" r=".65"/><circle cx="382.24" cy="76.28" r=".65"/><circle cx="393.77" cy="75.55" r=".65"/><circle cx="405.30" cy="74.64" r=".65"/><circle cx="416.83" cy="73.96" r=".65"/><circle cx="428.36" cy="73.88" r=".65"/><circle cx="439.89" cy="74.51" r=".65"/><circle cx="451.42" cy="75.64" r=".65"/><circle cx="462.95" cy="76.92" r=".65"/><circle cx="474.48" cy="78.00" r=".65"/><circle cx="486.01" cy="78.75" r=".65"/><circle cx="497.54" cy="79.17" r=".65"/><circle cx="509.07" cy="79.38" r=".65"/><circle cx="57.86" cy="83.90" r=".65"/><circle cx="69.46" cy="83.69" r=".65"/><circle cx="81.07" cy="83.21" r=".65"/><circle cx="92.68" cy="82.28" r=".65"/><circle cx="104.29" cy="80.80" r=".65"/><circle cx="115.89" cy="78.92" r=".65"/><circle cx="127.50" cy="77.10" r=".65"/><circle cx="139.11" cy="75.98" r=".65"/><circle cx="150.71" cy="75.97" r=".65"/><circle cx="162.32" cy="76.99" r=".65"/><circle cx="173.93" cy="78.45" r=".65"/><circle cx="185.54" cy="79.67" r=".65"/><circle cx="197.14" cy="80.17" r=".65"/><circle cx="208.75" cy="79.82" r=".65"/><circle cx="220.36" cy="78.74" r=".65"/><circle cx="231.96" cy="77.16" r=".65"/><circle cx="243.57" cy="75.34" r=".65"/><circle cx="255.18" cy="73.55" r=".65"/><circle cx="266.79" cy="72.03" r=".65"/><circle cx="278.39" cy="71.01" r=".65"/><circle cx="290.00" cy="70.66" r=".65"/><circle cx="301.61" cy="71.01" r=".65"/><circle cx="313.21" cy="72.02" r=".65"/><circle cx="324.82" cy="73.52" r=".65"/><circle cx="336.43" cy="75.24" r=".65"/><circle cx="348.04" cy="76.89" r=".65"/><circle cx="359.64" cy="78.11" r=".65"/><circle cx="371.25" cy="78.59" r=".65"/><circle cx="382.86" cy="78.15" r=".65"/><circle cx="394.46" cy="76.89" r=".65"/><circle cx="406.07" cy="75.30" r=".65"/><circle cx="417.68" cy="74.11" r=".65"/><circle cx="429.29" cy="73.98" r=".65"/><circle cx="440.89" cy="75.10" r=".65"/><circle cx="452.50" cy="77.13" r=".65"/><circle cx="464.11" cy="79.40" r=".65"/><circle cx="475.71" cy="81.33" r=".65"/><circle cx="487.32" cy="82.66" r=".65"/><circle cx="498.93" cy="83.42" r=".65"/><circle cx="510.54" cy="83.78" r=".65"/><circle cx="522.14" cy="83.93" r=".65"/><circle cx="44.62" cy="88.46" r=".65"/><circle cx="56.31" cy="88.37" r=".65"/><circle cx="67.99" cy="88.11" r=".65"/><circle cx="79.68" cy="87.51" r=".65"/><circle cx="91.36" cy="86.35" r=".65"/><circle cx="103.05" cy="84.51" r=".65"/><circle cx="114.73" cy="82.17" r=".65"/><circle cx="126.42" cy="79.90" r=".65"/><circle cx="138.10" cy="78.49" r=".65"/><circle cx="149.79" cy="78.46" r=".65"/><circle cx="161.47" cy="79.67" r=".65"/><circle cx="173.15" cy="81.41" r=".65"/><circle cx="184.84" cy="82.80" r=".65"/><circle cx="196.52" cy="83.24" r=".65"/><circle cx="208.21" cy="82.56" r=".65"/><circle cx="219.89" cy="80.90" r=".65"/><circle cx="231.58" cy="78.57" r=".65"/><circle cx="243.26" cy="75.91" r=".65"/><circle cx="254.95" cy="73.30" r=".65"/><circle cx="266.63" cy="71.09" r=".65"/><circle cx="278.32" cy="69.61" r=".65"/><circle cx="290.00" cy="69.08" r=".65"/><circle cx="301.68" cy="69.60" r=".65"/><circle cx="313.37" cy="71.08" r=".65"/><circle cx="325.05" cy="73.26" r=".65"/><circle cx="336.74" cy="75.79" r=".65"/><circle cx="348.42" cy="78.23" r=".65"/><circle cx="360.11" cy="80.13" r=".65"/><circle cx="371.79" cy="81.06" r=".65"/><circle cx="383.48" cy="80.80" r=".65"/><circle cx="395.16" cy="79.46" r=".65"/><circle cx="406.85" cy="77.64" r=".65"/><circle cx="418.53" cy="76.27" r=".65"/><circle cx="430.21" cy="76.17" r=".65"/><circle cx="441.90" cy="77.57" r=".65"/><circle cx="453.58" cy="80.07" r=".65"/><circle cx="465.27" cy="82.86" r=".65"/><circle cx="476.95" cy="85.23" r=".65"/><circle cx="488.64" cy="86.86" r=".65"/><circle cx="500.32" cy="87.79" r=".65"/><circle cx="512.01" cy="88.23" r=".65"/><circle cx="523.69" cy="88.41" r=".65"/><circle cx="535.38" cy="88.48" r=".65"/><circle cx="43.00" cy="92.97" r=".65"/><circle cx="54.76" cy="92.88" r=".65"/><circle cx="66.52" cy="92.65" r=".65"/><circle cx="78.29" cy="92.10" r=".65"/><circle cx="90.05" cy="91.04" r=".65"/><circle cx="101.81" cy="89.36" r=".65"/><circle cx="113.57" cy="87.22" r=".65"/><circle cx="125.33" cy="85.15" r=".65"/><circle cx="137.10" cy="83.84" r=".65"/><circle cx="148.86" cy="83.77" r=".65"/><circle cx="160.62" cy="84.80" r=".65"/><circle cx="172.38" cy="86.26" r=".65"/><circle cx="184.14" cy="87.34" r=".65"/><circle cx="195.90" cy="87.46" r=".65"/><circle cx="207.67" cy="86.45" r=".65"/><circle cx="219.43" cy="84.45" r=".65"/><circle cx="231.19" cy="81.77" r=".65"/><circle cx="242.95" cy="78.74" r=".65"/><circle cx="254.71" cy="75.77" r=".65"/><circle cx="266.48" cy="73.27" r=".65"/><circle cx="278.24" cy="71.59" r=".65"/><circle cx="290.00" cy="71.00" r=".65"/><circle cx="301.76" cy="71.59" r=".65"/><circle cx="313.52" cy="73.26" r=".65"/><circle cx="325.29" cy="75.74" r=".65"/><circle cx="337.05" cy="78.64" r=".65"/><circle cx="348.81" cy="81.49" r=".65"/><circle cx="360.57" cy="83.83" r=".65"/><circle cx="372.33" cy="85.25" r=".65"/><circle cx="384.10" cy="85.53" r=".65"/><circle cx="395.86" cy="84.76" r=".65"/><circle cx="407.62" cy="83.49" r=".65"/><circle cx="419.38" cy="82.50" r=".65"/><circle cx="431.14" cy="82.51" r=".65"/><circle cx="442.90" cy="83.75" r=".65"/><circle cx="454.67" cy="85.88" r=".65"/><circle cx="466.43" cy="88.24" r=".65"/><circle cx="478.19" cy="90.24" r=".65"/><circle cx="489.95" cy="91.61" r=".65"/><circle cx="501.71" cy="92.40" r=".65"/><circle cx="513.48" cy="92.77" r=".65"/><circle cx="525.24" cy="92.93" r=".65"/><circle cx="537.00" cy="92.98" r=".65"/><circle cx="41.38" cy="97.48" r=".65"/><circle cx="53.21" cy="97.42" r=".65"/><circle cx="65.05" cy="97.27" r=".65"/><circle cx="76.89" cy="96.90" r=".65"/><circle cx="88.73" cy="96.20" r=".65"/><circle cx="100.57" cy="95.07" r=".65"/><circle cx="112.41" cy="93.64" r=".65"/><circle cx="124.25" cy="92.25" r=".65"/><circle cx="136.09" cy="91.35" r=".65"/><circle cx="147.93" cy="91.26" r=".65"/><circle cx="159.77" cy="91.86" r=".65"/><circle cx="171.61" cy="92.70" r=".65"/><circle cx="183.45" cy="93.20" r=".65"/><circle cx="195.29" cy="92.97" r=".65"/><circle cx="207.12" cy="91.88" r=".65"/><circle cx="218.96" cy="90.02" r=".65"/><circle cx="230.80" cy="87.61" r=".65"/><circle cx="242.64" cy="84.92" r=".65"/><circle cx="254.48" cy="82.30" r=".65"/><circle cx="266.32" cy="80.09" r=".65"/><circle cx="278.16" cy="78.61" r=".65"/><circle cx="290.00" cy="78.08" r=".65"/><circle cx="301.84" cy="78.60" r=".65"/><circle cx="313.68" cy="80.08" r=".65"/><circle cx="325.52" cy="82.28" r=".65"/><circle cx="337.36" cy="84.86" r=".65"/><circle cx="349.20" cy="87.45" r=".65"/><circle cx="361.04" cy="89.68" r=".65"/><circle cx="372.88" cy="91.25" r=".65"/><circle cx="384.71" cy="92.00" r=".65"/><circle cx="396.55" cy="92.00" r=".65"/><circle cx="408.39" cy="91.56" r=".65"/><circle cx="420.23" cy="91.18" r=".65"/><circle cx="432.07" cy="91.30" r=".65"/><circle cx="443.91" cy="92.08" r=".65"/><circle cx="455.75" cy="93.35" r=".65"/><circle cx="467.59" cy="94.73" r=".65"/><circle cx="479.43" cy="95.90" r=".65"/><circle cx="491.27" cy="96.70" r=".65"/><circle cx="503.11" cy="97.15" r=".65"/><circle cx="514.95" cy="97.37" r=".65"/><circle cx="526.79" cy="97.46" r=".65"/><circle cx="538.62" cy="97.49" r=".65"/><circle cx="51.67" cy="101.96" r=".65"/><circle cx="63.58" cy="101.89" r=".65"/><circle cx="75.50" cy="101.71" r=".65"/><circle cx="87.42" cy="101.36" r=".65"/><circle cx="99.33" cy="100.81" r=".65"/><circle cx="111.25" cy="100.11" r=".65"/><circle cx="123.17" cy="99.42" r=".65"/><circle cx="135.08" cy="98.97" r=".65"/><circle cx="147.00" cy="98.88" r=".65"/><circle cx="158.92" cy="99.11" r=".65"/><circle cx="170.83" cy="99.40" r=".65"/><circle cx="182.75" cy="99.48" r=".65"/><circle cx="194.67" cy="99.11" r=".65"/><circle cx="206.58" cy="98.24" r=".65"/><circle cx="218.50" cy="96.90" r=".65"/><circle cx="230.42" cy="95.21" r=".65"/><circle cx="242.33" cy="93.36" r=".65"/><circle cx="254.25" cy="91.55" r=".65"/><circle cx="266.17" cy="90.03" r=".65"/><circle cx="278.08" cy="89.01" r=".65"/><circle cx="290.00" cy="88.66" r=".65"/><circle cx="301.92" cy="89.01" r=".65"/><circle cx="313.83" cy="90.03" r=".65"/><circle cx="325.75" cy="91.55" r=".65"/><circle cx="337.67" cy="93.34" r=".65"/><circle cx="349.58" cy="95.16" r=".65"/><circle cx="361.50" cy="96.78" r=".65"/><circle cx="373.42" cy="98.03" r=".65"/><circle cx="385.33" cy="98.83" r=".65"/><circle cx="397.25" cy="99.19" r=".65"/><circle cx="409.17" cy="99.27" r=".65"/><circle cx="421.08" cy="99.28" r=".65"/><circle cx="433.00" cy="99.42" r=".65"/><circle cx="444.92" cy="99.79" r=".65"/><circle cx="456.83" cy="100.32" r=".65"/><circle cx="468.75" cy="100.89" r=".65"/><circle cx="480.67" cy="101.36" r=".65"/><circle cx="492.58" cy="101.68" r=".65"/><circle cx="504.50" cy="101.86" r=".65"/><circle cx="516.42" cy="101.95" r=".65"/><circle cx="528.33" cy="101.98" r=".65"/><circle cx="62.11" cy="106.46" r=".65"/><circle cx="74.11" cy="106.40" r=".65"/><circle cx="86.10" cy="106.27" r=".65"/><circle cx="98.10" cy="106.07" r=".65"/><circle cx="110.09" cy="105.82" r=".65"/><circle cx="122.08" cy="105.57" r=".65"/><circle cx="134.08" cy="105.39" r=".65"/><circle cx="146.07" cy="105.34" r=".65"/><circle cx="158.07" cy="105.38" r=".65"/><circle cx="170.06" cy="105.42" r=".65"/><circle cx="182.05" cy="105.34" r=".65"/><circle cx="194.05" cy="105.05" r=".65"/><circle cx="206.04" cy="104.53" r=".65"/><circle cx="218.04" cy="103.79" r=".65"/><circle cx="230.03" cy="102.87" r=".65"/><circle cx="242.02" cy="101.88" r=".65"/><circle cx="254.02" cy="100.91" r=".65"/><circle cx="266.01" cy="100.09" r=".65"/><circle cx="278.01" cy="99.55" r=".65"/><circle cx="290.00" cy="99.36" r=".65"/><circle cx="301.99" cy="99.55" r=".65"/><circle cx="313.99" cy="100.09" r=".65"/><circle cx="325.98" cy="100.91" r=".65"/><circle cx="337.98" cy="101.87" r=".65"/><circle cx="349.97" cy="102.86" r=".65"/><circle cx="361.96" cy="103.76" r=".65"/><circle cx="373.96" cy="104.49" r=".65"/><circle cx="385.95" cy="105.02" r=".65"/><circle cx="397.95" cy="105.35" r=".65"/><circle cx="409.94" cy="105.52" r=".65"/><circle cx="421.93" cy="105.63" r=".65"/><circle cx="433.93" cy="105.73" r=".65"/><circle cx="445.92" cy="105.86" r=".65"/><circle cx="457.92" cy="106.02" r=".65"/><circle cx="469.91" cy="106.19" r=".65"/><circle cx="481.90" cy="106.32" r=".65"/><circle cx="493.90" cy="106.41" r=".65"/><circle cx="505.89" cy="106.46" r=".65"/><circle cx="517.89" cy="106.49" r=".65"/><circle cx="72.71" cy="110.97" r=".65"/><circle cx="84.79" cy="110.94" r=".65"/><circle cx="96.86" cy="110.89" r=".65"/><circle cx="108.93" cy="110.82" r=".65"/><circle cx="121.00" cy="110.75" r=".65"/><circle cx="133.07" cy="110.70" r=".65"/><circle cx="145.14" cy="110.68" r=".65"/><circle cx="157.21" cy="110.67" r=".65"/><circle cx="169.29" cy="110.64" r=".65"/><circle cx="181.36" cy="110.57" r=".65"/><circle cx="193.43" cy="110.43" r=".65"/><circle cx="205.50" cy="110.19" r=".65"/><circle cx="217.57" cy="109.87" r=".65"/><circle cx="229.64" cy="109.49" r=".65"/><circle cx="241.71" cy="109.07" r=".65"/><circle cx="253.79" cy="108.67" r=".65"/><circle cx="265.86" cy="108.33" r=".65"/><circle cx="277.93" cy="108.10" r=".65"/><circle cx="290.00" cy="108.02" r=".65"/><circle cx="302.07" cy="108.10" r=".65"/><circle cx="314.14" cy="108.33" r=".65"/><circle cx="326.21" cy="108.67" r=".65"/><circle cx="338.29" cy="109.07" r=".65"/><circle cx="350.36" cy="109.49" r=".65"/><circle cx="362.43" cy="109.87" r=".65"/><circle cx="374.50" cy="110.19" r=".65"/><circle cx="386.57" cy="110.44" r=".65"/><circle cx="398.64" cy="110.60" r=".65"/><circle cx="410.71" cy="110.71" r=".65"/><circle cx="422.79" cy="110.78" r=".65"/><circle cx="434.86" cy="110.82" r=".65"/><circle cx="446.93" cy="110.86" r=".65"/><circle cx="459.00" cy="110.90" r=".65"/><circle cx="471.07" cy="110.94" r=".65"/><circle cx="483.14" cy="110.96" r=".65"/><circle cx="495.21" cy="110.98" r=".65"/><circle cx="507.29" cy="110.99" r=".65"/><circle cx="95.62" cy="115.48" r=".65"/><circle cx="107.77" cy="115.46" r=".65"/><circle cx="119.92" cy="115.45" r=".65"/><circle cx="132.07" cy="115.44" r=".65"/><circle cx="144.21" cy="115.43" r=".65"/><circle cx="156.36" cy="115.42" r=".65"/><circle cx="168.51" cy="115.41" r=".65"/><circle cx="180.66" cy="115.37" r=".65"/><circle cx="192.81" cy="115.32" r=".65"/><circle cx="204.96" cy="115.24" r=".65"/><circle cx="217.11" cy="115.14" r=".65"/><circle cx="229.26" cy="115.01" r=".65"/><circle cx="241.40" cy="114.87" r=".65"/><circle cx="253.55" cy="114.74" r=".65"/><circle cx="265.70" cy="114.63" r=".65"/><circle cx="277.85" cy="114.56" r=".65"/><circle cx="290.00" cy="114.53" r=".65"/><circle cx="302.15" cy="114.56" r=".65"/><circle cx="314.30" cy="114.63" r=".65"/><circle cx="326.45" cy="114.74" r=".65"/><circle cx="338.60" cy="114.87" r=".65"/><circle cx="350.74" cy="115.01" r=".65"/><circle cx="362.89" cy="115.14" r=".65"/><circle cx="375.04" cy="115.24" r=".65"/><circle cx="387.19" cy="115.33" r=".65"/><circle cx="399.34" cy="115.38" r=".65"/><circle cx="411.49" cy="115.42" r=".65"/><circle cx="423.64" cy="115.45" r=".65"/><circle cx="435.79" cy="115.47" r=".65"/><circle cx="447.93" cy="115.48" r=".65"/><circle cx="460.08" cy="115.48" r=".65"/><circle cx="472.23" cy="115.49" r=".65"/><circle cx="484.38" cy="115.49" r=".65"/><circle cx="118.83" cy="119.99" r=".65"/><circle cx="131.06" cy="119.99" r=".65"/><circle cx="143.29" cy="119.99" r=".65"/><circle cx="155.51" cy="119.98" r=".65"/><circle cx="167.74" cy="119.98" r=".65"/><circle cx="179.96" cy="119.97" r=".65"/><circle cx="192.19" cy="119.96" r=".65"/><circle cx="204.42" cy="119.93" r=".65"/><circle cx="216.64" cy="119.91" r=".65"/><circle cx="228.87" cy="119.88" r=".65"/><circle cx="241.10" cy="119.84" r=".65"/><circle cx="253.32" cy="119.81" r=".65"/><circle cx="265.55" cy="119.78" r=".65"/><circle cx="277.77" cy="119.76" r=".65"/><circle cx="290.00" cy="119.76" r=".65"/><circle cx="302.23" cy="119.76" r=".65"/><circle cx="314.45" cy="119.78" r=".65"/><circle cx="326.68" cy="119.81" r=".65"/><circle cx="338.90" cy="119.84" r=".65"/><circle cx="351.13" cy="119.88" r=".65"/><circle cx="363.36" cy="119.91" r=".65"/><circle cx="375.58" cy="119.94" r=".65"/><circle cx="387.81" cy="119.96" r=".65"/><circle cx="400.04" cy="119.97" r=".65"/><circle cx="412.26" cy="119.98" r=".65"/><circle cx="424.49" cy="119.99" r=".65"/><circle cx="436.71" cy="119.99" r=".65"/><circle cx="448.94" cy="120.00" r=".65"/><circle cx="461.17" cy="120.00" r=".65"/><circle cx="166.96" cy="124.50" r=".65"/><circle cx="179.27" cy="124.49" r=".65"/><circle cx="191.57" cy="124.49" r=".65"/><circle cx="203.88" cy="124.49" r=".65"/><circle cx="216.18" cy="124.48" r=".65"/><circle cx="228.48" cy="124.48" r=".65"/><circle cx="240.79" cy="124.47" r=".65"/><circle cx="253.09" cy="124.46" r=".65"/><circle cx="265.39" cy="124.46" r=".65"/><circle cx="277.70" cy="124.45" r=".65"/><circle cx="290.00" cy="124.45" r=".65"/><circle cx="302.30" cy="124.45" r=".65"/><circle cx="314.61" cy="124.46" r=".65"/><circle cx="326.91" cy="124.46" r=".65"/><circle cx="339.21" cy="124.47" r=".65"/><circle cx="351.52" cy="124.48" r=".65"/><circle cx="363.82" cy="124.48" r=".65"/><circle cx="376.12" cy="124.49" r=".65"/><circle cx="388.43" cy="124.49" r=".65"/><circle cx="400.73" cy="124.49" r=".65"/><circle cx="413.04" cy="124.50" r=".65"/><circle cx="252.86" cy="128.99" r=".65"/><circle cx="265.24" cy="128.99" r=".65"/><circle cx="277.62" cy="128.99" r=".65"/><circle cx="290.00" cy="128.99" r=".65"/><circle cx="302.38" cy="128.99" r=".65"/><circle cx="314.76" cy="128.99" r=".65"/><circle cx="327.14" cy="128.99" r=".65"/></g>
-                  <path d="m62 65 24-12 21 2 17-8 34 4 18 10-9 8-20 3-6 12-16 4-10-10-22-2-10-6zM144 85l25 4 16 10-6 9-15 7-10-13zM183 49l17-4 16 4-8 10-19-1zM265 57l19-8 34 1 20-7 36 5 12 8 36-3 43 12 31 2 21 12-26 5-20-7-27 5-16-9-25 5-15-8-14 2-10 13-12-2-11-13-16 6-20-4-12-8-18 5-11-4zM282 75l26 2 19 11-4 17-15 6-17-13-5-10zM437 91l29-2 22 9-15 9-30-3zM497 106l10-3 7 4-6 5z" fill="url(#architecture-dots)" opacity=".65"/>
-                </g>
-                <use href="#architecture-map-routes" stroke="currentColor" stroke-width="2.6" opacity=".28" filter="url(#architecture-map-glow)"/>
-                <use href="#architecture-map-routes" stroke="currentColor" stroke-width=".85" opacity=".72"/>
-                <use class="map-stream" href="#architecture-map-routes"/>
-                <g fill="currentColor" filter="url(#architecture-map-glow)" opacity=".85"><circle cx="138.47" cy="76.72" r="4"/><circle cx="188.34" cy="112.48" r="4"/><circle cx="290.00" cy="71.00" r="7"/><circle cx="424.78" cy="75.28" r="4"/><circle cx="475.53" cy="112.77" r="4"/></g>
-                <g class="map-node"><circle cx="138.47" cy="76.72" r="1.5"/><circle cx="188.34" cy="112.48" r="1.5"/><circle class="architecture-map-port" cx="290.00" cy="71.00" r="2.3"/><circle cx="424.78" cy="75.28" r="1.5"/><circle cx="475.53" cy="112.77" r="1.5"/></g>
-                <circle class="map-pulse" cx="290" cy="71" r="7"/>
-                <circle class="map-pulse" cx="138.47" cy="76.72" r="5" style="animation-delay:-1.2s"/>
-                <circle class="map-pulse" cx="424.78" cy="75.28" r="5" style="animation-delay:-2.4s"/>
-              </svg>
+            <div class="k-product__stage" aria-hidden="true">
+              <div class="v-orbit">
+                <div class="v-orbit__ring v-orbit__ring--1"></div>
+                <div class="v-orbit__ring v-orbit__ring--2"></div>
+                <div class="v-orbit__core"><img src="assets/brand/innopro-mark.svg" alt="" width="34" height="38"><span>Super Agent</span></div>
+                <div class="v-orbit__spin">
+                  <span class="v-node" style="--a:0deg">Sales</span>
+                  <span class="v-node" style="--a:90deg">Inbox</span>
+                  <span class="v-node" style="--a:180deg">Orders</span>
+                  <span class="v-node" style="--a:270deg">Admin</span>
+                </div>
+                <div class="v-orbit__badge"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Data stays on-premises</div>
+              </div>
             </div>
-          </div>
-          <figcaption id="agent-visual-caption"><span>Your strategy. Your knowledge. One coordinated digital team.</span><br>Illustrative architecture, with people in control at every step.</figcaption>
-        </figure>
+          </article>
+
+          <!-- Agent Room -->
+          <article class="k-product" aria-labelledby="p2-title" style="--hue: 168">
+            <div class="k-product__copy">
+              <span class="k-product__num">02</span>
+              <h3 id="p2-title" class="k-product__name">Agent Room</h3>
+              <p class="k-product__tag">One room where AI agents and people <em class="k-serif">work as a team.</em></p>
+              <ul class="k-product__list">
+                <li>Claude Code, Codex, Cursor and Gemini join the same room over MCP</li>
+                <li>A task board where work is done only when an independent verifier signs off</li>
+                <li>Decisions and project memory kept as a shared record</li>
+              </ul>
+              <a class="k-product__link" href="https://agent-room.com/" target="_blank" rel="noopener">agent-room.com <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+            </div>
+            <div class="k-product__stage" aria-hidden="true">
+              <div class="v-room">
+                <div class="v-room__bar"><span></span><span></span><span></span><b>room / release-2.4</b></div>
+                <div class="v-room__msgs">
+                  <div class="v-msg"><i style="--c:#d6b574">C</i><p><b>Claude</b> Plan posted: three tasks, done-when attached.</p></div>
+                  <div class="v-msg"><i style="--c:#7fb0d9">X</i><p><b>Codex</b> Claimed task 2. Migration ready for review.</p></div>
+                  <div class="v-msg v-msg--you"><i style="--c:#f2eee6">R</i><p><b>Robin</b> Approved. Ship after verification.</p></div>
+                  <div class="v-msg"><i style="--c:#6fbf8e">G</i><p><b>Gemini</b> Verified against the evidence. Tests pass.</p></div>
+                </div>
+                <div class="v-room__task"><span>Task 2 &middot; Migration</span><em><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Verified</em></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mail Copilot -->
+          <article class="k-product" aria-labelledby="p3-title" style="--hue: 210">
+            <div class="k-product__copy">
+              <span class="k-product__num">03</span>
+              <h3 id="p3-title" class="k-product__name">Mail Copilot</h3>
+              <p class="k-product__tag">Your inbox, answered <em class="k-serif">in your voice.</em></p>
+              <ul class="k-product__list">
+                <li>Drafts replies from your prices, contracts and past emails</li>
+                <li>Nothing is sent until you approve, on WhatsApp or the web</li>
+                <li>Works with Gmail, Outlook and any IMAP mailbox</li>
+              </ul>
+              <a class="k-product__link" href="https://mail-copilot.com/" target="_blank" rel="noopener">mail-copilot.com <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+            </div>
+            <div class="k-product__stage" aria-hidden="true">
+              <div class="v-mail">
+                <div class="v-mail__card">
+                  <div class="v-mail__from"><i>S</i><div><b>Sarah, Harbour Caf&eacute;</b><span>Quote for 40 lunch boxes, Friday?</span></div></div>
+                  <div class="v-mail__draft"><span class="v-mail__label">Draft reply</span><p class="v-type" data-type="Hi Sarah, happy to help. 40 lunch boxes for Friday come to $520 + GST, delivered by 11:30. Shall I lock it in?"></p></div>
+                </div>
+                <div class="v-mail__approve">
+                  <span class="v-mail__wa">WhatsApp</span>
+                  <p>Reply to Sarah is ready. Send it?</p>
+                  <div class="v-mail__btns"><span>Edit</span><span class="is-go"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approve &amp; send</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TaxTidy -->
+          <article class="k-product" aria-labelledby="p4-title" style="--hue: 140">
+            <div class="k-product__copy">
+              <span class="k-product__num">04</span>
+              <h3 id="p4-title" class="k-product__name">TaxTidy</h3>
+              <p class="k-product__tag">NZ tax records, tidied by agents. <em class="k-serif">Signed off by you.</em></p>
+              <ul class="k-product__list">
+                <li>Agents collect invoices from Gmail or Outlook and sort transactions</li>
+                <li>GST checked line by line; you approve the exact return figures</li>
+                <li>Works with any MCP-capable agent, across several entities</li>
+              </ul>
+              <a class="k-product__link" href="https://taxtidy.club/" target="_blank" rel="noopener">taxtidy.club <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+            </div>
+            <div class="k-product__stage" aria-hidden="true">
+              <div class="v-tax">
+                <div class="v-tax__head"><span>GST return</span><b>Sep &ndash; Oct</b></div>
+                <div class="v-tax__row"><span>Total sales</span><b data-count="48620">$0</b></div>
+                <div class="v-tax__row"><span>Total purchases</span><b data-count="21340">$0</b></div>
+                <div class="v-tax__row"><span>Invoices matched</span><b data-count="137" data-plain>0</b></div>
+                <div class="v-tax__bar"><span></span></div>
+                <div class="v-tax__row v-tax__row--total"><span>GST to pay</span><b data-count="3558">$0</b></div>
+                <div class="v-tax__ok"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approved by you</div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Super Agent: the work it can take on -->
-    <section class="section agent-section" id="super-agent" aria-labelledby="agent-title">
+    <!-- 4. Principles -->
+    <section class="k-principles" aria-labelledby="principles-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">What a Super Agent can do</span>
-          <h2 id="agent-title" class="h2">One digital team for the work <span class="gold-text">that keeps a small business running.</span></h2>
-          <p class="lead">From the first inquiry to the delivered order, Super Agent drafts and prepares the routine work in each step, using your own knowledge and systems. Your people stay the decision-makers.</p>
-        </div>
-        <ol class="agent-work">
-          <li class="agent-stage reveal">
-            <span class="agent-stage-label">Win customers</span>
-            <div class="agent-tasks">
-              <div class="agent-task"><h3>Finding leads</h3><p>Researches prospects from the sources you choose and drafts first-contact messages for review.</p></div>
-              <div class="agent-task"><h3>Converting inquiries</h3><p>Answers inquiries from your product and price knowledge, drafts quotes and follow-ups, and keeps customer records current.</p></div>
-            </div>
-          </li>
-          <li class="agent-stage reveal">
-            <span class="agent-stage-label">Run the day</span>
-            <div class="agent-tasks">
-              <div class="agent-task"><h3>Email replies</h3><p>Sorts the inbox, drafts replies in your tone from past correspondence, and flags what needs a person.</p></div>
-              <div class="agent-task"><h3>Workflows</h3><p>Moves each job to the next step, chases missing information and keeps every case traceable.</p></div>
-              <div class="agent-task"><h3>Admin</h3><p>Prepares documents, records and routine reports from your templates and systems.</p></div>
-            </div>
-          </li>
-          <li class="agent-stage reveal">
-            <span class="agent-stage-label">Supply &amp; delivery</span>
-            <div class="agent-tasks">
-              <div class="agent-task"><h3>Ordering</h3><p>Turns customer orders into entries in your order system and checks them against stock and pricing.</p></div>
-              <div class="agent-task"><h3>Purchasing</h3><p>Drafts purchase orders from your reorder rules and supplier terms, ready for approval.</p></div>
-              <div class="agent-task"><h3>Delivery tracking</h3><p>Checks courier status, updates records and drafts a customer update when a parcel is delayed.</p></div>
-            </div>
-          </li>
+        <h2 id="principles-title" class="sr-only">What every product shares</h2>
+        <ol class="k-principles__grid">
+          <li data-anim="rise"><span class="k-principles__num">i</span><h3>Your knowledge, nothing else</h3><p>Each product works from the documents, prices and history you approve.</p></li>
+          <li data-anim="rise"><span class="k-principles__num">ii</span><h3>People approve</h3><p>AI drafts and prepares. Nothing is sent, filed or ordered without a person.</p></li>
+          <li data-anim="rise"><span class="k-principles__num">iii</span><h3>Traceable by design</h3><p>Every step keeps its sources, so you can see why a result looks the way it does.</p></li>
         </ol>
-        <ul class="principles agent-points">
-          <li class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-lock"/></svg></span><div><h3>Your servers, your network</h3><p>We supply and set up the hardware and a local model on your premises. Your data never leaves your network.</p></div></li>
-          <li class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-layers"/></svg></span><div><h3>Works from your knowledge</h3><p>Product sheets, price lists, procedures and past correspondence you approve, and nothing else.</p></div></li>
-          <li class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg></span><div><h3>People approve</h3><p>It drafts, checks and prepares; your staff decide what gets sent, ordered or changed.</p></div></li>
+      </div>
+    </section>
+
+    <!-- 5. Consulting services as an index -->
+    <section class="k-services" id="services" aria-labelledby="svc-title">
+      <div class="container">
+        <div class="k-section-head">
+          <span class="eyebrow">Business &amp; technology consulting</span>
+          <h2 id="svc-title" class="k-h2" data-split>From business problem <em class="k-serif">to working system.</em></h2>
+        </div>
+        <ul class="k-index">
+          <li><a href="services.html#growth"><span class="k-index__n">01</span><span class="k-index__t">Revenue Growth</span><span class="k-index__d">Connect inquiry, quoting and follow-up so every opportunity has a next step.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="services.html#cost"><span class="k-index__n">02</span><span class="k-index__t">Cost Reduction</span><span class="k-index__d">Find the repeat data entry and disconnected tools worth simplifying.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="services.html#workflow"><span class="k-index__n">03</span><span class="k-index__t">Workflow Optimisation</span><span class="k-index__d">Make rules, handoffs and exceptions visible, then shape a flow people follow.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="services.html#automation"><span class="k-index__n">04</span><span class="k-index__t">AI Automation</span><span class="k-index__d">AI for interpretation, exact rules for calculations, people for exceptions.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="services.html#integration"><span class="k-index__n">05</span><span class="k-index__t">Solutions &amp; Integration</span><span class="k-index__d">Portals, workspaces and integrations around the systems you already run.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="services.html#strategy"><span class="k-index__n">06</span><span class="k-index__t">Digital Strategy</span><span class="k-index__d">Turn a priority into a scoped plan, success measures and a staged route.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
         </ul>
-        <div class="hero-actions"><a class="btn btn--primary" href="services.html#agent">How a Super Agent project works <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></div>
       </div>
     </section>
 
-    <!-- Services overview -->
-    <section class="section" id="services" aria-labelledby="svc-title">
+    <!-- 6. Process with a drawing line -->
+    <section class="k-process" aria-labelledby="approach-title">
       <div class="container">
-        <div class="split split--services">
-          <div class="section-head reveal">
-            <span class="eyebrow">Business &amp; Technology Consulting</span>
-            <h2 id="svc-title" class="h2">From business problem to working system.</h2>
-            <p class="lead">Alongside Super Agent, we map where work gets stuck, choose the changes with the clearest value, then build or connect what the team needs to make them stick.</p>
-          </div>
-        <figure class="flow-compare reveal" aria-labelledby="flow-compare-caption">
-          <div class="flow flow--before">
-            <span class="flow-label">Before</span>
-            <ol class="flow-steps">
-              <li>Email inquiry</li>
-              <li>Spreadsheet</li>
-              <li>Re-keyed into CRM</li>
-              <li>Quote by hand</li>
-            </ol>
-            <p class="flow-note">Copied by hand at every step</p>
-          </div>
-          <div class="flow flow--after">
-            <span class="flow-label">After</span>
-            <ol class="flow-steps">
-              <li>Inquiry form</li>
-              <li>One connected record</li>
-              <li>Quote &amp; approval</li>
-            </ol>
-            <p class="flow-note">Entered once, traceable end to end</p>
-          </div>
-          <figcaption id="flow-compare-caption">Illustrative inquiry-to-quote workflow, before and after.</figcaption>
-        </figure>
-        </div>
-        <div class="grid grid-3">
-          <a class="card reveal" href="services.html#growth">
-            <span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-growth"/></svg></span>
-            <h3>Revenue Growth</h3>
-            <p>Connect inquiry, quoting and follow-up workflows so teams can manage opportunities with clearer next steps.</p>
-            <span class="link-arrow">Learn more <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></span>
-          </a>
-          <a class="card reveal" href="services.html#cost">
-            <span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-cost"/></svg></span>
-            <h3>Cost Reduction</h3>
-            <p>Review repeat data entry, manual calculations and disconnected tools to find work worth simplifying.</p>
-            <span class="link-arrow">Learn more <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></span>
-          </a>
-          <a class="card reveal" href="services.html#workflow">
-            <span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-workflow"/></svg></span>
-            <h3>Workflow Optimisation</h3>
-            <p>Make business rules, handoffs and exceptions visible, then shape a workflow people can follow.</p>
-            <span class="link-arrow">Learn more <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></span>
-          </a>
-          <a class="card reveal" href="services.html#automation">
-            <span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-bot"/></svg></span>
-            <h3>AI Automation</h3>
-            <p>Combine AI extraction and classification with code-based calculations, exception review and traceable reports.</p>
-            <span class="link-arrow">Learn more <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></span>
-          </a>
-          <a class="card reveal" href="services.html#integration">
-            <span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-network"/></svg></span>
-            <h3>AI Solutions &amp; Integration</h3>
-            <p>Build purpose-fit portals, workspaces and integrations around your team's existing systems and data.</p>
-            <span class="link-arrow">Learn more <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></span>
-          </a>
-          <a class="card reveal" href="services.html#strategy">
-            <span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-compass"/></svg></span>
-            <h3>Digital Strategy</h3>
-            <p>Turn a business priority into a scoped technical plan, success measures and a staged route to production.</p>
-            <span class="link-arrow">Learn more <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Approach on champagne surface (gold side of the card) -->
-    <section class="section surface-light" aria-labelledby="approach-title">
-      <svg class="watermark" viewBox="-240 -275 480 550" aria-hidden="true"><g fill="currentColor"><polygon points="8,-265 226,-140 226,-10 8,-135"/><polygon points="-228,-125 -112,-192 -112,48 -228,-19"/><polygon points="-92,-115.6 92,-9.4 92,115.6 -92,9.4"/><polygon points="228,125 112,192 112,-48 228,19"/><polygon points="-8,265 -226,140 -226,10 -8,135"/></g></svg>
-      <div class="container" style="position:relative">
-        <div class="section-head reveal">
+        <div class="k-section-head">
           <span class="eyebrow">How we work</span>
-          <h2 id="approach-title" class="h2">From first conversation to measurable result.</h2>
-          <p class="lead">We work with your team from the first workflow map through production rollout and handover.</p>
+          <h2 id="approach-title" class="k-h2" data-split>Start small. <em class="k-serif">Scale what works.</em></h2>
         </div>
-        <ol class="steps steps--gated">
-          <li class="reveal"><h3>Discover</h3><p>We map the current workflow, its data, constraints and the outcome your team wants to improve.</p><span class="step-output">You get: a workflow map</span></li>
-          <li class="reveal"><h3>Design</h3><p>We make the business rules and edge cases explicit, then agree scope and how the result will be evaluated.</p><span class="step-output">You get: scope and acceptance examples</span></li>
-          <li class="reveal"><h3>Build</h3><p>We develop the software, integrations and automations with practical checks and human review where needed.</p><span class="step-output">You get: a working system, tested</span></li>
-          <li class="reveal"><h3>Embed &amp; measure</h3><p>We test with users, support rollout, document the system and improve it against agreed measures.</p><span class="step-output">You get: rollout, handover and measures</span></li>
+        <ol class="k-steps">
+          <li data-anim="rise"><span class="k-steps__dot"></span><span class="k-steps__n">Discover</span><p>We map the workflow, its data and the outcome you want to improve.</p><em>You get a workflow map</em></li>
+          <li data-anim="rise"><span class="k-steps__dot"></span><span class="k-steps__n">Design</span><p>Rules and edge cases made explicit; scope and acceptance agreed.</p><em>You get scope and test examples</em></li>
+          <li data-anim="rise"><span class="k-steps__dot"></span><span class="k-steps__n">Build</span><p>Products configured, software and integrations built, with review built in.</p><em>You get a tested, working system</em></li>
+          <li data-anim="rise"><span class="k-steps__dot"></span><span class="k-steps__n">Embed</span><p>Rollout with your team, handover, and measured improvement.</p><em>You get results you can measure</em></li>
         </ol>
-        <p class="steps-legend reveal"><span class="gate" aria-hidden="true"></span>Your team reviews the result of each stage before the next one starts.</p>
+        <p class="k-steps__legend">Your team reviews each stage before the next one starts.</p>
       </div>
     </section>
 
-    <!-- Why INNOPRO -->
-    <section class="section" aria-labelledby="why-title">
-      <div class="container split">
-        <div class="section-head reveal" style="margin:0">
-          <span class="eyebrow">Why INNOPRO</span>
-          <h2 id="why-title" class="h2">Business context, engineering and rollout together.</h2>
-          <p class="lead">We connect the business problem to a system people can use, then carry the work through testing, release and handover.</p>
-          <a class="link-arrow" href="about.html">About INNOPRO <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
-        </div>
-        <div class="principles">
-          <div class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-layers"/></svg></span><div><h3>Business goal first</h3><p class="muted">Commercial priorities shape the build and its acceptance measures.</p></div></div>
-          <div class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-wrench"/></svg></span><div><h3>Use the right method</h3><p class="muted">AI for interpretation, deterministic rules for exact calculations and people for exceptions.</p></div></div>
-          <div class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-target"/></svg></span><div><h3>Prove it in the workflow</h3><p class="muted">Evaluate the system against agreed examples and real user needs before wider rollout.</p></div></div>
-          <div class="principle reveal"><span class="icon-tile"><svg aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg></span><div><h3>Traceable by design</h3><p class="muted">Keep access, data sources and important decisions visible in the system.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engagement models -->
-    <section class="section section--tight" aria-labelledby="eng-title">
+    <!-- 7. Closing CTA -->
+    <section class="k-cta" aria-labelledby="cta-title">
+      <div class="k-cta__glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Ways to start</span>
-          <h2 id="eng-title" class="h2">Start small. Scale what works.</h2>
-        </div>
-        <div class="grid grid-3">
-          <article class="card offer reveal"><span class="tag">Fixed scope</span><h3>Opportunity Assessment</h3><p>Review a business workflow, surface friction and dependencies, and produce a prioritised implementation plan.</p></article>
-          <article class="card offer reveal"><span class="tag">One workflow</span><h3>Automation Sprint</h3><p>Take one bounded workflow from discovery through a working automation, evaluation and team handover.</p></article>
-          <article class="card offer reveal"><span class="tag">Ongoing</span><h3>Advisory Partner</h3><p>Ongoing business and technical guidance across priorities, architecture, delivery decisions and adoption.</p></article>
+        <h2 id="cta-title" class="k-cta__title" data-split>Let&rsquo;s find the work <em class="k-serif">AI should do</em> for you.</h2>
+        <div class="k-actions k-actions--center">
+          <a class="btn btn--primary btn--xl magnetic" href="contact.html">Book a discovery call <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
+          <a class="k-cta__mail" href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a>
         </div>
       </div>
     </section>
-
-    <!-- CTA -->
-    <section class="section section--tight">
-      <div class="container">
-        <div class="cta-band reveal">
-          <div style="display:grid;gap:.75rem">
-            <span class="eyebrow">Let's talk</span>
-            <h2>Have a workflow bottleneck or business system to build? Let's define the next useful step.</h2>
-          </div>
-          <a class="btn btn--primary" href="contact.html">Book a discovery call <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-</main>
+  </main>
 
   <footer class="site-footer">
     <div class="container">
@@ -356,14 +279,18 @@
           <a class="brand" href="index.html" aria-label="INNOPRO home"><img src="assets/brand/innopro-mark.svg" alt="" width="30" height="34"><span class="brand-word gold-text">INNOPRO</span></a>
           <p>Business &amp; Technology Consulting.<br>Turning Ideas into Business Value.</p>
         </div>
-        <div><h2>Services</h2><ul><li><a href="services.html#agent">Super Agent</a></li><li><a href="services.html#growth">Revenue Growth</a></li><li><a href="services.html#cost">Cost Reduction</a></li><li><a href="services.html#workflow">Workflow Optimisation</a></li><li><a href="services.html#automation">AI Automation</a></li></ul></div>
-        <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="admin/">Team workspace</a></li></ul></div>
+        <div><h2>Products</h2><ul><li><a href="https://superagent4u.com/" target="_blank" rel="noopener">Super Agent</a></li><li><a href="https://agent-room.com/" target="_blank" rel="noopener">Agent Room</a></li><li><a href="https://mail-copilot.com/" target="_blank" rel="noopener">Mail Copilot</a></li><li><a href="https://taxtidy.club/" target="_blank" rel="noopener">TaxTidy</a></li></ul></div>
+        <div><h2>Company</h2><ul><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="admin/">Team workspace</a></li></ul></div>
         <div><h2>Contact</h2><ul><li><a href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a></li><li>New Zealand</li></ul></div>
       </div>
-      <div class="footer-base"><span>&copy; <span id="year">2026</span> INNOPRO. All rights reserved.</span><span>innopro.co.nz</span></div>
+      <div class="footer-base"><span>&copy; <span id="year">2026</span> INNOPRO. All rights reserved.</span><span>Products by Kiwi Knowledge</span></div>
     </div>
   </footer>
-  <script src="assets/js/hero-architecture.js?v=0.9.4" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/motion.js?v=1.1.0" defer></script>
 </body>
 </html>
