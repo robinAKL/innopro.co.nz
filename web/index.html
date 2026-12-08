@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,300..400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="assets/brand/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/v2.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/css/v2.css?v=1.2.0">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-pre");setTimeout(function(){document.documentElement.classList.remove("js-pre")},2500)}</script>
 </head>
 <body class="k-site">
@@ -54,19 +54,37 @@
     <section class="k-hero" aria-labelledby="hero-title">
       <canvas class="k-hero__field" aria-hidden="true"></canvas>
       <div class="k-hero__glow" aria-hidden="true"></div>
-      <div class="container k-hero__inner">
-        <p class="k-kicker" data-anim="fade"><span class="k-dot" aria-hidden="true"></span>AI products &amp; technology consulting &middot; New Zealand</p>
-        <h1 id="hero-title" class="k-display">
-          <span class="k-line"><span>AI that works</span></span>
-          <span class="k-line"><span><em class="k-serif">inside</em> your</span></span>
-          <span class="k-line"><span class="gold-text">business.</span></span>
-        </h1>
-        <div class="k-hero__foot">
+      <div class="container k-hero__inner k-hero__split">
+        <div class="k-hero__copy">
+          <p class="k-kicker" data-anim="fade"><span class="k-dot" aria-hidden="true"></span>AI products &amp; technology consulting &middot; New Zealand</p>
+          <h1 id="hero-title" class="k-display k-display--split">
+            <span class="k-line"><span>AI that works</span></span>
+            <span class="k-line"><span><em class="k-serif">inside</em> your</span></span>
+            <span class="k-line"><span class="gold-text">business.</span></span>
+          </h1>
           <p class="k-lead" data-anim="fade">Four products from the Kiwi Knowledge family, and a team that makes them fit the way you already work. AI drafts, checks and prepares. Your people decide.</p>
           <div class="k-actions" data-anim="fade">
             <a class="btn btn--primary magnetic" href="#products">Explore the products <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
             <a class="btn btn--ghost magnetic" href="contact.html">Book a discovery call</a>
           </div>
+        </div>
+
+        <div class="k-hero__visual" aria-hidden="true">
+          <div class="v-feed" data-anim="fade">
+            <div class="v-feed__head"><span class="v-live"></span>Your digital team today<b>Live</b></div>
+            <ul class="v-feed__list">
+              <li style="--c:#7fb0d9"><i>M</i><p><b>Mail Copilot</b>Drafted a reply to Harbour Caf&eacute; from your price list</p><time>now</time></li>
+              <li style="--c:#6fbf8e"><i>T</i><p><b>TaxTidy</b>Matched 137 invoices for the Sep&ndash;Oct GST return</p><time>2m</time></li>
+              <li style="--c:#d6b574"><i>S</i><p><b>Super Agent</b>Prepared order #2041 and checked it against stock</p><time>6m</time></li>
+              <li style="--c:#a99be0"><i>A</i><p><b>Agent Room</b>Task verified by an independent agent</p><time>9m</time></li>
+            </ul>
+            <div class="v-feed__approve">
+              <div><span>Waiting for you</span><p>Quote for 40 lunch boxes &middot; <b>$520 + GST</b></p></div>
+              <div class="v-feed__btns"><em>Edit</em><em class="is-go"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approve</em></div>
+            </div>
+          </div>
+          <div class="v-chip v-chip--a"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Data stays on your servers</div>
+          <div class="v-chip v-chip--b"><b>4</b> agents working</div>
         </div>
       </div>
       <a class="k-scroll" href="#statement" aria-label="Scroll to the next section"><span></span></a>
@@ -82,8 +100,14 @@
 
     <!-- 2. Statement: words light up as you scroll -->
     <section class="k-statement" id="statement" aria-label="Our approach">
-      <div class="container">
+      <div class="container k-statement__grid">
         <p class="k-statement__text" data-words>We build AI that takes on the routine work of a small business, from the inbox to the tax return, and leaves every decision that matters with your people.</p>
+        <ol class="k-loop" aria-label="How each task flows">
+          <li><span class="k-loop__icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><div><span class="k-loop__who">AI</span><b>Reads</b><small>The email, invoice or order as it arrives</small></div></li>
+          <li><span class="k-loop__icon"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg></span><div><span class="k-loop__who">AI</span><b>Drafts</b><small>The reply, quote, order or return</small></div></li>
+          <li><span class="k-loop__icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><span class="k-loop__who">AI</span><b>Checks</b><small>Against your prices, stock and rules</small></div></li>
+          <li class="k-loop__you"><span class="k-loop__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><span class="k-loop__who">You</span><b>Decide</b><small>Approve, edit or reject. Nothing goes out without you.</small></div></li>
+        </ol>
       </div>
     </section>
 
@@ -291,6 +315,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/motion.js?v=1.1.0" defer></script>
+  <script src="assets/js/motion.js?v=1.2.0" defer></script>
 </body>
 </html>
