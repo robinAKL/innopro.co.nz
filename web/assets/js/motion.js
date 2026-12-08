@@ -88,7 +88,7 @@
     intro
       .from('.k-line > span', { yPercent: 115, rotate: 3, duration: 1.4, stagger: 0.12 })
       .from('.k-hero [data-anim="fade"]', { opacity: 0, y: 24, duration: 1.1, stagger: 0.1 }, '-=1.0')
-      .from('.site-header', { opacity: 0, y: -20, duration: 1 }, '-=1.1');
+      .from('.site-header', { opacity: 0, y: -20, duration: 1, clearProps: 'transform,translate,rotate,scale,opacity' }, '-=1.1');
     if ($('.k-scroll')) intro.from('.k-scroll', { opacity: 0, duration: 1 }, '-=0.6');
     // Hero exit: headline drifts and fades as you leave
     gsap.to('.k-hero__inner', { yPercent: -18, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.k-hero', start: 'top top', end: 'bottom top', scrub: true } });
