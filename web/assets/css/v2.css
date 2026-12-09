@@ -430,3 +430,69 @@ html.lenis, html.lenis body { height: auto; }
 .k-product, .k-panel, .k-site .k-contact .form.card { border-radius: 18px; }
 .k-product::after { background: linear-gradient(140deg, rgba(214, 181, 116, .28), transparent 35%); }
 .k-principles { padding: clamp(4.5rem, 10vh, 7rem) 0 clamp(2.5rem, 6vh, 4rem); }
+
+/* ==========================================================================
+   1.4 — product "how it works" demos (product-demos.js)
+   Markup is the finished state; JS animates a loop while the card is visible.
+   ========================================================================== */
+.demo { position: relative; width: min(460px, 100%); padding: 1rem; border-radius: 14px; border: 1px solid var(--color-border); background: #0e0e10; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); font-size: .84rem; line-height: 1.45; color: var(--color-text); text-align: left; }
+.demo .d-ico { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.d-bar { display: flex; align-items: center; gap: 6px; padding-bottom: .75rem; margin-bottom: .9rem; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .78rem; }
+.d-bar > span { width: 8px; height: 8px; border-radius: 50%; background: #2a2a2e; }
+.d-bar b { margin-left: .4rem; font-weight: 500; }
+.d-bar em { margin-left: auto; font-style: normal; color: var(--gold-400); font-size: .74rem; }
+.d-label { display: block; margin-bottom: .3rem; font-size: .72rem; font-weight: 500; color: var(--gold-400); }
+.d-foot, .d-sent { display: inline-flex; align-items: center; gap: .4rem; margin: .8rem 0 0; font-size: .76rem; color: #8fd19e; }
+
+/* Super Agent */
+.d-net { position: relative; height: 150px; margin-bottom: .8rem; }
+.d-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+.d-wires line { stroke: var(--gold-400); stroke-width: 1; stroke-dasharray: 200; stroke-dashoffset: 0; opacity: .6; vector-effect: non-scaling-stroke; }
+.d-core { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; display: grid; place-items: center; background: #19160f; border: 1px solid rgba(214, 181, 116, .55); box-shadow: 0 0 40px -6px rgba(214, 181, 116, .45); }
+.d-node { position: absolute; display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 999px; background: #17171a; border: 1px solid var(--color-border-strong); font-size: .74rem; }
+.d-node i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-400); }
+.d-n0 { left: 2%; top: 0; } .d-n1 { right: 2%; top: 0; } .d-n2 { left: 2%; bottom: 0; } .d-n3 { right: 2%; bottom: 0; }
+.d-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.d-feed li { display: flex; gap: .7rem; padding: .45rem .65rem; border-radius: 8px; background: rgba(242, 238, 230, .03); color: var(--color-text-muted); }
+.d-feed li span { flex: none; min-width: 3.6rem; font-size: .72rem; font-weight: 500; color: var(--gold-400); }
+.d-feed .is-you { color: var(--color-text); border: 1px dashed rgba(214, 181, 116, .45); }
+
+/* Agent Room */
+.d-chat { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .65rem; }
+.d-chat li { display: flex; gap: .6rem; align-items: flex-start; }
+.d-chat i, .d-from i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #222227; color: var(--c, var(--gold-400)); font-style: normal; font-size: .72rem; font-weight: 600; }
+.d-chat p { margin: 0; color: var(--color-text-muted); }
+.d-chat b, .d-from b { display: block; color: var(--color-text); font-weight: 600; font-size: .78rem; }
+.d-chat .is-you i { background: var(--color-text); color: #141414; }
+.d-task { display: flex; justify-content: space-between; align-items: center; padding: .6rem .75rem; border-radius: 10px; background: #151518; border: 1px solid rgba(214, 181, 116, .25); font-size: .78rem; }
+.d-status { display: inline-grid; overflow: hidden; height: 20px; min-width: 84px; }
+.d-status em { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: flex-end; gap: .3rem; font-style: normal; }
+.d-review { color: var(--color-text-muted); visibility: hidden; }
+.d-ok { color: #8fd19e; }
+
+/* Mail Copilot */
+.demo[data-demo="mc"] { display: grid; gap: .7rem; }
+.d-from { display: flex; gap: .6rem; padding: .6rem; border-radius: 10px; background: rgba(242, 238, 230, .04); }
+.d-from span { color: var(--color-text-muted); }
+.d-draft { padding: .7rem; border-radius: 10px; border: 1px solid rgba(214, 181, 116, .3); background: rgba(214, 181, 116, .05); }
+.d-draft p { margin: 0; }
+.d-wa { justify-self: end; width: min(80%, 290px); padding: .7rem; border-radius: 14px 14px 4px 14px; background: #13261b; border: 1px solid rgba(143, 209, 158, .25); }
+.d-wa .d-label { color: #8fd19e; }
+.d-wa p { margin: 0; }
+.d-btns { display: flex; gap: .4rem; margin-top: .6rem; }
+.d-btns span { padding: .3rem .7rem; border-radius: 999px; font-size: .74rem; background: rgba(242, 238, 230, .08); }
+.d-btns .is-go { background: #8fd19e; color: #0d2414; font-weight: 600; }
+.d-wa .d-sent { margin-top: .4rem; }
+
+/* TaxTidy */
+.d-files { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+.d-files span { display: inline-flex; align-items: center; gap: .25rem; padding: .2rem .5rem; border-radius: 6px; background: rgba(242, 238, 230, .05); font-size: .72rem; color: var(--color-text-muted); }
+.d-files .d-ico { color: #8fd19e; width: 11px; height: 11px; }
+.d-rows { margin: 0; }
+.d-rows div { display: flex; justify-content: space-between; padding: .5rem .1rem; border-bottom: 1px solid var(--color-border); }
+.d-rows dt { color: var(--color-text-muted); }
+.d-rows dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.d-rows .is-total dd { color: var(--gold-300); font-size: 1.05rem; }
+.d-end { display: flex; justify-content: space-between; align-items: center; margin-top: .8rem; }
+.d-note { font-size: .7rem; color: var(--color-text-subtle); }
+.d-stamp { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border: 1.5px solid #8fd19e; border-radius: 6px; color: #8fd19e; font-size: .74rem; font-weight: 600; }
