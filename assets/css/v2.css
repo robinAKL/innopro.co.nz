@@ -382,3 +382,51 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 900px) { .k-statement__grid { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { .v-live, .v-chip { animation: none !important; } }
+
+/* ==========================================================================
+   1.3 — glass mark hero + calmer typography
+   Fewer display tricks: regular-weight sans headlines, modest tracking,
+   sentence-case labels, no italic serif accents, smaller radii.
+   ========================================================================== */
+
+/* Hero: 3D glass mark (hero3d.js); the SVG mark is the no-WebGL / reduced-motion fallback */
+.k-glass { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+@media (min-width: 861px) { .k-glass { -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 52%); mask-image: linear-gradient(90deg, transparent 22%, #000 52%); } }
+@media (max-width: 860px) { .k-glass { -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 75%); mask-image: linear-gradient(180deg, #000 45%, transparent 75%); } }
+.k-hero { align-items: center; padding-bottom: clamp(3rem, 7vh, 5rem); }
+.k-hero__stage { min-height: min(62vh, 560px); width: 100%; }
+.k-hero__mark { width: min(240px, 46%); height: auto; opacity: .9; filter: drop-shadow(0 30px 60px rgba(214, 181, 116, .25)); transition: opacity .8s var(--ease-expo); }
+.has-3d .k-hero__mark { opacity: 0; }
+@media (max-width: 860px) {
+  .k-hero { align-items: end; }
+  .k-hero__split { row-gap: 1rem; }
+  .k-hero__stage { order: -1; min-height: 34vh; justify-items: center; }
+}
+
+/* Type: one family, regular weights */
+.k-serif { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; color: inherit; }
+.k-display .k-serif { font-size: 1em; }
+.k-product__tag .k-serif { color: inherit; }
+.k-display { font-weight: 400; font-size: clamp(2.75rem, 1rem + 5vw, 6rem); line-height: 1.02; letter-spacing: -.03em; }
+.k-h2 { font-weight: 400; font-size: clamp(2rem, 1.1rem + 2.4vw, 3.5rem); line-height: 1.08; letter-spacing: -.025em; max-width: 22ch; }
+.k-statement { padding: clamp(5rem, 12vh, 8rem) 0; }
+.k-statement__text { font-weight: 400; font-size: clamp(1.7rem, 1rem + 2.2vw, 3.1rem); line-height: 1.2; letter-spacing: -.02em; max-width: 26ch; }
+.k-cta__title { font-weight: 400; font-size: clamp(2.3rem, 1rem + 3.6vw, 4.75rem); line-height: 1.05; letter-spacing: -.03em; max-width: 18ch; }
+.k-product__name { font-weight: 400; font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem); letter-spacing: -.025em; line-height: 1.05; }
+.is-horizontal .k-product__name { font-size: clamp(2rem, 6vh, 3.25rem); }
+.k-product__tag { font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); color: var(--color-text-muted); }
+.k-index__t, .k-panel h3, .k-family b, .k-contact__mail, .k-marquee span { font-weight: 400; letter-spacing: -.015em; }
+.k-site .service-row .meta h2 { font-weight: 400; letter-spacing: -.025em; line-height: 1.08; }
+
+/* Numbers and labels: plain, tabular, sentence case */
+.k-product__num, .k-principles__num, .k-index__n, .k-panel__num, .k-site .service-row .meta .num, .k-subnav a span {
+  font-family: inherit; font-style: normal; font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--color-text-subtle);
+}
+.k-kicker { text-transform: none; letter-spacing: 0; font-size: var(--text-sm); }
+.k-site .eyebrow { text-transform: none; letter-spacing: 0; font-size: var(--text-sm); font-weight: 500; }
+.k-site .eyebrow::before { width: 16px; }
+
+/* Surfaces: quieter cards */
+.k-product, .k-panel, .k-site .k-contact .form.card { border-radius: 18px; }
+.k-product::after { background: linear-gradient(140deg, rgba(214, 181, 116, .28), transparent 35%); }
+.k-principles { padding: clamp(4.5rem, 10vh, 7rem) 0 clamp(2.5rem, 6vh, 4rem); }
