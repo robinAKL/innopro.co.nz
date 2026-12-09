@@ -21,10 +21,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,300..400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,300..400&amp;display=swap">
   <link rel="stylesheet" href="assets/brand/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/v2.css?v=1.2.1">
+  <link rel="stylesheet" href="assets/css/v2.css?v=1.3.0">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-pre");setTimeout(function(){document.documentElement.classList.remove("js-pre")},2500)}</script>
 </head>
 <body class="k-site">
@@ -52,15 +52,14 @@
   <main id="main">
     <!-- 1. Hero -->
     <section class="k-hero" aria-labelledby="hero-title">
-      <canvas class="k-hero__field" aria-hidden="true"></canvas>
-      <div class="k-hero__glow" aria-hidden="true"></div>
+      <canvas class="k-glass" aria-hidden="true"></canvas>
       <div class="container k-hero__inner k-hero__split">
         <div class="k-hero__copy">
           <p class="k-kicker" data-anim="fade"><span class="k-dot" aria-hidden="true"></span>AI products &amp; technology consulting &middot; New Zealand</p>
           <h1 id="hero-title" class="k-display k-display--split">
             <span class="k-line"><span>AI that works</span></span>
-            <span class="k-line"><span><em class="k-serif">inside</em> your</span></span>
-            <span class="k-line"><span class="gold-text">business.</span></span>
+            <span class="k-line"><span>inside your</span></span>
+            <span class="k-line"><span>business.</span></span>
           </h1>
           <p class="k-lead" data-anim="fade">Four products from the Kiwi Knowledge family, and a team that makes them fit the way you already work. AI drafts, checks and prepares. Your people decide.</p>
           <div class="k-actions" data-anim="fade">
@@ -69,22 +68,8 @@
           </div>
         </div>
 
-        <div class="k-hero__visual" aria-hidden="true">
-          <div class="v-feed" data-anim="fade">
-            <div class="v-feed__head"><span class="v-live"></span>Your digital team today<b>Live</b></div>
-            <ul class="v-feed__list">
-              <li style="--c:#7fb0d9"><i>M</i><p><b>Mail Copilot</b>Drafted a reply to Harbour Caf&eacute; from your price list</p><time>now</time></li>
-              <li style="--c:#6fbf8e"><i>T</i><p><b>TaxTidy</b>Matched 137 invoices for the Sep&ndash;Oct GST return</p><time>2m</time></li>
-              <li style="--c:#d6b574"><i>S</i><p><b>Super Agent</b>Prepared order #2041 and checked it against stock</p><time>6m</time></li>
-              <li style="--c:#a99be0"><i>A</i><p><b>Agent Room</b>Task verified by an independent agent</p><time>9m</time></li>
-            </ul>
-            <div class="v-feed__approve">
-              <div><span>Waiting for you</span><p>Quote for 40 lunch boxes &middot; <b>$520 + GST</b></p></div>
-              <div class="v-feed__btns"><em>Edit</em><em class="is-go"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approve</em></div>
-            </div>
-          </div>
-          <div class="v-chip v-chip--a"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Data stays on your servers</div>
-          <div class="v-chip v-chip--b"><b>4</b> agents working</div>
+        <div class="k-hero__visual k-hero__stage" aria-hidden="true">
+          <img class="k-hero__mark" src="assets/brand/innopro-mark.svg" alt="" width="480" height="550">
         </div>
       </div>
       <a class="k-scroll" href="#statement" aria-label="Scroll to the next section"><span></span></a>
@@ -117,7 +102,7 @@
         <div class="k-products__head container">
           <div>
             <span class="eyebrow">The product family</span>
-            <h2 id="products-title" class="k-h2">Four products. <em class="k-serif">One</em> way of working.</h2>
+            <h2 id="products-title" class="k-h2">Four products. One way of working.</h2>
           </div>
           <div class="k-progress" aria-hidden="true"><span class="k-progress__bar"></span><span class="k-progress__count"><b>01</b> / 04</span></div>
         </div>
@@ -128,7 +113,7 @@
             <div class="k-product__copy">
               <span class="k-product__num">01</span>
               <h3 id="p1-title" class="k-product__name">Super Agent</h3>
-              <p class="k-product__tag">A digital team that runs on <em class="k-serif">your own</em> servers.</p>
+              <p class="k-product__tag">A digital team that runs on your own servers.</p>
               <ul class="k-product__list">
                 <li>A local model on hardware we install, so your data stays in your network</li>
                 <li>Works from your price lists, procedures and past emails</li>
@@ -157,7 +142,7 @@
             <div class="k-product__copy">
               <span class="k-product__num">02</span>
               <h3 id="p2-title" class="k-product__name">Agent Room</h3>
-              <p class="k-product__tag">One room where AI agents and people <em class="k-serif">work as a team.</em></p>
+              <p class="k-product__tag">One room where AI agents and people work as a team.</p>
               <ul class="k-product__list">
                 <li>Claude Code, Codex, Cursor and Gemini join the same room over MCP</li>
                 <li>A task board where work is done only when an independent verifier signs off</li>
@@ -184,7 +169,7 @@
             <div class="k-product__copy">
               <span class="k-product__num">03</span>
               <h3 id="p3-title" class="k-product__name">Mail Copilot</h3>
-              <p class="k-product__tag">Your inbox, answered <em class="k-serif">in your voice.</em></p>
+              <p class="k-product__tag">Your inbox, answered in your voice.</p>
               <ul class="k-product__list">
                 <li>Drafts replies from your prices, contracts and past emails</li>
                 <li>Nothing is sent until you approve, on WhatsApp or the web</li>
@@ -212,7 +197,7 @@
             <div class="k-product__copy">
               <span class="k-product__num">04</span>
               <h3 id="p4-title" class="k-product__name">TaxTidy</h3>
-              <p class="k-product__tag">NZ tax records, tidied by agents. <em class="k-serif">Signed off by you.</em></p>
+              <p class="k-product__tag">NZ tax records, tidied by agents. Signed off by you.</p>
               <ul class="k-product__list">
                 <li>Agents collect invoices from Gmail or Outlook and sort transactions</li>
                 <li>GST checked line by line; you approve the exact return figures</li>
@@ -253,7 +238,7 @@
       <div class="container">
         <div class="k-section-head">
           <span class="eyebrow">Business &amp; technology consulting</span>
-          <h2 id="svc-title" class="k-h2" data-split>From business problem <em class="k-serif">to working system.</em></h2>
+          <h2 id="svc-title" class="k-h2" data-split>From business problem to working system.</h2>
         </div>
         <ul class="k-index">
           <li><a href="services.html#growth"><span class="k-index__n">01</span><span class="k-index__t">Revenue Growth</span><span class="k-index__d">Connect inquiry, quoting and follow-up so every opportunity has a next step.</span><svg class="k-index__a" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a></li>
@@ -271,7 +256,7 @@
       <div class="container">
         <div class="k-section-head">
           <span class="eyebrow">How we work</span>
-          <h2 id="approach-title" class="k-h2" data-split>Start small. <em class="k-serif">Scale what works.</em></h2>
+          <h2 id="approach-title" class="k-h2" data-split>Start small. Scale what works.</h2>
         </div>
         <ol class="k-steps">
           <li data-anim="rise"><span class="k-steps__dot"></span><span class="k-steps__n">Discover</span><p>We map the workflow, its data and the outcome you want to improve.</p><em>You get a workflow map</em></li>
@@ -287,7 +272,7 @@
     <section class="k-cta" aria-labelledby="cta-title">
       <div class="k-cta__glow" aria-hidden="true"></div>
       <div class="container">
-        <h2 id="cta-title" class="k-cta__title" data-split>Let&rsquo;s find the work <em class="k-serif">AI should do</em> for you.</h2>
+        <h2 id="cta-title" class="k-cta__title" data-split>Let&rsquo;s find the work AI should do for you.</h2>
         <div class="k-actions k-actions--center">
           <a class="btn btn--primary btn--xl magnetic" href="contact.html">Book a discovery call <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
           <a class="k-cta__mail" href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a>
@@ -315,6 +300,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/motion.js?v=1.2.1" defer></script>
+  <script src="assets/js/motion.js?v=1.3.0" defer></script>
+  <script type="module" src="assets/js/hero3d.js?v=1.3.0"></script>
 </body>
 </html>
