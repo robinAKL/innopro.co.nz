@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,300..400&amp;display=swap">
   <link rel="stylesheet" href="assets/brand/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/v2.css?v=1.3.0">
+  <link rel="stylesheet" href="assets/css/v2.css?v=1.4.0">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-pre");setTimeout(function(){document.documentElement.classList.remove("js-pre")},2500)}</script>
 </head>
 <body class="k-site">
@@ -122,17 +122,20 @@
               <a class="k-product__link" href="https://superagent4u.com/" target="_blank" rel="noopener">superagent4u.com <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
             </div>
             <div class="k-product__stage" aria-hidden="true">
-              <div class="v-orbit">
-                <div class="v-orbit__ring v-orbit__ring--1"></div>
-                <div class="v-orbit__ring v-orbit__ring--2"></div>
-                <div class="v-orbit__core"><img src="assets/brand/innopro-mark.svg" alt="" width="34" height="38"><span>Super Agent</span></div>
-                <div class="v-orbit__spin">
-                  <span class="v-node" style="--a:0deg">Sales</span>
-                  <span class="v-node" style="--a:90deg">Inbox</span>
-                  <span class="v-node" style="--a:180deg">Orders</span>
-                  <span class="v-node" style="--a:270deg">Admin</span>
+              <div class="demo" data-demo="sa">
+                <div class="d-bar"><span></span><span></span><span></span><b>Super Agent &middot; on your server</b></div>
+                <div class="d-net">
+                  <svg class="d-wires" viewBox="0 0 300 150" preserveAspectRatio="none"><line x1="150" y1="75" x2="46" y2="18"/><line x1="150" y1="75" x2="254" y2="18"/><line x1="150" y1="75" x2="46" y2="132"/><line x1="150" y1="75" x2="254" y2="132"/></svg>
+                  <div class="d-core"><img src="assets/brand/innopro-mark.svg" alt="" width="22" height="25"></div>
+                  <span class="d-node d-n0"><i></i>Inbox</span><span class="d-node d-n1"><i></i>Orders</span><span class="d-node d-n2"><i></i>Sales</span><span class="d-node d-n3"><i></i>Admin</span>
                 </div>
-                <div class="v-orbit__badge"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Data stays on-premises</div>
+                <ol class="d-feed">
+                  <li><span>Inbox</span>New order from Harbour Caf&eacute;</li>
+                  <li><span>Orders</span>Checked stock: 40 lunch boxes available</li>
+                  <li><span>Sales</span>Quote drafted: $520 + GST</li>
+                  <li class="is-you"><span>You</span>Waiting for your approval</li>
+                </ol>
+                <p class="d-foot"><svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Data stays on-premises</p>
               </div>
             </div>
           </article>
@@ -151,15 +154,15 @@
               <a class="k-product__link" href="https://agent-room.com/" target="_blank" rel="noopener">agent-room.com <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
             </div>
             <div class="k-product__stage" aria-hidden="true">
-              <div class="v-room">
-                <div class="v-room__bar"><span></span><span></span><span></span><b>room / release-2.4</b></div>
-                <div class="v-room__msgs">
-                  <div class="v-msg"><i style="--c:#d6b574">C</i><p><b>Claude</b> Plan posted: three tasks, done-when attached.</p></div>
-                  <div class="v-msg"><i style="--c:#7fb0d9">X</i><p><b>Codex</b> Claimed task 2. Migration ready for review.</p></div>
-                  <div class="v-msg v-msg--you"><i style="--c:#f2eee6">R</i><p><b>Robin</b> Approved. Ship after verification.</p></div>
-                  <div class="v-msg"><i style="--c:#6fbf8e">G</i><p><b>Gemini</b> Verified against the evidence. Tests pass.</p></div>
-                </div>
-                <div class="v-room__task"><span>Task 2 &middot; Migration</span><em><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Verified</em></div>
+              <div class="demo" data-demo="ar">
+                <div class="d-bar"><span></span><span></span><span></span><b>room / release-2.4</b><em>4 online</em></div>
+                <ol class="d-chat">
+                  <li><i style="--c:#d6b574">C</i><p><b>Claude</b>Plan posted: three tasks, done-when attached.</p></li>
+                  <li><i style="--c:#7fb0d9">X</i><p><b>Codex</b>Claimed task 2. Migration ready for review.</p></li>
+                  <li class="is-you"><i style="--c:#f2eee6">R</i><p><b>Robin</b>Approved. Ship after verification.</p></li>
+                  <li><i style="--c:#6fbf8e">G</i><p><b>Gemini</b>Verified against the evidence. Tests pass.</p></li>
+                </ol>
+                <div class="d-task"><span>Task 2 &middot; Migration</span><span class="d-status"><em class="d-review">In review</em><em class="d-ok"><svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Verified</em></span></div>
               </div>
             </div>
           </article>
@@ -178,15 +181,14 @@
               <a class="k-product__link" href="https://mail-copilot.com/" target="_blank" rel="noopener">mail-copilot.com <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
             </div>
             <div class="k-product__stage" aria-hidden="true">
-              <div class="v-mail">
-                <div class="v-mail__card">
-                  <div class="v-mail__from"><i>S</i><div><b>Sarah, Harbour Caf&eacute;</b><span>Quote for 40 lunch boxes, Friday?</span></div></div>
-                  <div class="v-mail__draft"><span class="v-mail__label">Draft reply</span><p class="v-type" data-type="Hi Sarah, happy to help. 40 lunch boxes for Friday come to $520 + GST, delivered by 11:30. Shall I lock it in?"></p></div>
-                </div>
-                <div class="v-mail__approve">
-                  <span class="v-mail__wa">WhatsApp</span>
+              <div class="demo" data-demo="mc">
+                <div class="d-from"><i>S</i><div><b>Sarah, Harbour Caf&eacute;</b><span>Quote for 40 lunch boxes, Friday?</span></div></div>
+                <div class="d-draft"><span class="d-label">Draft reply &middot; from your price list</span><p class="d-type">Hi Sarah, happy to help. 40 lunch boxes for Friday come to $520 + GST, delivered by 11:30. Shall I lock it in?</p></div>
+                <div class="d-wa">
+                  <span class="d-label">WhatsApp</span>
                   <p>Reply to Sarah is ready. Send it?</p>
-                  <div class="v-mail__btns"><span>Edit</span><span class="is-go"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approve &amp; send</span></div>
+                  <div class="d-btns"><span>Edit</span><span class="is-go">Approve &amp; send</span></div>
+                  <p class="d-sent"><svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Sent in your voice</p>
                 </div>
               </div>
             </div>
@@ -206,14 +208,16 @@
               <a class="k-product__link" href="https://taxtidy.club/" target="_blank" rel="noopener">taxtidy.club <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
             </div>
             <div class="k-product__stage" aria-hidden="true">
-              <div class="v-tax">
-                <div class="v-tax__head"><span>GST return</span><b>Sep &ndash; Oct</b></div>
-                <div class="v-tax__row"><span>Total sales</span><b data-count="48620">$0</b></div>
-                <div class="v-tax__row"><span>Total purchases</span><b data-count="21340">$0</b></div>
-                <div class="v-tax__row"><span>Invoices matched</span><b data-count="137" data-plain>0</b></div>
-                <div class="v-tax__bar"><span></span></div>
-                <div class="v-tax__row v-tax__row--total"><span>GST to pay</span><b data-count="3558">$0</b></div>
-                <div class="v-tax__ok"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approved by you</div>
+              <div class="demo" data-demo="tt">
+                <div class="d-bar"><span></span><span></span><span></span><b>GST return &middot; Sep &ndash; Oct</b></div>
+                <div class="d-files"><span>inv-0412.pdf<svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>Bunnings receipt<svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>Xero export<svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>inv-0419.pdf<svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>Fuel card<svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span></div>
+                <dl class="d-rows">
+                  <div><dt>Total sales</dt><dd data-to="48620" data-pre="$">$48,620</dd></div>
+                  <div><dt>Total purchases</dt><dd data-to="21340" data-pre="$">$21,340</dd></div>
+                  <div><dt>Invoices matched</dt><dd data-to="137" data-pre="">137</dd></div>
+                  <div class="is-total"><dt>GST to pay</dt><dd data-to="3558" data-pre="$">$3,558</dd></div>
+                </dl>
+                <div class="d-end"><span class="d-note">Sample figures</span><span class="d-stamp"><svg class="d-ico" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Approved by you</span></div>
               </div>
             </div>
           </article>
@@ -300,7 +304,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/motion.js?v=1.3.0" defer></script>
-  <script type="module" src="assets/js/hero3d.js?v=1.3.0"></script>
+  <script src="assets/js/motion.js?v=1.4.0" defer></script>
+  <script src="assets/js/product-demos.js?v=1.4.0" defer></script>
+  <script type="module" src="assets/js/hero3d.js?v=1.4.0"></script>
 </body>
 </html>
