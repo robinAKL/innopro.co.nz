@@ -9,11 +9,12 @@ param pgAdminLogin string
 param pgAdminPassword string
 param apiImage string
 param apiTargetPort int
+param sharedAcrName string
+param sharedAcrResourceGroup string
 
 var suffix = take(uniqueString(resourceGroup().id), 6)
 var names = {
   logs: 'log-innopro-${suffix}'
-  acr: 'crinnopro${suffix}'
   acaEnv: 'cae-innopro-${suffix}'
   api: 'innopro-api'
   storage: 'stinnopro${suffix}'
@@ -49,14 +50,6 @@ resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
 }
 
 // ---------------------------------------------------------------- container registry + apps
-resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
-  name: names.acr
-  location: location
-  tags: tags
-  sku: { name: 'Basic' }
-  properties: { adminUserEnabled: false }
-}
-
 resource acaEnv 'Microsoft.App/managedEnvironments@2024-03-01' = {
   name: names.acaEnv
   location: location
@@ -265,10 +258,10 @@ resource embed 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
 }
 
 // ---------------------------------------------------------------- role assignments (least privilege)
-resource apiAcrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  scope: acr
-  name: guid(acr.id, api.id, roles.acrPull)
-  properties: { principalId: api.identity.principalId, principalType: 'ServicePrincipal', roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.acrPull) }
+module apiAcrPull 'acr-pull.bicep' = {
+  name: 'innopro-api-acr-pull'
+  scope: resourceGroup(sharedAcrResourceGroup)
+  params: { acrName: sharedAcrName, principalId: api.identity.principalId, roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.acrPull) }
 }
 
 resource apiBlob 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
@@ -316,8 +309,8 @@ resource deployerAi 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 // ---------------------------------------------------------------- outputs (no secrets)
 output apiFqdn string = api.properties.configuration.ingress.fqdn
 output apiName string = api.name
-output acrName string = acr.name
-output acrLoginServer string = acr.properties.loginServer
+output acrName string = sharedAcrName
+output acrLoginServer string = apiAcrPull.outputs.loginServer
 output pgHost string = pg.properties.fullyQualifiedDomainName
 output pgDatabase string = names.pgDb
 output storageAccount string = storage.name
