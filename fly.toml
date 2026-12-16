@@ -15,7 +15,7 @@ primary_region = "syd"
   # PostgreSQL, Blob, AI and mail stay in Azure / Microsoft 365, reached with a federated identity (no keys)
   AZURE_FEDERATION = "fly"
   AZURE_TENANT_ID = "bf5f2794-5955-495d-8355-7642cfd3b112"
-  AZURE_CLIENT_ID = ""   # printed by infra/fly_identity.sh --apply
+  AZURE_CLIENT_ID = "b0a48124-0d63-4f18-8a71-1eae2ecc3cfc"
   PG_HOST = "pg-innopro-3aenup.postgres.database.azure.com"
   PG_DATABASE = "innopro"
   PG_USER = "innopro-fly"

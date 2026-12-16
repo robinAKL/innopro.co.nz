@@ -4,16 +4,17 @@
 # Fly Machine and its static egress IP exist.
 #
 #   bash infra/fly_identity.sh            # show what would change (read-only)
-#   bash infra/fly_identity.sh --apply    # make the changes (idempotent)
+#   bash infra/fly_identity.sh --apply    # make the changes (idempotent), except mail
+#   bash infra/fly_identity.sh --apply --with-mail   # also let it read and send company mail (owner approval needed)
 #
-# Entra trusts one exact Fly subject, <org>:<app>:<machine name>. Deploys keep the machine name; if the
+# Entra trusts one exact Fly subject, <org slug>:<app>:<machine name>. Deploys keep the machine name; if the
 # machine is ever destroyed and recreated, rerun this script. It changes nothing used by innopro-api.
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 FLY_APP="${FLY_APP:-innopro-web}"; NAME="${NAME:-innopro-fly}"
 RG=rg-innopro-prod; PG=pg-innopro-3aenup; STORAGE=stinnopro3aenup; AI=ai-innopro-3aenup
 GRAPH=https://graph.microsoft.com/v1.0
-PY="${PYTHON:-python}"; APPLY="${1:-}"
+PY="${PYTHON:-python}"; APPLY="${1:-}"; MAIL="${2:-}"
 run() { if [ "$APPLY" = "--apply" ]; then "$@"; else echo "  would run: $*"; fi; }
 
 # Ask the machine itself which issuer and subject its tokens carry, instead of guessing their format.
@@ -48,6 +49,7 @@ grant "Storage Blob Data Contributor" "$ST_ID"
 grant "Cognitive Services OpenAI User" "$AI_ID"
 
 echo "4. Microsoft Graph mail roles (same two as innopro-api)"
+if [ "$MAIL" = "--with-mail" ]; then
 GSP=$(az ad sp show --id 00000003-0000-0000-c000-000000000000 --query id -o tsv | tr -d '\r')
 HAVE=$(az rest --method get --url "$GRAPH/servicePrincipals/$SP/appRoleAssignments" --query "value[?resourceId=='$GSP'].appRoleId" -o tsv)
 for r in Mail.ReadWrite Mail.Send; do
@@ -56,6 +58,7 @@ for r in Mail.ReadWrite Mail.Send; do
     --headers "Content-Type=application/json" -o none \
     --body "{\"principalId\":\"$SP\",\"resourceId\":\"$GSP\",\"appRoleId\":\"$id\"}"
 done
+else echo "  skipped: add --with-mail once the company owner has approved it"; fi
 
 echo "5. PostgreSQL: allow the egress IP, and let '$NAME' act with innopro-api's table rights"
 SUB=$(az account show --query id -o tsv | tr -d '\r')
