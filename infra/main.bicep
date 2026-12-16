@@ -24,6 +24,10 @@ param pgAdminPassword string
 param apiImage string = 'mcr.microsoft.com/k8se/quickstart:latest'
 param apiTargetPort int = 80
 
+@description('Existing registry shared with Superagent (one Basic registry instead of two). Only the innopro-api repository belongs to this project.')
+param sharedAcrName string = 'sastagingacrvuk6xlqwo3ang'
+param sharedAcrResourceGroup string = 'rg-superagent-staging'
+
 param tags object = {
   project: 'innopro'
   environment: environmentName
@@ -49,6 +53,8 @@ module platform 'modules/platform.bicep' = {
     pgAdminPassword: pgAdminPassword
     apiImage: apiImage
     apiTargetPort: apiTargetPort
+    sharedAcrName: sharedAcrName
+    sharedAcrResourceGroup: sharedAcrResourceGroup
   }
 }
 
