@@ -1,12 +1,13 @@
-"""Azure clients. Identity only (managed identity in Azure, az login locally): no keys, SAS or passwords."""
+"""Azure clients. Identity only (managed identity in Azure, Fly OIDC on Fly.io, az login locally): no keys, SAS or passwords."""
 from __future__ import annotations
 
 import os
 from functools import lru_cache
 
+import httpx
 import psycopg
 from psycopg_pool import ConnectionPool
-from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from azure.identity import ClientAssertionCredential, DefaultAzureCredential, get_bearer_token_provider
 
 PG_SCOPE = "https://ossrdbms-aad.database.windows.net/.default"
 AI_SCOPE = "https://cognitiveservices.azure.com/.default"
@@ -20,8 +21,18 @@ def setting(name: str) -> str:
     return value
 
 
+def _fly_assertion() -> str:
+    """Short-lived token proving which Fly Machine this is; Entra trusts it through a federated credential."""
+    with httpx.Client(transport=httpx.HTTPTransport(uds="/.fly/api"), timeout=10) as c:
+        r = c.post("http://localhost/v1/tokens/oidc", json={"aud": "api://AzureADTokenExchange"})
+    r.raise_for_status()
+    return r.text.strip()
+
+
 @lru_cache(maxsize=1)
-def credential() -> DefaultAzureCredential:
+def credential():
+    if os.getenv("AZURE_FEDERATION") == "fly":
+        return ClientAssertionCredential(setting("AZURE_TENANT_ID"), setting("AZURE_CLIENT_ID"), _fly_assertion)
     return DefaultAzureCredential(exclude_interactive_browser_credential=True)
 
 

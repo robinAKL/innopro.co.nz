@@ -4,7 +4,7 @@
   /api/*                    staff only (app.auth.require_staff → 401 when not signed in)
   /admin, /admin/*          staff only (redirect to /.auth/login/aad when not signed in)
   everything else           the public website from web/ (static files)
-  /.auth/*                  handled by Container Apps built-in auth before requests reach this app
+  /.auth/*                  Microsoft sign-in: Container Apps built-in auth on Azure, app.oidc elsewhere
 """
 import os
 from pathlib import Path
@@ -19,6 +19,7 @@ from .expenses import router as expenses_router
 from .intake import router as intake_router
 from .knowledge import router as knowledge_router
 from .mail import router as mail_router
+from .oidc import router as oidc_router
 
 VERSION = os.getenv("APP_VERSION", "0.3.0")
 WEB_DIR = next((p for p in (Path(__file__).resolve().parents[1] / "web",
@@ -73,6 +74,7 @@ def me(request: Request):
             "signed_in": True, "sign_out_url": "/.auth/logout?post_logout_redirect_uri=/"}
 
 
+app.include_router(oidc_router)
 app.include_router(knowledge_router)
 app.include_router(ask_router)
 app.include_router(mail_router)

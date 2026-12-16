@@ -1,0 +1,11 @@
+# Allow-list: only what the image needs ever leaves this machine (never .secrets/, .git/ or docs/).
+*
+!api/requirements.txt
+!api/app
+!schemas
+!prompts
+!web
+**/__pycache__
+**/*.pyc
+**/.hallmark
+web/staticwebapp.config.json

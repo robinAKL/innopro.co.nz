@@ -1,0 +1,44 @@
+# innopro.co.nz on Fly.io. Nothing secret here; SESSION_SECRET is set with `fly secrets`.
+app = "innopro-web"
+primary_region = "syd"
+
+[build]
+  dockerfile = "Dockerfile.fly"
+
+[env]
+  APP_VERSION = "1.5.0"
+  PUBLIC_HOSTS = "innopro.co.nz,www.innopro.co.nz"
+  AUTH_MODE = "oidc"
+  OIDC_CLIENT_ID = "084ae4eb-d641-4a68-8b46-54309f6e7854"
+  ALLOWED_TENANT_ID = "bf5f2794-5955-495d-8355-7642cfd3b112"
+  STAFF_ROLE = "Staff"
+  # PostgreSQL, Blob, AI and mail stay in Azure / Microsoft 365, reached with a federated identity (no keys)
+  AZURE_FEDERATION = "fly"
+  AZURE_TENANT_ID = "bf5f2794-5955-495d-8355-7642cfd3b112"
+  AZURE_CLIENT_ID = ""   # printed by infra/fly_identity.sh --apply
+  PG_HOST = "pg-innopro-3aenup.postgres.database.azure.com"
+  PG_DATABASE = "innopro"
+  PG_USER = "innopro-fly"
+  STORAGE_ACCOUNT = "stinnopro3aenup"
+  AI_ENDPOINT = "https://ai-innopro-3aenup.cognitiveservices.azure.com/"
+  AI_CHAT_DEPLOYMENT = "gpt-5-mini"
+  AI_EMBED_DEPLOYMENT = "text-embedding-3-small"
+  MAIL_SHARED_MAILBOXES = "hello@innopro.co.nz"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "off"    # one warm machine: a cold start made every first visit slow
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -8,6 +8,9 @@ This module trusts that header only when AUTH_MODE=easyauth (set on the Containe
 its tenant claim equals ALLOWED_TENANT_ID and its roles include STAFF_ROLE (an app role assigned to
 named users on the Enterprise app, with assignment required). With no AUTH_MODE every protected route
 is rejected.
+
+AUTH_MODE=oidc is for hosts without Easy Auth (Fly.io): app.oidc signs people in and only its own signed
+session cookie counts. The x-ms-client-principal header is ignored there, because anyone could send it.
 """
 from __future__ import annotations
 
@@ -17,6 +20,8 @@ import os
 from dataclasses import dataclass
 
 from fastapi import HTTPException, Request
+
+from . import oidc
 
 TID_CLAIMS = ("http://schemas.microsoft.com/identity/claims/tenantid", "tid")
 OID_CLAIMS = ("http://schemas.microsoft.com/identity/claims/objectidentifier", "oid")
@@ -43,6 +48,9 @@ def _claims(raw: str) -> tuple[dict[str, str], set[str]]:
 
 
 def current_staff(request: Request) -> Staff | None:
+    if oidc.enabled():
+        s = oidc.session(request)
+        return Staff(user_id=s["oid"], name=s["name"], display_name=s["display_name"], email=s["email"]) if s else None
     if os.getenv("AUTH_MODE") != "easyauth":
         return None
     raw = request.headers.get("x-ms-client-principal")
