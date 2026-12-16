@@ -5,6 +5,7 @@
 !schemas
 !prompts
 !web
+!infra/fly-entrypoint.sh
 **/__pycache__
 **/*.pyc
 **/.hallmark

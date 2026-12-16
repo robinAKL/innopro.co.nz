@@ -9,8 +9,10 @@ COPY api/app ./app
 COPY schemas ./schemas
 COPY prompts ./prompts
 COPY web ./web
+COPY --chmod=755 infra/fly-entrypoint.sh /usr/local/bin/fly-entrypoint
 RUN useradd --create-home --uid 10001 appuser
-USER appuser
+# Starts as root only to open the identity socket; the app itself runs as appuser.
+ENTRYPOINT ["fly-entrypoint"]
 EXPOSE 8000
 # Only Fly's proxy can reach this port from the internet, so its X-Forwarded-Proto is trusted.
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
