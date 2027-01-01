@@ -4,20 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>INNOPRO — AI does the work. You press send.</title>
-<meta name="description" content="INNOPRO is one New Zealand team with four AI products and the consulting and engineering to take a business problem to a running system. AI reads, drafts and checks. A person decides.">
-<meta name="theme-color" content="#070b1a">
+<title>INNOPRO — Applied AI, with a person on the last step</title>
+<meta name="description" content="INNOPRO designs, builds and runs AI systems for New Zealand businesses: four products and six service lines from one team. AI reads, drafts and checks. A person approves.">
+<meta name="theme-color" content="#05070c">
 <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<!-- shared paint for the two static stills -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-path" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3b82ff"/><stop offset=".78" stop-color="#66b2ff"/><stop offset=".8" stop-color="#ffb454"/><stop offset="1" stop-color="#ffb454"/></linearGradient>
+    <linearGradient id="g-floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0a0e18"/><stop offset="1" stop-color="#0c111c"/></linearGradient>
+    <linearGradient id="g-glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#66b2ff" stop-opacity=".22"/><stop offset=".5" stop-color="#66b2ff" stop-opacity=".04"/><stop offset="1" stop-color="#66b2ff" stop-opacity=".16"/></linearGradient>
+    <radialGradient id="g-glow"><stop offset="0" stop-color="#66b2ff" stop-opacity=".5"/><stop offset="1" stop-color="#66b2ff" stop-opacity="0"/></radialGradient>
+    <g id="still-base">
+      <polygon points="70,388 730,388 792,492 8,492" fill="url(#g-floor)" stroke="#2a3550"/>
+      <polygon points="8,492 792,492 792,524 8,524" fill="#070a11" stroke="#2a3550"/>
+      <g stroke="#1a2236">
+        <line x1="58" y1="408" x2="742" y2="408"/><line x1="44" y1="432" x2="756" y2="432"/><line x1="28" y1="460" x2="772" y2="460"/>
+        <line x1="136" y1="388" x2="86" y2="492"/><line x1="202" y1="388" x2="165" y2="492"/><line x1="268" y1="388" x2="243" y2="492"/><line x1="334" y1="388" x2="322" y2="492"/><line x1="400" y1="388" x2="400" y2="492"/><line x1="466" y1="388" x2="478" y2="492"/><line x1="532" y1="388" x2="557" y2="492"/><line x1="598" y1="388" x2="635" y2="492"/><line x1="664" y1="388" x2="714" y2="492"/>
+      </g>
+      <!-- product stations -->
+      <g class="st"><line class="lead" x1="115" y1="196" x2="115" y2="330"/><rect x="93" y="336" width="44" height="30" rx="2"/><path d="M93 338l22 15 22-15"/><line class="spur" x1="115" y1="366" x2="115" y2="436"/></g>
+      <g class="st"><line class="lead" x1="265" y1="152" x2="265" y2="312"/><rect x="247" y="318" width="36" height="58" rx="2"/><line class="hi" x1="254" y1="332" x2="276" y2="332"/><line class="hi" x1="254" y1="346" x2="276" y2="346"/><line class="hi" x1="254" y1="360" x2="276" y2="360"/><line class="spur" x1="265" y1="376" x2="265" y2="436"/></g>
+      <g class="st"><line class="lead" x1="415" y1="196" x2="415" y2="326"/><ellipse cx="415" cy="356" rx="28" ry="11"/><circle class="hi" cx="392" cy="345" r="3.5"/><circle class="hi" cx="415" cy="339" r="3.5"/><circle class="hi" cx="438" cy="345" r="3.5"/><circle class="person" cx="415" cy="371" r="3.5"/><line class="spur" x1="415" y1="375" x2="415" y2="436"/></g>
+      <g class="st"><line class="lead" x1="572" y1="152" x2="572" y2="316"/><rect x="552" y="322" width="40" height="52" rx="2"/><line class="hi" x1="560" y1="362" x2="560" y2="350"/><line class="hi" x1="568" y1="362" x2="568" y2="340"/><line class="hi" x1="576" y1="362" x2="576" y2="346"/><line class="hi" x1="584" y1="362" x2="584" y2="334"/><line class="spur" x1="572" y1="374" x2="572" y2="436"/></g>
+      <line x1="24" y1="436" x2="776" y2="436" stroke="url(#g-path)" stroke-width="2" stroke-linecap="round"/>
+      <!-- the client's own sources -->
+      <g class="srcs"><path d="M196 484h40M198 478h40M194 472h40M198 466h40"/><path d="M500 466h44v20h-44zM508 473h22M508 479h14"/></g>
+    </g>
+  </defs>
+</svg>
+
+<header class="site-header" id="site-header">
   <div class="wrap site-header__in">
     <a class="brand" href="./" aria-label="INNOPRO home">
       <svg class="brand__mark" viewBox="-240 -275 480 550" aria-hidden="true" focusable="false"><g fill="currentColor"><polygon points="8,-265 226,-140 226,-10 8,-135"/><polygon points="-228,-125 -112,-192 -112,48 -228,-19"/><polygon points="-92,-115.6 92,-9.4 92,115.6 -92,9.4"/><polygon points="228,125 112,192 112,-48 228,19"/><polygon points="-8,265 -226,140 -226,10 -8,135"/></g></svg>
@@ -25,7 +51,8 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#products">Products</a>
-      <a href="../../services.html">Services</a>
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
       <a href="../../about.html">About</a>
       <a href="../../contact.html">Contact</a>
     </nav>
@@ -34,7 +61,8 @@
       <summary aria-label="Menu"><span></span><span></span></summary>
       <nav class="menu__panel" aria-label="Main, small screens">
         <a href="#products">Products</a>
-        <a href="../../services.html">Services</a>
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
         <a href="../../about.html">About</a>
         <a href="../../contact.html">Contact</a>
         <a class="menu__cta" href="../../contact.html">Book a discovery call</a>
@@ -47,154 +75,154 @@
 
 <!-- ───────────── HERO ───────────── -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <p class="eyebrow">AI products &amp; technology consulting · New Zealand</p>
-      <h1 id="hero-title">AI does the work.<br><span class="you">You press send.</span></h1>
-      <p class="hero__sub">One team, four AI products, and the consulting and engineering to take a business problem all the way to a running system. AI reads, drafts and checks. A person decides.</p>
-      <div class="hero__cta">
-        <a class="btn btn--light" href="../../contact.html">Book a discovery call</a>
-        <a class="btn btn--ghost" href="#journey">Follow one piece of work <span aria-hidden="true">↓</span></a>
+  <div class="hero__stage" id="hero-stage" data-step="4">
+    <div class="still" aria-hidden="true">
+      <div class="still__box">
+        <svg viewBox="0 0 800 560" focusable="false">
+          <use href="#still-base"/>
+          <g class="gate"><polygon points="170,452 170,262 214,246 214,424"/></g>
+          <g class="gate"><polygon points="320,452 320,262 364,246 364,424"/></g>
+          <g class="gate"><polygon points="470,452 470,262 514,246 514,424"/></g>
+          <g class="gate gate--you"><polygon points="633,452 633,262 677,246 677,424"/><g class="bars"><line x1="633" y1="300" x2="677" y2="284"/><line x1="633" y1="338" x2="677" y2="319"/><line x1="633" y1="376" x2="677" y2="354"/><line x1="633" y1="414" x2="677" y2="389"/></g></g>
+          <g class="card"><circle r="64" fill="url(#g-glow)" opacity=".3"/><rect x="-38" y="-26" width="76" height="52" rx="3" class="card__body"/><g class="card__lines"><line x1="-28" y1="-14" x2="14" y2="-14"/><line x1="-28" y1="-6" x2="24" y2="-6"/><line x1="-28" y1="2" x2="6" y2="2"/></g><g class="card__draft"><rect x="-30" y="8" width="46" height="13" rx="1"/><line x1="-33" y1="8" x2="-33" y2="21"/></g><path class="card__tick" d="M18 -16l5 5 9-10"/></g>
+        </svg>
+        <span class="sl sl--g1"><b>01</b> Read</span><span class="sl sl--g2"><b>02</b> Draft</span><span class="sl sl--g3"><b>03</b> Check</span><span class="sl sl--g4"><b>04</b> Approve</span>
+        <span class="sl sl--s1">Mail Copilot</span><span class="sl sl--s2">Super Agent</span><span class="sl sl--s3">Agent Room</span><span class="sl sl--s4">TaxTidy</span>
+        <span class="sl sl--base">Services &amp; engineering</span>
       </div>
     </div>
+    <canvas class="stage__canvas" id="hero-scene" aria-hidden="true"></canvas>
+    <div class="stage__labels" id="hero-labels" aria-hidden="true"></div>
+  </div>
 
-    <div class="hero__aside">
-      <div class="mailcard" aria-hidden="true">
-        <div class="mailcard__bar"><span class="tag">Sample</span><span>Incoming · order email</span></div>
-        <p class="mailcard__from">Sarah, café owner</p>
-        <p class="mailcard__subj">Quote for 40 lunch boxes, Friday?</p>
-        <div class="mailcard__lines"><i></i><i></i><i></i></div>
-      </div>
-      <ol class="gatestrip" aria-label="What happens to every piece of work">
-        <li><span class="num">01</span><b>Read</b><em>AI</em></li>
-        <li><span class="num">02</span><b>Draft</b><em>AI</em></li>
-        <li><span class="num">03</span><b>Check</b><em>AI</em></li>
-        <li class="is-you"><span class="num">04</span><b>You decide</b><em>A person</em></li>
-      </ol>
-      <p class="hero__note">Nothing is sent, filed or ordered without a person's approval.</p>
+  <div class="wrap hero__in">
+    <p class="eyebrow"><span class="pip" aria-hidden="true"></span>Applied AI · products and engineering · New Zealand</p>
+    <h1 id="hero-title">AI does the work.<br><span class="you">A person signs it off.</span></h1>
+    <p class="hero__sub">INNOPRO designs, builds and runs AI systems for New Zealand businesses: four products and six service lines from one team. Every system is grounded in your own documents, exact where the numbers matter, and stops for a person's approval before anything is sent, filed or ordered.</p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="../../contact.html">Book a discovery call</a>
+      <a class="btn btn--ghost" href="#journey">Follow one request through <span aria-hidden="true">↓</span></a>
     </div>
+    <ol class="flowline" aria-label="The control flow of every system we build">
+      <li><span>01</span>Read</li><li><span>02</span>Draft</li><li><span>03</span>Check</li><li class="is-you"><span>04</span>Human approval</li>
+    </ol>
+    <p class="sr-only">Illustration: the pipeline every INNOPRO system follows. A request passes three glass gates, Read, Draft and Check, and waits at a closed amber gate for a person's approval.</p>
+  </div>
+</section>
+
+<!-- ───────────── AT A GLANCE ───────────── -->
+<section class="kit" id="kit" aria-labelledby="kit-title">
+  <div class="wrap">
+    <div class="kit__head">
+      <p class="eyebrow">At a glance</p>
+      <h2 id="kit-title">Four products. Six service lines. One team.</h2>
+    </div>
+    <div class="kit__grid">
+      <div class="kit__col">
+        <p class="kit__num" aria-hidden="true">4</p>
+        <h3>Products</h3>
+        <p class="kit__lede">Packaged AI systems, ready to configure for your business.</p>
+        <ul>
+          <li><a href="#p-super"><b>Super Agent</b><span>A multi-agent team on your own servers</span></a></li>
+          <li><a href="#p-room"><b>Agent Room</b><span>One workspace for AI agents and people</span></a></li>
+          <li><a href="#p-mail"><b>Mail Copilot</b><span>Your inbox, answered in your voice</span></a></li>
+          <li><a href="#p-tax"><b>TaxTidy</b><span>NZ tax records prepared, signed off by you</span></a></li>
+        </ul>
+      </div>
+      <p class="kit__plus" aria-hidden="true">+</p>
+      <div class="kit__col">
+        <p class="kit__num" aria-hidden="true">6</p>
+        <h3>Service lines</h3>
+        <p class="kit__lede">The engineering that fits them to the way you work, and keeps them running.</p>
+        <ul class="kit__two">
+          <li><a href="#s-ai"><b>AI Solutions</b><span>Agents built on your documents and rules</span></a></li>
+          <li><a href="#s-workflow"><b>AI Workflow Optimisation</b><span>Map it, then automate what is worth it</span></a></li>
+          <li><a href="#s-software"><b>Software &amp; Integration</b><span>Portals and integrations around your systems</span></a></li>
+          <li><a href="#s-it"><b>IT Services</b><span>Day-to-day IT for a small business</span></a></li>
+          <li><a href="#s-devops"><b>DevOps &amp; Cloud</b><span>So what we build keeps running</span></a></li>
+          <li><a href="#s-strategy"><b>Strategy &amp; Advisory</b><span>A priority turned into a scoped plan</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="kit__foot">One team, from business problem to running system. <a href="#industries">See where it applies, by industry</a></p>
   </div>
 </section>
 
 <!-- ───────────── THE JOURNEY ───────────── -->
 <section class="journey" id="journey" aria-labelledby="journey-title" data-step="0">
   <div class="wrap journey__head">
-    <p class="eyebrow">The whole company in one path</p>
-    <h2 id="journey-title">Follow one piece of work.</h2>
-    <p class="lede">An order email arrives. Scroll to take it through three gates that AI handles, and one that only you can open.</p>
+    <p class="eyebrow">The control flow</p>
+    <h2 id="journey-title">Follow one request through the pipeline.</h2>
+    <p class="lede">Every system we build runs the same way: three automated stages, then a gate only a person can open. Scroll to move one order email through it.</p>
   </div>
 
   <div class="journey__grid">
-    <!-- Stage: static still first, WebGL replaces it when ready -->
     <div class="stage" id="stage">
       <div class="stage__bg" aria-hidden="true"></div>
-
       <div class="still" aria-hidden="true">
         <div class="still__box">
           <svg viewBox="0 0 800 560" focusable="false">
-            <defs>
-              <linearGradient id="g-path" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#5fe3ff"/><stop offset=".45" stop-color="#8190ff"/><stop offset=".78" stop-color="#b593ff"/><stop offset=".8" stop-color="#ffb454"/><stop offset="1" stop-color="#ffb454"/>
-              </linearGradient>
-              <linearGradient id="g-floor" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#0d1638"/><stop offset="1" stop-color="#0a1029"/>
-              </linearGradient>
-              <radialGradient id="g-glow"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            </defs>
-            <!-- base platform: consulting & engineering -->
-            <polygon points="70,388 730,388 792,492 8,492" fill="url(#g-floor)" stroke="#34478f" stroke-width="1"/>
-            <polygon points="8,492 792,492 792,528 8,528" fill="#080d22" stroke="#34478f" stroke-width="1"/>
-            <g stroke="#1b2960" stroke-width="1">
-              <line x1="52" y1="418" x2="748" y2="418"/><line x1="30" y1="455" x2="770" y2="455"/>
-              <line x1="200" y1="388" x2="170" y2="492"/><line x1="333" y1="388" x2="322" y2="492"/><line x1="466" y1="388" x2="478" y2="492"/><line x1="600" y1="388" x2="630" y2="492"/>
-            </g>
-            <!-- product stations -->
-            <g class="st st--1"><line x1="115" y1="196" x2="115" y2="330"/><rect x="93" y="336" width="44" height="30" rx="3"/><path d="M93 338l22 15 22-15"/><line x1="115" y1="366" x2="115" y2="436"/></g>
-            <g class="st st--2"><line x1="265" y1="152" x2="265" y2="312"/><rect x="247" y="318" width="36" height="58" rx="3"/><line x1="254" y1="332" x2="276" y2="332"/><line x1="254" y1="346" x2="276" y2="346"/><line x1="254" y1="360" x2="276" y2="360"/><line x1="265" y1="376" x2="265" y2="436"/></g>
-            <g class="st st--3"><line x1="415" y1="196" x2="415" y2="326"/><ellipse cx="415" cy="356" rx="28" ry="11"/><circle cx="392" cy="345" r="4"/><circle cx="415" cy="339" r="4"/><circle cx="438" cy="345" r="4"/><circle class="person" cx="415" cy="371" r="4"/><line x1="415" y1="375" x2="415" y2="436"/></g>
-            <g class="st st--4"><line x1="572" y1="152" x2="572" y2="316"/><rect x="552" y="322" width="40" height="52" rx="3"/><line x1="560" y1="362" x2="560" y2="350"/><line x1="568" y1="362" x2="568" y2="340"/><line x1="576" y1="362" x2="576" y2="346"/><line x1="584" y1="362" x2="584" y2="334"/><line x1="572" y1="374" x2="572" y2="436"/></g>
-            <!-- path -->
-            <line x1="24" y1="436" x2="776" y2="436" stroke="url(#g-path)" stroke-width="3" stroke-linecap="round"/>
-            <!-- gates (back halves drawn before the card) -->
+            <use href="#still-base"/>
             <g class="gate gate--1"><polygon points="170,452 170,262 214,246 214,424"/></g>
             <g class="gate gate--2"><polygon points="320,452 320,262 364,246 364,424"/></g>
             <g class="gate gate--3"><polygon points="470,452 470,262 514,246 514,424"/></g>
-            <g class="gate gate--4"><polygon points="633,452 633,262 677,246 677,424"/>
-              <g class="bars"><line x1="633" y1="300" x2="677" y2="284"/><line x1="633" y1="338" x2="677" y2="319"/><line x1="633" y1="376" x2="677" y2="354"/><line x1="633" y1="414" x2="677" y2="389"/><line x1="655" y1="254" x2="655" y2="438"/></g>
-            </g>
-            <!-- the piece of work -->
-            <g class="card">
-              <circle cx="0" cy="0" r="70" fill="url(#g-glow)" opacity=".28"/>
-              <rect x="-38" y="-26" width="76" height="52" rx="5" class="card__body"/>
-              <path class="card__flap" d="M-38 -24L0 2 38 -24"/>
-              <g class="card__lines"><line x1="-28" y1="-14" x2="14" y2="-14"/><line x1="-28" y1="-6" x2="24" y2="-6"/><line x1="-28" y1="2" x2="6" y2="2"/></g>
-              <g class="card__draft"><rect x="-30" y="8" width="46" height="13" rx="2"/><line x1="-33" y1="8" x2="-33" y2="21"/></g>
-              <path class="card__tick" d="M18 -16l5 5 9-10"/>
-              <circle class="card__seal" cx="27" cy="14" r="6"/>
-            </g>
+            <g class="gate gate--you"><polygon points="633,452 633,262 677,246 677,424"/><g class="bars"><line x1="633" y1="300" x2="677" y2="284"/><line x1="633" y1="338" x2="677" y2="319"/><line x1="633" y1="376" x2="677" y2="354"/><line x1="633" y1="414" x2="677" y2="389"/></g></g>
+            <g class="card"><circle r="64" fill="url(#g-glow)" opacity=".3"/><rect x="-38" y="-26" width="76" height="52" rx="3" class="card__body"/><path class="card__flap" d="M-38 -24L0 2 38 -24"/><g class="card__lines"><line x1="-28" y1="-14" x2="14" y2="-14"/><line x1="-28" y1="-6" x2="24" y2="-6"/><line x1="-28" y1="2" x2="6" y2="2"/></g><g class="card__draft"><rect x="-30" y="8" width="46" height="13" rx="1"/><line x1="-33" y1="8" x2="-33" y2="21"/></g><path class="card__tick" d="M18 -16l5 5 9-10"/><circle class="card__seal" cx="27" cy="14" r="6"/></g>
           </svg>
-          <span class="sl sl--g1"><b>01</b> Read</span>
-          <span class="sl sl--g2"><b>02</b> Draft</span>
-          <span class="sl sl--g3"><b>03</b> Check</span>
-          <span class="sl sl--g4"><b>04</b> <span class="sl__open">You decide</span><span class="sl__sent">Sent</span></span>
-          <span class="sl sl--s1">Mail Copilot</span>
-          <span class="sl sl--s2">Super Agent</span>
-          <span class="sl sl--s3">Agent Room</span>
-          <span class="sl sl--s4">TaxTidy</span>
-          <span class="sl sl--base">Consulting &amp; engineering</span>
+          <span class="sl sl--g1"><b>01</b> Read</span><span class="sl sl--g2"><b>02</b> Draft</span><span class="sl sl--g3"><b>03</b> Check</span>
+          <span class="sl sl--g4"><b>04</b> <span class="sl__open">Approve</span><span class="sl__sent">Sent</span></span>
+          <span class="sl sl--s1">Mail Copilot</span><span class="sl sl--s2">Super Agent</span><span class="sl sl--s3">Agent Room</span><span class="sl sl--s4">TaxTidy</span>
+          <span class="sl sl--d">Your documents</span><span class="sl sl--r">Your rules</span>
+          <span class="sl sl--base">Services &amp; engineering</span>
         </div>
       </div>
-
       <canvas class="stage__canvas" id="scene" aria-hidden="true"></canvas>
       <div class="stage__labels" id="labels" aria-hidden="true"></div>
-
       <div class="stage__hud" aria-hidden="true">
-        <span class="hud__step"><b id="hud-num">00</b><span id="hud-name">Arrives</span></span>
+        <span class="hud__step"><b id="hud-num">00</b><span id="hud-name">Input</span></span>
         <span class="hud__bar"><i id="hud-fill"></i></span>
       </div>
-      <p class="sr-only">Illustration: a glowing card, the piece of work, travels along a path across a platform labelled consulting and engineering. It passes through three open gates, Read, Draft and Check, beside four product stations: Mail Copilot, Super Agent, Agent Room and TaxTidy. The fourth gate, You decide, is closed until a person approves.</p>
+      <p class="sr-only">Illustration: a request travels along a path across a platform labelled services and engineering. At the Read gate, threads connect it to a stack labelled your documents. At the Draft gate a reply is typeset onto it. At the Check gate, lines from a block labelled your rules sweep it and resolve to ticks. Four product stations stand beside the path: Mail Copilot, Super Agent, Agent Room and TaxTidy. The fourth gate, Approve, stays closed until a person approves.</p>
     </div>
 
-    <!-- Steps: the real content -->
     <ol class="steps">
       <li class="step is-active" data-i="0">
         <div class="step__in">
-          <p class="step__k"><span class="step__n">00</span>Arrives</p>
-          <h3>An order lands in the inbox.</h3>
-          <p>A café asks for a quote for 40 lunch boxes by Friday <span class="tag">Sample</span>. Follow this one piece of work and you have seen how everything we build behaves.</p>
-          <p class="step__by"><span class="by">Underneath</span> The platform it travels on is our consulting and engineering: your workflow mapped, your rules written down, your systems connected.</p>
+          <p class="step__k"><span class="step__n">00</span>Input</p>
+          <h3>A request arrives.</h3>
+          <p>An order by email: a café wants a quote for 40 lunch boxes by Friday <span class="tag">Sample</span>. It could equally be an invoice, a form or a task on a board. The pipeline is the same.</p>
+          <p class="step__by"><span class="by">Underneath</span> The platform it runs on is our service work: your workflow mapped, your rules made explicit, your systems integrated.</p>
         </div>
       </li>
-      <li class="step" data-i="1" data-c="cyan">
+      <li class="step" data-i="1">
         <div class="step__in">
           <p class="step__k"><span class="step__n">01</span>Read</p>
-          <h3>AI reads it as it arrives.</h3>
-          <p>The email, invoice or order is picked up the moment it comes in, so nothing sits unopened.</p>
-          <p class="step__by"><span class="by">Done by</span> <a href="#p-mail">Mail Copilot</a> reads Gmail, Outlook and any IMAP mailbox. <a href="#p-super">Super Agent</a> runs its inbox agent on your own servers. <a href="#p-tax">TaxTidy</a> collects the invoices.</p>
+          <h3>Read, then retrieve from your own documents.</h3>
+          <p>The agent reads the request and pulls what it needs from the material you have approved: price lists, contracts, procedures and past emails.</p>
+          <p class="step__by"><span class="by">In the products</span> <a href="#p-mail">Mail Copilot</a> reads Gmail, Outlook and any IMAP mailbox. <a href="#p-super">Super Agent</a> runs its inbox agent on your own servers. <a href="#p-tax">TaxTidy</a> agents collect the invoices.</p>
         </div>
       </li>
-      <li class="step" data-i="2" data-c="indigo">
+      <li class="step" data-i="2">
         <div class="step__in">
           <p class="step__k"><span class="step__n">02</span>Draft</p>
-          <h3>AI drafts the reply, quote, order or return.</h3>
-          <p>Written from your price lists, contracts, procedures and past emails, in your voice. It works from the documents you approve and nothing else.</p>
-          <p class="step__by"><span class="by">Done by</span> <a href="#p-mail">Mail Copilot</a> drafts the reply. <a href="#p-super">Super Agent</a> coordinates sales, orders and admin agents from one core.</p>
+          <h3>Draft from those sources, in your voice.</h3>
+          <p>The reply, quote, order or return is written from what was retrieved. The system works from the documents, prices and history you approve, and nothing else.</p>
+          <p class="step__by"><span class="by">In the products</span> <a href="#p-mail">Mail Copilot</a> drafts the reply. In <a href="#p-super">Super Agent</a>, one core coordinates sales, orders and admin agents.</p>
         </div>
       </li>
-      <li class="step" data-i="3" data-c="violet">
+      <li class="step" data-i="3">
         <div class="step__in">
           <p class="step__k"><span class="step__n">03</span>Check</p>
-          <h3>AI checks it against your prices, stock and rules.</h3>
-          <p>A draft is not finished because it was written. It is checked, and every step keeps its sources so you can see why it looks the way it does.</p>
-          <p class="step__by"><span class="by">Done by</span> In <a href="#p-room">Agent Room</a> a task is done only when an independent verifier signs off. <a href="#p-tax">TaxTidy</a> checks GST line by line.</p>
+          <h3>Check against your prices, stock and rules.</h3>
+          <p>AI handles interpretation. Calculations run on exact rules, and exceptions go to a person. Every step keeps its sources, so the result can be traced.</p>
+          <p class="step__by"><span class="by">In the products</span> In <a href="#p-room">Agent Room</a> a task counts as done only when an independent verifier signs off. <a href="#p-tax">TaxTidy</a> checks GST line by line.</p>
         </div>
       </li>
       <li class="step step--you" data-i="4" id="decide">
         <div class="step__in">
-          <p class="step__k"><span class="step__n">04</span>You decide</p>
-          <h3>Here the work stops.</h3>
-          <p>The last gate is closed and AI cannot open it. Approve, edit or reject. Try it:</p>
+          <p class="step__k"><span class="step__n">04</span>Human approval</p>
+          <h3>The pipeline stops here.</h3>
+          <p>No agent can open the last gate. A person approves, edits or rejects. Try it:</p>
 
           <div class="approve" id="approve-box">
             <div class="approve__draft">
@@ -208,9 +236,27 @@
             <p class="approve__status" id="approve-status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="approve-status-text">Waiting for you. Nothing has been sent.</span></p>
           </div>
 
-          <p class="step__by"><span class="by">In the products</span> <a href="#p-mail">Mail Copilot</a> waits for your approval on WhatsApp or the web. In <a href="#p-tax">TaxTidy</a> you approve the exact return figures.</p>
+          <p class="step__by"><span class="by">In the products</span> <a href="#p-mail">Mail Copilot</a> holds each reply until you approve it on WhatsApp or the web. In <a href="#p-tax">TaxTidy</a> you approve the exact return figures.</p>
         </div>
       </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────── PRINCIPLES ───────────── -->
+<section class="section" id="principles" aria-labelledby="principles-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Engineering principles</p>
+      <h2 id="principles-title">How our systems are built.</h2>
+      <p class="lede">The same five decisions sit behind every product and every project.</p>
+    </div>
+    <ol class="principles">
+      <li><span class="pr__n">01</span><h3>Grounded in your data</h3><p>Agents work from your price lists, procedures, contracts and past emails. They answer from the documents you approve.</p></li>
+      <li><span class="pr__n">02</span><h3>Exact where it must be</h3><p>AI for interpretation. Exact rules for calculations. People for exceptions.</p></li>
+      <li class="is-you"><span class="pr__n">03</span><h3>Human in the loop</h3><p>Every outgoing action waits for a person. Nothing is sent, filed or ordered without approval.</p></li>
+      <li><span class="pr__n">04</span><h3>Traceable and verified</h3><p>Every step keeps its sources. In Agent Room, a task counts as done only after an independent verifier signs off.</p></li>
+      <li><span class="pr__n">05</span><h3>Runs where your data lives</h3><p>Super Agent runs a local model on hardware we install on your premises, so the data stays in your network.</p></li>
     </ol>
   </div>
 </section>
@@ -219,22 +265,22 @@
 <section class="section" id="products" aria-labelledby="products-title">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">The four stations · products</p>
-      <h2 id="products-title">Four products. One way of working.</h2>
-      <p class="lede">Each one does the reading, drafting and checking for a different kind of work. Every one of them stops at the same gate.</p>
+      <p class="eyebrow">Products · 4</p>
+      <h2 id="products-title">Four products on one architecture.</h2>
+      <p class="lede">Each applies the pipeline to a different kind of work. All four stop at the same approval gate.</p>
     </div>
 
     <div class="bento bento--products">
-      <article class="cell cell--super" id="p-super" style="--c:var(--azure)">
-        <div class="cell__top"><span class="cell__n">01</span><span class="cell__dot" aria-hidden="true"></span></div>
+      <article class="cell cell--super" id="p-super">
+        <div class="cell__top"><span class="cell__n">01</span><span class="cell__kind">On-premises · multi-agent</span></div>
         <h3>Super Agent</h3>
-        <p class="cell__tag">A digital team that runs on your own servers.</p>
+        <p class="cell__tag">A multi-agent team that runs on your own servers.</p>
         <ul class="ticks">
           <li>A local model on hardware we install, so your data stays in your network</li>
-          <li>Works from your price lists, procedures and past emails</li>
+          <li>Grounded in your price lists, procedures and past emails</li>
           <li>Sales, inbox, orders and admin agents, coordinated by one core</li>
         </ul>
-        <div class="mock" aria-label="Sample activity feed">
+        <div class="mock" aria-label="Sample activity log">
           <p class="mock__bar"><span class="tag">Sample</span> Super Agent · on your server</p>
           <ul class="feed">
             <li><b>Inbox</b><span>New order from a café</span></li>
@@ -244,28 +290,28 @@
           </ul>
         </div>
         <div class="cell__foot">
-          <ul class="chips" aria-label="Where it works on the path"><li>Read</li><li>Draft</li><li>Check</li><li class="is-you">You decide</li></ul>
+          <ul class="chips" aria-label="Pipeline stages"><li>Read</li><li>Draft</li><li>Check</li><li class="is-you">Approve</li></ul>
           <a class="ext" href="https://superagent4u.com/" target="_blank" rel="noopener">superagent4u.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </article>
 
-      <article class="cell cell--room" id="p-room" style="--c:var(--indigo)">
-        <div class="cell__top"><span class="cell__n">02</span><span class="cell__dot" aria-hidden="true"></span></div>
+      <article class="cell cell--room" id="p-room">
+        <div class="cell__top"><span class="cell__n">02</span><span class="cell__kind">Agents + people · MCP</span></div>
         <h3>Agent Room</h3>
-        <p class="cell__tag">One room where AI agents and people work as a team.</p>
+        <p class="cell__tag">One workspace where AI agents and people work as a team.</p>
         <ul class="ticks">
           <li>Claude Code, Codex, Cursor and Gemini join the same room over MCP</li>
-          <li>A task is done only when an independent verifier signs off</li>
+          <li>A task counts as done only when an independent verifier signs off</li>
           <li>Decisions and project memory kept as a shared record</li>
         </ul>
         <div class="cell__foot">
-          <ul class="chips" aria-label="Where it works on the path"><li>Draft</li><li>Check</li><li class="is-you">You decide</li></ul>
+          <ul class="chips" aria-label="Pipeline stages"><li>Draft</li><li>Check</li><li class="is-you">Approve</li></ul>
           <a class="ext" href="https://agent-room.com/" target="_blank" rel="noopener">agent-room.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </article>
 
-      <article class="cell cell--mail" id="p-mail" style="--c:var(--cyan)">
-        <div class="cell__top"><span class="cell__n">03</span><span class="cell__dot" aria-hidden="true"></span></div>
+      <article class="cell cell--mail" id="p-mail">
+        <div class="cell__top"><span class="cell__n">03</span><span class="cell__kind">Email · human-in-the-loop</span></div>
         <h3>Mail Copilot</h3>
         <p class="cell__tag">Your inbox, answered in your voice.</p>
         <ul class="ticks">
@@ -274,17 +320,17 @@
           <li>Works with Gmail, Outlook and any IMAP mailbox</li>
         </ul>
         <div class="cell__foot">
-          <ul class="chips" aria-label="Where it works on the path"><li>Read</li><li>Draft</li><li class="is-you">You decide</li></ul>
+          <ul class="chips" aria-label="Pipeline stages"><li>Read</li><li>Draft</li><li class="is-you">Approve</li></ul>
           <a class="ext" href="https://mail-copilot.com/" target="_blank" rel="noopener">mail-copilot.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </article>
 
-      <article class="cell cell--tax" id="p-tax" style="--c:var(--violet)">
-        <div class="cell__top"><span class="cell__n">04</span><span class="cell__dot" aria-hidden="true"></span></div>
+      <article class="cell cell--tax" id="p-tax">
+        <div class="cell__top"><span class="cell__n">04</span><span class="cell__kind">NZ tax · MCP</span></div>
         <div class="cell__split">
           <div>
             <h3>TaxTidy</h3>
-            <p class="cell__tag">NZ tax records, tidied by agents. Signed off by you.</p>
+            <p class="cell__tag">NZ tax records prepared by agents. Signed off by you.</p>
             <ul class="ticks">
               <li>Agents collect invoices from Gmail or Outlook and sort transactions</li>
               <li>GST checked line by line; you approve the exact return figures</li>
@@ -302,16 +348,16 @@
           </div>
         </div>
         <div class="cell__foot">
-          <ul class="chips" aria-label="Where it works on the path"><li>Read</li><li>Check</li><li class="is-you">You decide</li></ul>
+          <ul class="chips" aria-label="Pipeline stages"><li>Read</li><li>Check</li><li class="is-you">Approve</li></ul>
           <a class="ext" href="https://taxtidy.club/" target="_blank" rel="noopener">taxtidy.club <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </article>
 
       <aside class="cell cell--shared" aria-labelledby="shared-title">
-        <h3 id="shared-title" class="cell__k">What every product shares</h3>
+        <h3 id="shared-title" class="cell__k">Common to all four</h3>
         <ol class="shared">
           <li><b>Your knowledge, nothing else</b><span>Each product works from the documents, prices and history you approve.</span></li>
-          <li class="is-you"><b>People approve</b><span>AI drafts and prepares. Nothing is sent, filed or ordered without a person.</span></li>
+          <li class="is-you"><b>A person approves</b><span>AI drafts and prepares. Nothing is sent, filed or ordered without a person.</span></li>
           <li><b>Traceable by design</b><span>Every step keeps its sources, so you can see why a result looks the way it does.</span></li>
         </ol>
       </aside>
@@ -320,22 +366,150 @@
 </section>
 
 <!-- ───────────── SERVICES ───────────── -->
-<section class="section section--services" id="services" aria-labelledby="services-title">
+<section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="section__head">
-      <p class="eyebrow">The platform underneath · business &amp; technology consulting</p>
-      <h2 id="services-title">From business problem to working system.</h2>
-      <p class="lede">Products only work when they fit the way you already work. The same team maps the workflow, builds what is missing and connects it to the systems you run.</p>
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Professional services · 6 lines</p>
+        <h2 id="services-title">From business problem to running system.</h2>
+      </div>
+      <p class="lede">Products cover part of the work. For the rest we work alongside your team: understand the workflow, make its rules explicit, then build, install and run what improves it. <a class="inline" href="../../services.html">All services</a></p>
     </div>
 
-    <div class="bento bento--services">
-      <a class="cell svc svc--a" href="../../services.html#growth"><span class="cell__n">01</span><h3>Revenue Growth</h3><p>Connect inquiry, quoting and follow-up so every opportunity has a next step.</p><span class="svc__go" aria-hidden="true">→</span></a>
-      <a class="cell svc svc--b" href="../../services.html#cost"><span class="cell__n">02</span><h3>Cost Reduction</h3><p>Find the repeat data entry and disconnected tools worth simplifying.</p><span class="svc__go" aria-hidden="true">→</span></a>
-      <a class="cell svc svc--c" href="../../services.html#workflow"><span class="cell__n">03</span><h3>Workflow Optimisation</h3><p>Make rules, handoffs and exceptions visible, then shape a flow people follow.</p><span class="svc__go" aria-hidden="true">→</span></a>
-      <a class="cell svc svc--d" href="../../services.html#automation"><span class="cell__n">04</span><h3>AI Automation</h3><p>AI for interpretation, exact rules for calculations, people for exceptions.</p><span class="svc__go" aria-hidden="true">→</span></a>
-      <a class="cell svc svc--e" href="../../services.html#integration"><span class="cell__n">05</span><h3>Solutions &amp; Integration</h3><p>Portals, workspaces and integrations around the systems you already run.</p><span class="svc__go" aria-hidden="true">→</span></a>
-      <a class="cell svc svc--f" href="../../services.html#strategy"><span class="cell__n">06</span><h3>Digital Strategy</h3><p>Turn a priority into a scoped plan, success measures and a staged route.</p><span class="svc__go" aria-hidden="true">→</span></a>
-      <div class="baseplate" aria-hidden="true"><span>Consulting &amp; engineering</span><span>the base every product stands on</span></div>
+    <div class="svcgrid">
+      <article class="cell svc" id="s-ai">
+        <span class="cell__n">01</span>
+        <h3>AI Solutions</h3>
+        <p>Agents and assistants built on your own documents, prices and rules.</p>
+        <ul class="ticks"><li>Custom agents and assistants</li><li>Document extraction and classification</li><li>Exact rules for calculations</li><li>Exceptions routed to people</li></ul>
+        <a class="svc__go" href="../../services.html#automation">AI Solutions <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cell svc" id="s-workflow">
+        <span class="cell__n">02</span>
+        <h3>AI Workflow Optimisation</h3>
+        <p>Map the workflow, then automate the steps worth automating.</p>
+        <ul class="ticks"><li>Workflow map</li><li>Rules, handoffs and exceptions made visible</li><li>Repeat data entry removed</li><li>Automated steps with sign-off</li></ul>
+        <a class="svc__go" href="../../services.html#workflow">Workflow Optimisation <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cell svc" id="s-software">
+        <span class="cell__n">03</span>
+        <h3>Software &amp; Integration</h3>
+        <p>Portals, workspaces and integrations around the systems you already run.</p>
+        <ul class="ticks"><li>Customer and staff portals</li><li>Internal workspaces</li><li>Integrations between your systems</li></ul>
+        <a class="svc__go" href="../../services.html#integration">Software &amp; Integration <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cell svc" id="s-it">
+        <span class="cell__n">04</span>
+        <h3>IT Services</h3>
+        <p>Day-to-day IT for a small business.</p>
+        <ul class="ticks"><li>Accounts and email</li><li>Devices and networks</li><li>Setup and support</li><li>On-premises installs, including Super Agent hardware</li></ul>
+        <a class="svc__go" href="../../contact.html">Talk to us about IT <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cell svc" id="s-devops">
+        <span class="cell__n">05</span>
+        <h3>DevOps &amp; Cloud</h3>
+        <p>So what we build keeps running.</p>
+        <ul class="ticks"><li>Deployment pipelines</li><li>Hosting</li><li>Monitoring and backups</li><li>Release routines</li></ul>
+        <a class="svc__go" href="../../contact.html">Talk to us about DevOps <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cell svc" id="s-strategy">
+        <span class="cell__n">06</span>
+        <h3>Strategy &amp; Advisory</h3>
+        <p>Turn a priority into a plan you can start on.</p>
+        <ul class="ticks"><li>Scoped plan</li><li>Success measures</li><li>Staged route</li></ul>
+        <p class="svc__also">Also covers <a href="../../services.html#growth">Revenue Growth</a> and <a href="../../services.html#cost">Cost Reduction</a></p>
+        <a class="svc__go" href="../../services.html#strategy">Strategy &amp; Advisory <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── INDUSTRIES ───────────── -->
+<section class="section" id="industries" aria-labelledby="industries-title">
+  <div class="wrap">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Industries · 5 scenarios</p>
+        <h2 id="industries-title">The same pipeline, different inputs.</h2>
+      </div>
+      <p class="lede">Five examples of what we build, by industry. They are scenarios, not case studies. Each one ends the same way: a person approves.</p>
+    </div>
+
+    <div class="ind" id="ind">
+      <div class="ind__tabs" id="ind-tabs">
+        <a href="#ind-retail" data-t="0"><span>01</span>Retail &amp; supermarkets</a>
+        <a href="#ind-trades" data-t="1"><span>02</span>Trades &amp; installation</a>
+        <a href="#ind-office" data-t="2"><span>03</span>Office &amp; accounts</a>
+        <a href="#ind-wholesale" data-t="3"><span>04</span>Wholesale &amp; hospitality</a>
+        <a href="#ind-software" data-t="4"><span>05</span>Software &amp; product teams</a>
+      </div>
+
+      <div class="ind__panels">
+        <article class="ind__panel" id="ind-retail">
+          <p class="ind__k">Scenario · Retail &amp; supermarkets</p>
+          <h3>AI shopping guide</h3>
+          <p class="ind__d">We build a guide that shoppers ask on their phone or at a kiosk. It answers from your catalogue, stock and specials, and hands the shopper to your staff when it is unsure.</p>
+          <ol class="pipe">
+            <li><span class="pipe__k">Read</span><p>The shopper's question, on a phone or at a kiosk.</p></li>
+            <li><span class="pipe__k">Draft</span><p>An answer from your catalogue, stock and specials.</p></li>
+            <li><span class="pipe__k">Check</span><p>When it is unsure, it hands the shopper to your staff.</p></li>
+            <li class="is-you"><span class="pipe__k">A person approves</span><p>Your team approves the catalogue, prices and specials it answers from.</p></li>
+          </ol>
+          <p class="ind__with"><span>Built with</span><a href="#p-super">Super Agent</a><a href="#s-ai">AI Solutions</a><a href="#s-software">Software &amp; Integration</a></p>
+        </article>
+
+        <article class="ind__panel" id="ind-trades">
+          <p class="ind__k">Scenario · Trades &amp; installation: blinds, flooring, joinery</p>
+          <h3>Measurement without a site visit</h3>
+          <p class="ind__d">Can be built so the customer, or a measuring device, captures the dimensions. AI checks them against your product rules and drafts the quote.</p>
+          <ol class="pipe">
+            <li><span class="pipe__k">Read</span><p>Dimensions captured by the customer or a measuring device.</p></li>
+            <li><span class="pipe__k">Draft</span><p>The quote, drafted from those dimensions.</p></li>
+            <li><span class="pipe__k">Check</span><p>Sizes checked against your product rules.</p></li>
+            <li class="is-you"><span class="pipe__k">A person approves</span><p>A person approves the quote before it goes out.</p></li>
+          </ol>
+          <p class="ind__with"><span>Built with</span><a href="#s-ai">AI Solutions</a><a href="#s-workflow">AI Workflow Optimisation</a><a href="#s-software">Software &amp; Integration</a></p>
+        </article>
+
+        <article class="ind__panel" id="ind-office">
+          <p class="ind__k">Scenario · Office &amp; accounts</p>
+          <h3>Automatic data entry</h3>
+          <p class="ind__d">We build the reading and entering of invoices, receipts and forms into your system. Every figure keeps a link to the document it came from, and anything unclear is sent to a person.</p>
+          <ol class="pipe">
+            <li><span class="pipe__k">Read</span><p>Invoices, receipts and forms.</p></li>
+            <li><span class="pipe__k">Draft</span><p>Entries prepared for your system.</p></li>
+            <li><span class="pipe__k">Check</span><p>Every figure linked to its source. Anything unclear goes to a person.</p></li>
+            <li class="is-you"><span class="pipe__k">A person approves</span><p>You approve the figures before anything is filed.</p></li>
+          </ol>
+          <p class="ind__with"><span>Built with</span><a href="#p-tax">TaxTidy</a><a href="#s-ai">AI Solutions</a></p>
+        </article>
+
+        <article class="ind__panel" id="ind-wholesale">
+          <p class="ind__k">Scenario · Wholesale &amp; hospitality</p>
+          <h3>Orders by email or message</h3>
+          <p class="ind__d">We build agents that read each order as it arrives, check it against your stock and prices, and draft the confirmation.</p>
+          <ol class="pipe">
+            <li><span class="pipe__k">Read</span><p>Each order, as it arrives by email or message.</p></li>
+            <li><span class="pipe__k">Draft</span><p>The confirmation, ready to go.</p></li>
+            <li><span class="pipe__k">Check</span><p>The order checked against your stock and prices.</p></li>
+            <li class="is-you"><span class="pipe__k">A person approves</span><p>Nothing is confirmed or sent until a person approves it.</p></li>
+          </ol>
+          <p class="ind__with"><span>Built with</span><a href="#p-mail">Mail Copilot</a><a href="#p-super">Super Agent</a></p>
+        </article>
+
+        <article class="ind__panel" id="ind-software">
+          <p class="ind__k">Scenario · Software &amp; product teams</p>
+          <h3>Agents and people on one board</h3>
+          <p class="ind__d">We set up a room where agents and people work from one task board, and a task is done only when an independent verifier signs off. Pipelines and monitoring keep what ships running.</p>
+          <ol class="pipe">
+            <li><span class="pipe__k">Read</span><p>Tasks taken from one shared board.</p></li>
+            <li><span class="pipe__k">Draft</span><p>Agents and people do the work in the same room.</p></li>
+            <li><span class="pipe__k">Check</span><p>An independent verifier signs off before a task counts as done.</p></li>
+            <li class="is-you"><span class="pipe__k">A person approves</span><p>People make the release decision.</p></li>
+          </ol>
+          <p class="ind__with"><span>Built with</span><a href="#p-room">Agent Room</a><a href="#s-devops">DevOps &amp; Cloud</a></p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -344,14 +518,13 @@
 <section class="section section--how" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">How we work</p>
+      <p class="eyebrow">Delivery</p>
       <h2 id="how-title">Start small. Scale what works.</h2>
     </div>
-
     <ol class="line">
       <li><span class="line__node" aria-hidden="true"></span><span class="line__n">01</span><h3>Discover</h3><p>We map the workflow, its data and the outcome you want to improve.</p><p class="line__get"><span>You get</span> a workflow map</p></li>
-      <li><span class="line__node" aria-hidden="true"></span><span class="line__n">02</span><h3>Design</h3><p>Rules and edge cases made explicit; scope and acceptance agreed.</p><p class="line__get"><span>You get</span> scope and test examples</p></li>
-      <li><span class="line__node" aria-hidden="true"></span><span class="line__n">03</span><h3>Build</h3><p>Products configured, software and integrations built, with review built in.</p><p class="line__get"><span>You get</span> a tested, working system</p></li>
+      <li><span class="line__node" aria-hidden="true"></span><span class="line__n">02</span><h3>Design</h3><p>Rules and edge cases made explicit. Scope and acceptance agreed.</p><p class="line__get"><span>You get</span> scope and test examples</p></li>
+      <li><span class="line__node" aria-hidden="true"></span><span class="line__n">03</span><h3>Build</h3><p>Products configured, software and integrations built, then evaluated with your own examples and users.</p><p class="line__get"><span>You get</span> a tested, working system</p></li>
       <li><span class="line__node" aria-hidden="true"></span><span class="line__n">04</span><h3>Embed</h3><p>Rollout with your team, handover, and measured improvement.</p><p class="line__get"><span>You get</span> results you can measure</p></li>
     </ol>
     <p class="line__note"><span class="dot" aria-hidden="true"></span>Your team reviews each stage before the next one starts.</p>
@@ -360,10 +533,10 @@
 
 <!-- ───────────── CTA ───────────── -->
 <section class="cta" aria-labelledby="cta-title">
-  <div class="aurora aurora--low" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap cta__in">
-    <h2 id="cta-title">Let’s find the work AI should do for you.</h2>
-    <p class="lede">Bring one workflow that takes too long. We will tell you plainly what AI should do in it, and where a person should stay in charge.</p>
+    <p class="eyebrow">Next step</p>
+    <h2 id="cta-title">Start with one workflow.</h2>
+    <p class="lede">Bring a process that takes too long. We map its data and its rules, and tell you plainly which steps AI should take and where a person stays in charge.</p>
     <div class="hero__cta">
       <a class="btn btn--light" href="../../contact.html">Book a discovery call</a>
       <a class="btn btn--ghost" href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a>
@@ -380,7 +553,7 @@
         <svg class="brand__mark" viewBox="-240 -275 480 550" aria-hidden="true" focusable="false"><g fill="currentColor"><polygon points="8,-265 226,-140 226,-10 8,-135"/><polygon points="-228,-125 -112,-192 -112,48 -228,-19"/><polygon points="-92,-115.6 92,-9.4 92,115.6 -92,9.4"/><polygon points="228,125 112,192 112,-48 228,19"/><polygon points="-8,265 -226,140 -226,10 -8,135"/></g></svg>
         <span class="brand__word">INNOPRO</span>
       </a>
-      <p>AI products, and the business and technology consulting to put them to work.</p>
+      <p>Applied AI products and professional services. New Zealand.</p>
     </div>
     <nav aria-label="Products">
       <h2>Products</h2>
@@ -392,22 +565,23 @@
     <nav aria-label="Company">
       <h2>Company</h2>
       <a href="../../services.html">Services</a>
+      <a href="#industries">Industries</a>
       <a href="../../about.html">About</a>
       <a href="../../contact.html">Contact</a>
     </nav>
     <div>
       <h2>Contact</h2>
       <a href="mailto:hello@innopro.co.nz">hello@innopro.co.nz</a>
+      <a href="../../contact.html">Book a discovery call</a>
       <p>New Zealand</p>
     </div>
   </div>
   <div class="wrap site-footer__base">
-    <p>© INNOPRO. All rights reserved.</p>
+    <p>© <span id="year">2027</span> INNOPRO. All rights reserved.</p>
     <p>Products by Kiwi Knowledge</p>
   </div>
 </footer>
 
-<!-- Shown only if the visitor scrolls on without approving -->
 <div class="waiting" id="waiting" role="status" hidden>
   <span class="dot" aria-hidden="true"></span>
   <p><b>Still waiting for you.</b> Nothing was sent.</p>
