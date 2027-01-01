@@ -1,4 +1,4 @@
-// INNOPRO concept "signal": scroll moves one request through four stages.
+// INNOPRO concept "signal": scroll turns a scattered operation into one running system.
 // The page reads fully without this file; it adds the journey state, the scenario tabs and WebGL.
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -14,7 +14,7 @@ const waiting = $('#waiting');
 const header = $('#site-header');
 const hudNum = $('#hud-num'), hudName = $('#hud-name'), hudFill = $('#hud-fill');
 
-const NAMES = ['Input', 'Read', 'Draft', 'Check', 'Human approval'];
+const NAMES = ['Today', 'Discover', 'Design', 'Build', 'Sign-off'];
 const mqPhone = matchMedia('(max-width: 860px)');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LAST = steps.length - 1;
@@ -36,7 +36,7 @@ function readProgress() {
   for (let i = 0; i < LAST; i++) if (c[i] <= focus && focus < c[i + 1]) return i + (focus - c[i]) / (c[i + 1] - c[i]);
   return 0;
 }
-const hudLabel = () => (state.approved && state.step === LAST ? 'Sent' : NAMES[state.step]);
+const hudLabel = () => (state.approved && state.step === LAST ? 'Running' : NAMES[state.step]);
 
 let ticking = false;
 function apply() {
@@ -70,7 +70,7 @@ function setApproved(v) {
   approveBox.classList.toggle('is-sent', v);
   approveBtn.hidden = v;
   resetBtn.hidden = !v;
-  statusText.textContent = v ? 'Approved by you. Sent.' : 'Waiting for you. Nothing has been sent.';
+  statusText.textContent = v ? 'Signed off by you. The system is live.' : 'Waiting for your sign-off. Nothing is live.';
   hudName.textContent = hudLabel();
   if (scene) v ? scene.approve() : scene.reset();
   waiting.hidden = true;
@@ -78,11 +78,20 @@ function setApproved(v) {
 approveBtn.addEventListener('click', () => { setApproved(true); resetBtn.focus({ preventScroll: true }); });
 resetBtn.addEventListener('click', () => { setApproved(false); approveBtn.focus({ preventScroll: true }); });
 
+// ── one workflow or the whole operation: same method, more blocks ───────────
+const scaleBtns = $$('#scale button');
+scaleBtns.forEach((b) => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-pressed') === 'true') return;
+  scaleBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  stage.classList.add('is-swapping');
+  setTimeout(() => { if (scene) scene.setScale(Number(b.dataset.scale)); stage.classList.remove('is-swapping'); }, 230);
+}));
+
 // ── small-screen menu ───────────────────────────────────────────────────────
 const menu = $('.menu');
 menu?.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
 
-// ── industry scenarios: tabs that replay the same pipeline ──────────────────
+// ── industry scenarios: tabs that replay read, draft, check, approve ──────────────────
 {
   const tabs = $$('#ind-tabs a'), panels = $$('.ind__panel');
   const list = $('#ind-tabs'); list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Industry scenarios');
@@ -120,7 +129,7 @@ async function boot() {
       const h = createScene({ canvas: $('#hero-scene'), labels: $('#hero-labels'), stage: hs, phone, mode: 'hero' });
       h.onReady(() => hs.classList.add('is-live'));
     } catch { /* hero keeps its still */ }
-    scene = createScene({ canvas: $('#scene'), labels: $('#labels'), stage, phone, mode: 'journey' });
+    scene = createScene({ canvas: $('#scene'), labels: $('#labels'), stage, phone, mode: 'story' });
     scene.setProgress(state.p, true);
     if (state.approved) scene.approve(true);
     scene.onReady(() => stage.classList.add('is-live'));
