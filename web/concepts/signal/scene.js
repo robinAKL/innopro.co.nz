@@ -1,7 +1,7 @@
 // INNOPRO "signal".
 // mode "hero":  the gold INNOPRO mark alone. Its five pieces come together, then it turns slowly and catches light.
 // mode "story": scroll-scrubbed. A scattered operation (loose fragments) is mapped, designed into a lattice,
-//               built into one lit structure, held inside an unfinished gold ring until a person signs off, then runs as the ring closes.
+//               built into one lit structure, then laid flat as a task board that a person signs off.
 // Instanced boxes + lines + points + a few meshes. No physics, no post-processing.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 
@@ -106,7 +106,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
   };
 
   // ── shared state ──
-  let p = 0, pSm = 0, approved = false, since = 99;
+  let p = 0, pSm = 0, rounds = 0, instant = false;
   let W = 1, H = 1, running = false, raf = 0, last = 0, time = 0, rendered = false, readyCb = null;
   let px = 0, py = 0, pxS = 0, pyS = 0;
   const look = new THREE.Vector3(), v = new THREE.Vector3();
@@ -171,8 +171,8 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
   } else {
     // ═════════ STORY: scattered operation → one running system ═════════
     const MAX = phone ? 170 : 300;
-    const SCALES = phone ? [[4, 3, 3], [6, 5, 4]] : [[4, 3, 3], [8, 6, 5]];
-    const B = [], front = [];
+    const SCALES = phone ? [[4, 3, 3], [8, 4, 4]] : [[4, 3, 3], [8, 6, 5]];
+    const B = [];
     let N = 0, sp = 0.66, cube = 0.45, ext = [1, 1, 1], nLat = 0, nSlot = 0, nLink = 0, loops = [];
     scene.add(new THREE.HemisphereLight(0x9db8ff, 0x0b1020, 1.5));
     { const d = new THREE.DirectionalLight(0xffffff, 2.3); d.position.set(-4, 7, 6); scene.add(d); }
@@ -197,16 +197,47 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
     const under = glow(C.blue, 12, 0); under.position.y = -1.2; scene.add(under);
     const liveGlow = glow(C.gold, 9, 0); scene.add(liveGlow);
 
-    // the gold ring: open while the system waits; the sign-off closes it, and it then circles the running system
-    const GAP = 0.26, GAP_AT = Math.PI / 2 - 0.25, ARC0 = GAP_AT + GAP * Math.PI, SEG = 200, RAD = 10;
-    class Circle extends THREE.Curve { getPoint(t, o = new THREE.Vector3()) { const a = ARC0 + t * Math.PI * 2; return o.set(Math.cos(a), Math.sin(a), 0); } }
-    const haloG = new THREE.Group(); haloG.rotation.set(1.22, 0.0, 0); scene.add(haloG);
-    const haloRing = new THREE.Mesh(new THREE.TubeGeometry(new Circle(), SEG, 0.01, RAD, false), goldMat); haloG.add(haloRing);
-    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 16), goldMat); haloG.add(bead);
-    const beadGlow = glow(C.gold, 1.3, 0.6); haloG.add(beadGlow);
+    // the task board: the finished blocks lie flat as cards in four columns
+    const COLW = 1.92, colX = (c) => (c - 1.5) * COLW, TOP = 1.95, BOARD_H = 4.0;
+    const TASKS = [['Supplier', 'invoices'], ['Laptop', 'setup'], ['Weekly', 'report'], ['Email', 'replies'], ['Stock', 'sync'], ['Website', 'fix'],
+      ['Café', 'quote'], ['Order', 'entry'], ['Price list', 'update'], ['Backup', 'check'], ['New', 'mailbox'], ['Wi-Fi', 'upgrade']]; // three per column
+    const TICKED = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done';
+    const colLabels = (phone ? ['To do', 'Doing', 'You', TICKED] : ['To do', 'In progress', 'You sign off', TICKED]).map((t, c) => label('l3d--col' + (c === 2 ? ' is-you' : c === 3 ? ' is-done' : ''), t, V(colX(c), TOP + 0.3, 0)));
+    const board = new THREE.Group(); scene.add(board);
+    const panelMats = [0, 1, 2, 3].map((c) => {
+      const gold = c === 2, w = COLW - 0.1, h = BOARD_H + 0.16;
+      const fill = basic(gold ? C.gold : C.sky, 0, { transparent: true, depthWrite: false }), edge = new THREE.LineBasicMaterial({ color: gold ? C.gold : C.sky, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+      const g = new THREE.PlaneGeometry(w, h), m = new THREE.Mesh(g, fill), e = new THREE.LineSegments(new THREE.EdgesGeometry(g), edge);
+      m.position.set(colX(c), TOP - BOARD_H / 2, -0.14); e.position.copy(m.position); board.add(m, e);
+      return [fill, edge, gold ? 0.09 : 0.045, gold ? 0.75 : 0.28];
+    });
+    const faceTex = (lines) => {
+      const c = document.createElement('canvas'); c.width = 320; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#fff';
+      if (lines) { g.font = '600 48px Geist, Inter, system-ui, sans-serif'; g.textBaseline = 'middle'; lines.forEach((t, i) => g.fillText(t, 26, 52 + i * 54, 272)); }
+      else { g.globalAlpha = 0.9; g.fillRect(36, 56, 190, 26); g.globalAlpha = 0.5; g.fillRect(36, 112, 120, 22); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+    };
+    const blank = faceTex(null), faceGeo = new THREE.PlaneGeometry(1, 1), faces = [];
+    for (let i = 0; i < 48; i++) { const m = new THREE.Mesh(faceGeo, basic(0xffffff, 0, { transparent: true, depthWrite: false, map: blank })); m.visible = false; m.renderOrder = 3; scene.add(m); faces.push(m); }
+    // the green "Done" stamp, pressed onto a card once it has been signed off
+    const stampTex = (word) => {
+      const c = document.createElement('canvas'); c.width = word ? 256 : 128; c.height = word ? 80 : 128; const g = c.getContext('2d'), k = word ? 1 : 2, oy = word ? 40 : 64;
+      g.strokeStyle = g.fillStyle = '#4ade80'; g.lineWidth = 10 * k; g.lineCap = g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(12 * k, oy + 2 * k); g.lineTo(26 * k, oy + 16 * k); g.lineTo(52 * k, oy - 16 * k); g.stroke();
+      if (word) { g.font = '600 48px Geist, Inter, system-ui, sans-serif'; g.textBaseline = 'middle'; g.fillText('Done', 72, 43); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+    };
+    const stampMat = [basic(0xffffff, 1, { transparent: true, depthWrite: false, map: stampTex(true) }), basic(0xffffff, 1, { transparent: true, depthWrite: false, map: stampTex(false) })];
+    const stamps = faces.map(() => { const m = new THREE.Mesh(faceGeo, stampMat[0]); m.visible = false; m.renderOrder = 4; scene.add(m); return m; });
+    let taskTex = null; // drawn once the web font is in
+    (document.fonts ? document.fonts.load('600 48px Geist').catch(() => {}) : Promise.resolve()).then(() => { taskTex = TASKS.map(faceTex); stampMat[0].map = stampTex(true); dressFaces(); });
+    let sub = 1, rowsN = 3, cardW = 1, cardH = 1, pitch = 1;
+    function dressFaces() {
+      for (const m of faces) m.visible = false;
+      for (const m of stamps) { m.visible = false; m.material = stampMat[sub === 1 ? 0 : 1]; }
+      for (const b of B) if (b.face !== undefined) { const mt = faces[b.face].material; mt.map = sub === 1 && taskTex ? taskTex[b.bc * 3 + b.br] : blank; mt.needsUpdate = true; }
+    }
 
-    const waitLabel = label('l3d--gate is-you', 'Awaiting sign-off', V(0, 0, 0));
-    const runLabel = label('l3d--gate is-you', 'Monitored · supported', V(0, 0, 0));
     // what the blocks stand for: the client's scattered pieces, then the parts we add
     const OLD = (phone ? ['Spreadsheet', 'Inbox', 'Old system'] : ['Spreadsheet', 'Inbox', 'Paper form', 'Old system', 'Typed twice']).map((t) => label('l3d--old', t, V(0, 0, 0)));
     const ADD = (phone ? ['AI agent', 'Integration'] : ['AI agent', 'Integration', 'Exact rules']).map((t) => label('l3d--new', t, V(0, 0, 0)));
@@ -214,10 +245,12 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
 
     const ident = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), eu = new THREE.Euler();
     const dummy = new THREE.Object3D();
-    const G0 = new THREE.Color(0x5b6272), G1 = new THREE.Color(0x66769a), LIT = new THREE.Color(0x8a9cc0), NEW = new THREE.Color(0x2f7dff), col = new THREE.Color();
+    const G0 = new THREE.Color(0x5b6272), G1 = new THREE.Color(0x66769a), LIT = new THREE.Color(0x8a9cc0), NEW = new THREE.Color(0x2f7dff), col = new THREE.Color(), cb = new THREE.Color();
+    const COLS = [new THREE.Color(0x44527a), new THREE.Color(0x2f7dff), new THREE.Color(0xd9b268), new THREE.Color(0x1d4a3a)], WHITE = new THREE.Color(0xffffff), INK = new THREE.Color(0x1a1203);
+    const tmp = new THREE.Vector3(), TINY = new THREE.Vector3(0.0001, 0.0001, 0.0001);
 
     function layout(dims) {
-      seed = 11; B.length = 0; front.length = 0;
+      seed = 11; B.length = 0;
       const [nx, ny, nz] = dims;
       sp = Math.min(1.02, 5 / nx); cube = sp * 0.7;
       ext = [(nx - 1) * sp / 2, (ny - 1) * sp / 2, (nz - 1) * sp / 2];
@@ -233,7 +266,6 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
           b.c = [rr * 4.5 * sxy * Math.cos(th), rr * 2.7 * sxy * Math.sin(th), rr * 2.5 * cz];
           b.s = [cube * (0.45 + rnd() * 1.1), cube * (0.4 + rnd() * 0.95), cube * (0.35 + rnd() * 1.0)];
           b.q.setFromEuler(eu.set(jit(3.1), jit(3.1), jit(3.1)));
-          if (z === nz - 1) front.push(B.length);
         } else { // an empty slot, outlined until we build what fills it
           const h = cube / 2, cx = l[0], cy = l[1], cz = l[2];
           for (const [a, b2] of [[0, 1], [1, 3], [3, 2], [2, 0], [4, 5], [5, 7], [7, 6], [6, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) {
@@ -268,6 +300,11 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
         B.push({ ...t, k: 1, c: [t.c[0] + jit(0.3), t.c[1] + 0.32, t.c[2] + jit(0.3)], q: t.q.clone(), r: t.r * 0.8, ph: t.ph + 0.4, link: undefined });
       }
       N = B.length; blocks.count = N;
+      // where each block lies on the board: a stack of depth nz becomes one card
+      sub = nx / 4; rowsN = ny; pitch = BOARD_H / ny; cardH = pitch - 0.14; cardW = (COLW - 0.24 - (sub - 1) * 0.1) / sub;
+      let fi = 0;
+      for (const b of B) { const [x, y, z] = b.g; b.bc = Math.floor(x / sub); b.bs = x % sub; b.br = ny - 1 - y; b.face = !(b.k === 1) && z === nz - 1 ? fi++ : undefined; }
+      dressFaces();
       latGeo.attributes.position.needsUpdate = true; latGeo.setDrawRange(0, nLat * 2);
       slotGeo.attributes.position.needsUpdate = true; slotGeo.setDrawRange(0, nSlot * 2);
       linkGeo.setDrawRange(0, nLink * 2); tagGeo.setDrawRange(0, N);
@@ -275,13 +312,12 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       loops = []; for (let y = 0; y < ny; y++) loops.push(y * sp - ext[1]);
       pulseGeo.setDrawRange(0, Math.min(64, loops.length * 4));
       const rr = Math.hypot(ext[1], ext[2]) + sp * 1.25; testRing.scale.setScalar(rr);
-      haloRing.scale.setScalar(Math.hypot(ext[0], ext[2]) + sp * 1.7);
     }
     layout(SCALES[0]);
     setScale = (i) => layout(SCALES[i] || SCALES[0]);
 
     const P = []; for (let i = 0; i < MAX; i++) P.push([0, 0, 0, 0]); // live positions + tag, for links and tag points
-    let door = 0, live = 0, flow = 0, beadA = 0, turn = 0;
+    let flow = 0, R = 0;
 
     update = (dt) => {
       const k = 1 - Math.exp(-dt * 4.2);
@@ -289,30 +325,24 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       pxS += (px - pxS) * (1 - Math.exp(-dt * 2.5)); pyS += (py - pyS) * (1 - Math.exp(-dt * 2.5));
       const q = pSm;
 
-      // sign-off: the open ring closes, flashes once, and the system goes live
-      let pulse = 0;
-      if (approved && since < 3) { since += dt; door = easeIO(since / 1.1); pulse = Math.sin(Math.PI * sm(0.9, 1.8, since)); }
-      else door += ((approved ? 1 : 0) - door) * (1 - Math.exp(-dt * 6));
-      const built = sm(2.55, 3, q);
-      live += ((approved && door > 0.97 ? 1 : 0) - live) * (1 - Math.exp(-dt * 2.4));
-      const hold = sm(3.3, 3.9, q) * (1 - live), run = live * built, runStep = run * sm(3.6, 3.95, q);
+      // the board: every sign-off moves the work on by one column
+      const open = sm(3.15, 3.8, q);
+      R = instant ? rounds : Math.min(rounds, R + dt / 1.25); instant = false;
+      const fr = R % 1, built = sm(2.55, 3, q);
 
       // camera: a slow orbit that closes in as the work takes shape
-      const a = W / H, th = -0.6 + 0.2 * q + Math.sin(time * 0.07) * 0.06 + pxS * 0.1, D = (16 - 3.6 * sm(1.15, 2.1, q)) * (a < 1.1 ? 1.02 : 1);
-      camera.position.set(Math.sin(th) * D, 3.4 - 0.3 * q - pyS * 0.5, Math.cos(th) * D);
-      look.set(0, -0.1, 0); camera.lookAt(look);
+      const a = W / H, th = -0.6 + 0.2 * q + Math.sin(time * 0.07) * 0.06 + pxS * 0.1, D = (16 - 3.6 * sm(1.15, 2.1, q) - (phone ? 1.9 : 0.4) * open) * (a < 1.1 ? 1.02 : 1);
+      camera.position.set(Math.sin(th) * D, 3.4 - 0.3 * q - 0.5 * open - pyS * 0.5, Math.cos(th) * D);
+      look.set(0, -0.1 + 0.55 * open, 0); camera.lookAt(look);
 
       // discovery: a sheet of light sweeps the cloud, tagging what it passes
       const scanX = -6.6 + 13.2 * clamp01((q - 0.32) / 0.72);
       scan.position.x = scanX; scan.material.uniforms.uA.value = sm(0.3, 0.42, q) * (1 - sm(0.98, 1.08, q));
       scan.visible = scan.material.uniforms.uA.value > 0.01;
 
-      // replacement while running: one block flickers, is taken out and replaced; the rest keeps going
-      const CY = 5.5, rt = time % CY, ri = front.length ? front[Math.floor(time / CY) * 7 % front.length] : -1;
-
       for (let i = 0; i < N; i++) {
         const b = B[i];
-        let s0 = 1, m = 1 - 0.55 * hold + run * (0.16 + 0.07 * Math.sin(time * 2 + b.ph));
+        let s0 = 1;
         if (b.k === 2) {
           const inn = back((q - 2.2 - 0.45 * b.r) / 0.32);
           dummy.position.set(b.l[0], b.l[1], b.l[2]); dummy.quaternion.copy(ident); dummy.scale.setScalar(Math.max(0.0001, cube * inn));
@@ -326,14 +356,33 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
           dummy.scale.set(Math.max(0.0001, (b.s[0] * u + cube * g) * s0), Math.max(0.0001, (b.s[1] * u + cube * g) * s0), Math.max(0.0001, (b.s[2] * u + cube * g) * s0));
           col.copy(G0).lerp(G1, tag * 0.85).lerp(LIT, lit);
           P[i][0] = dummy.position.x; P[i][1] = dummy.position.y; P[i][2] = dummy.position.z; P[i][3] = tag * s0;
-          if (i === ri && runStep > 0.6 && rt < 2.3) {
-            if (rt < 0.8) { m *= Math.sin(rt * 46) > 0 ? 0.3 : 0.9; col.lerp(G0, 0.7); }
-            else if (rt < 1.1) { dummy.scale.multiplyScalar(Math.max(0.001, 1 - (rt - 0.8) / 0.3)); col.lerp(G0, 0.7); m *= 0.4; }
-            else { dummy.scale.multiplyScalar(Math.max(0.001, back((rt - 1.1) / 0.45))); col.copy(NEW).lerp(LIT, sm(1.7, 2.3, rt)); m *= 1.25; }
-          }
         }
+        // lie flat as a card, in the column this task has reached
+        const w = easeIO((q - 3.1 - 0.2 * b.r) / 0.5);
+        if (w > 0 && b.k !== 1) {
+          const at = (b.bc + R) % 4, c = Math.floor(at), t = easeIO((fr * 1.45 - 0.45 * b.br / rowsN)), wrap = c === 3 && fr > 0;
+          const k0 = wrap ? (t < 0.5 ? 3 : 0) : c + t, pop = wrap ? Math.abs(1 - 2 * t) : 1, top = b.face !== undefined;
+          const ox = (b.bs - (sub - 1) / 2) * (cardW + 0.1), lift = wrap ? 0 : Math.sin(Math.PI * t) * 0.55;
+          const e = top ? 1 : 0.9 * (1 - sm(0.8, 1, w));
+          tmp.set(colX(k0) + ox, TOP - (b.br + 0.5) * pitch, top ? lift : -0.06);
+          dummy.position.lerp(tmp, w); dummy.quaternion.slerp(ident, w);
+          tmp.set(cardW * e * pop, cardH * e * pop, 0.1).max(TINY); dummy.scale.lerp(tmp, w);
+          const a0 = wrap ? (t < 0.5 ? 3 : 0) : c, a1 = wrap ? a0 : c + 1;
+          cb.copy(COLS[a0]).lerp(COLS[Math.min(3, a1)], t);
+          if (a0 === 1) cb.multiplyScalar(1 + 0.12 * Math.sin(time * 2.4 + b.ph) * (1 - t));
+          col.lerp(cb, w);
+          if (top) {
+            const f = faces[b.face], on = sm(0.75, 1, w) * pop; f.visible = on > 0.02; f.material.opacity = on;
+            f.position.copy(dummy.position); f.position.z += 0.056; f.scale.set(dummy.scale.x, dummy.scale.y, 1);
+            const st = stamps[b.face], sa = on * (a0 === 3 ? 1 : a1 === 3 && !wrap ? back((t - 0.72) / 0.28) * (t > 0.72 ? 1 : 0) : 0), sx = dummy.scale.x, sy = dummy.scale.y;
+            st.visible = sa > 0.02;
+            if (sub === 1) { const h = sy * 0.3 * sa, wd = h * 3.2; st.position.set(f.position.x - sx * 0.42 + sy * 0.48, f.position.y - sy * 0.29, f.position.z + 0.004); st.scale.set(wd, h, 1); }
+            else { const h = sy * 0.62 * sa; st.position.set(f.position.x + sx * 0.27, f.position.y - sy * 0.14, f.position.z + 0.004); st.scale.set(h, h, 1); }
+            f.material.color.copy(WHITE).lerp(INK, a0 === 2 ? 1 - t : a1 === 2 && !wrap ? t : 0);
+          }
+        } else if (b.face !== undefined) faces[b.face].visible = stamps[b.face].visible = false;
         dummy.updateMatrix(); blocks.setMatrixAt(i, dummy.matrix);
-        blocks.setColorAt(i, col.multiplyScalar(m));
+        blocks.setColorAt(i, col);
       }
       blocks.instanceMatrix.needsUpdate = true; blocks.instanceColor.needsUpdate = true;
 
@@ -361,7 +410,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       }
 
       // design: the blueprint lattice and the empty slots
-      latMat.opacity = sm(1.2, 1.9, q) * (0.42 - 0.26 * sm(2.3, 3, q)) * (1 - 0.4 * hold);
+      latMat.opacity = sm(1.2, 1.9, q) * (0.42 - 0.26 * sm(2.3, 3, q)) * (1 - open);
       slotMat.opacity = sm(1.55, 2.0, q) * (1 - sm(2.25, 2.85, q)) * 0.85;
 
       // build: a ring of light tests the structure
@@ -369,30 +418,24 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       testRing.position.x = testGlow.position.x = (tr * 2 - 1) * (ext[0] + 0.9); testRing.material.opacity = trA; testRing.visible = trA > 0.01; testGlow.material.opacity = trA * 0.16;
 
       // circuits: a test run in build, idle while waiting for sign-off, steady once live
-      const test = sm(2.7, 2.98, q) * (1 - sm(3.25, 3.7, q)), want = Math.max(test, run);
+      const want = sm(2.7, 2.98, q) * (1 - sm(3.05, 3.3, q));
       flow += want * dt * 0.11;
       const pa = pulseGeo.attributes.position.array, pc = pulseGeo.attributes.color.array, hx = ext[0] + sp * 0.62, hz = ext[2] + sp * 0.62, per = 4 * (hx + hz);
-      const bright = Math.max(want, 0.22 * hold);
+      const bright = want;
       for (let l = 0, n = 0; l < loops.length && n < 64; l++) for (let j = 0; j < 4 && n < 64; j++, n++) {
         let d = ((flow * (l % 2 ? 1.12 : 1) + j / 4 + l * 0.13) % 1) * per, x, z;
         if (d < 2 * hx) { x = -hx + d; z = hz; } else if ((d -= 2 * hx) < 2 * hz) { x = hx; z = hz - d; } else if ((d -= 2 * hz) < 2 * hx) { x = hx - d; z = -hz; } else { d -= 2 * hx; x = -hx; z = -hz + d; }
         pa[n * 3] = x; pa[n * 3 + 1] = loops[l]; pa[n * 3 + 2] = z;
-        const g = run > 0.5 && j === 0 ? 1 : 0; pc[n * 3] = (g ? 1 : 0.75) * bright; pc[n * 3 + 1] = (g ? 0.86 : 0.88) * bright; pc[n * 3 + 2] = (g ? 0.6 : 1) * bright;
+        pc[n * 3] = 0.75 * bright; pc[n * 3 + 1] = 0.88 * bright; pc[n * 3 + 2] = bright;
       }
       pulseGeo.attributes.position.needsUpdate = pulseGeo.attributes.color.needsUpdate = true;
       pulsePts.visible = bright > 0.01;
-      under.material.opacity = 0.1 * built * (1 - 0.5 * hold) + 0.06 * run;
-      liveGlow.material.opacity = 0.1 * run + 0.16 * pulse;
+      under.material.opacity = 0.1 * built;
+      liveGlow.position.set(colX(2), 0, -0.6); liveGlow.material.opacity = open * (0.07 + 0.02 * Math.sin(time * 1.6) + 0.16 * Math.sin(Math.PI * fr));
 
-      // the ring: open and still before sign-off, closed and turning afterwards
-      const ringVis = Math.max(sm(3.3, 3.85, q), run), f = 1 - GAP * (1 - door), hr = haloRing.scale.x;
-      turn = live < 0.01 ? 0 : turn + dt * 0.05 * live; beadA = live < 0.01 ? 0 : beadA + dt * 0.5 * live;
-      haloG.visible = ringVis > 0.01; haloG.scale.setScalar(Math.max(0.0001, back(ringVis))); haloG.rotation.z = turn;
-      haloRing.geometry.setDrawRange(0, Math.round(f * SEG) * RAD * 6);
-      const ha = ARC0 + f * Math.PI * 2 + beadA; bead.position.set(Math.cos(ha) * hr, Math.sin(ha) * hr, 0); beadGlow.position.copy(bead.position);
-      beadGlow.material.opacity = 0.5 + 0.2 * Math.sin(time * 2.2) * (1 - live) + 0.4 * pulse; beadGlow.scale.setScalar(1.3 + 1.6 * pulse);
-      haloG.updateMatrixWorld(); waitLabel.pos.set(Math.cos(GAP_AT) * hr, Math.sin(GAP_AT) * hr, 0).applyMatrix4(haloG.matrixWorld); waitLabel.vis = ringVis * (1 - sm(0, 0.35, door));
-      runLabel.pos.set(0, phone ? -ext[1] - 1.1 : ext[1] + 1.25, 0); runLabel.vis = runStep;
+      const bo = sm(3.45, 3.85, q); board.visible = bo > 0.01;
+      for (const [fill, edge, f0, e0] of panelMats) { fill.opacity = f0 * bo; edge.opacity = e0 * bo; }
+      for (const o of colLabels) o.vis = bo;
     };
     fit = (a) => THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(4.3, 6.1 / a) / 16));
   }
@@ -443,8 +486,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
 
   return {
     setProgress(np, immediate) { p = np; if (immediate) pSm = p; },
-    approve(immediate) { if (approved) return; approved = true; since = immediate ? 99 : 0; },
-    reset() { approved = false; since = 99; },
+    signOff(n, immediate) { rounds = n; instant = !!immediate; },
     setScale(i) { setScale(i); },
     onReady(cb) { rendered ? cb() : (readyCb = cb); },
   };

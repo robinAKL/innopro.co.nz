@@ -7,19 +7,18 @@ const journey = $('#journey');
 const stage = $('#stage');
 const steps = $$('.step');
 const approveBtn = $('#approve-btn');
-const resetBtn = $('#reset-btn');
 const approveBox = $('#approve-box');
 const statusText = $('#approve-status-text');
 const waiting = $('#waiting');
 const header = $('#site-header');
 const hudNum = $('#hud-num'), hudName = $('#hud-name'), hudFill = $('#hud-fill');
 
-const NAMES = ['Today', 'Discover', 'Design', 'Build', 'Sign-off'];
+const NAMES = ['Today', 'Discover', 'Design', 'Build', 'Run'];
 const mqPhone = matchMedia('(max-width: 860px)');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LAST = steps.length - 1;
 
-const state = { p: 0, step: 0, approved: false };
+const state = { p: 0, step: 0, rounds: 0 };
 let scene = null;
 
 $('#year').textContent = new Date().getFullYear();
@@ -36,7 +35,7 @@ function readProgress() {
   for (let i = 0; i < LAST; i++) if (c[i] <= focus && focus < c[i + 1]) return i + (focus - c[i]) / (c[i + 1] - c[i]);
   return 0;
 }
-const hudLabel = () => (state.approved && state.step === LAST ? 'Running' : NAMES[state.step]);
+const hudLabel = () => NAMES[state.step];
 
 let ticking = false;
 function apply() {
@@ -56,7 +55,7 @@ function apply() {
   hudFill.style.width = (p / LAST * 100).toFixed(1) + '%';
   if (scene) scene.setProgress(p);
   // scrolled on without deciding?
-  waiting.hidden = !(journey.getBoundingClientRect().bottom < innerHeight * 0.45 && !state.approved);
+  waiting.hidden = !(journey.getBoundingClientRect().bottom < innerHeight * 0.45 && !state.rounds);
 }
 function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
 addEventListener('scroll', onScroll, { passive: true });
@@ -64,19 +63,19 @@ addEventListener('resize', onScroll);
 apply();
 
 // ── the one decision ────────────────────────────────────────────────────────
-function setApproved(v) {
-  state.approved = v;
-  journey.dataset.approved = String(v);
-  approveBox.classList.toggle('is-sent', v);
-  approveBtn.hidden = v;
-  resetBtn.hidden = !v;
-  statusText.textContent = v ? 'Signed off by you. The system is live.' : 'Waiting for your sign-off. Nothing is live.';
-  hudName.textContent = hudLabel();
-  if (scene) v ? scene.approve() : scene.reset();
+// each sign-off moves every task on by one column; the next ones then wait
+const groups = $$('.bd__g');
+let settle = 0;
+approveBtn.addEventListener('click', () => {
+  state.rounds += 1;
+  approveBox.classList.add('is-sent');
+  groups.forEach((g) => { g.dataset.col = String((Number(g.dataset.g) + state.rounds) % 4); });
+  if (scene) scene.signOff(state.rounds);
+  statusText.textContent = 'Signed off by you. Done.';
+  clearTimeout(settle);
+  settle = setTimeout(() => { statusText.textContent = 'The next tasks are ready for you.'; }, 2200);
   waiting.hidden = true;
-}
-approveBtn.addEventListener('click', () => { setApproved(true); resetBtn.focus({ preventScroll: true }); });
-resetBtn.addEventListener('click', () => { setApproved(false); approveBtn.focus({ preventScroll: true }); });
+});
 
 // ── one workflow or the whole operation: same method, more blocks ───────────
 const scaleBtns = $$('#scale button');
@@ -131,7 +130,7 @@ async function boot() {
     } catch { /* hero keeps its still */ }
     scene = createScene({ canvas: $('#scene'), labels: $('#labels'), stage, phone, mode: 'story' });
     scene.setProgress(state.p, true);
-    if (state.approved) scene.approve(true);
+    if (state.rounds) scene.signOff(state.rounds, true);
     scene.onReady(() => stage.classList.add('is-live'));
   } catch { scene = null; }
 }
