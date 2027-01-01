@@ -1,4 +1,4 @@
-// INNOPRO concept "signal": scroll turns a scattered operation into one running system.
+// INNOPRO home: scroll turns a scattered operation into one running system.
 // The page reads fully without this file; it adds the journey state, the scenario tabs and WebGL.
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -121,7 +121,7 @@ function hasWebGL() {
 }
 async function boot() {
   try {
-    const { createScene } = await import('./scene.js');
+    const { createScene } = await import('./scene.js?v=2.0.0');
     const phone = mqPhone.matches;
     try {
       const hs = $('#hero-stage');
