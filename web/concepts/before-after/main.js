@@ -42,7 +42,7 @@
       var d = target - pos;
       if (Math.abs(d) < 0.04) { pos = target; paint(); announce(); return; }
       pos += d * (dragging ? 0.42 : 0.2);
-      paint();
+      paint(); announce();
       raf = requestAnimationFrame(tick);
     };
     var go = function (v, instant) {
@@ -156,6 +156,64 @@
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mini);
     mini.setAttribute('aria-hidden', 'true');
   });
+
+  /* ---------- industries: tabs (a plain list of sections without JS) ---------- */
+  var tabsEl = $('#ind-tabs');
+  if (tabsEl) {
+    var tabs = $$('.ind__tab', tabsEl);
+    var panels = tabs.map(function (t) { return $(t.getAttribute('href')); });
+    tabsEl.setAttribute('role', 'tablist');
+    var pick = function (i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute('role', 'tab'); t.id = t.id || 'ind-tab-' + j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('aria-controls', panels[j].id);
+        t.tabIndex = on ? 0 : -1;
+        panels[j].setAttribute('role', 'tabpanel'); panels[j].setAttribute('aria-labelledby', t.id);
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus({ preventScroll: true });
+      var t = tabs[i], l = t.offsetLeft - tabsEl.offsetLeft;
+      if (tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollTo({ left: l - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function (e) { e.preventDefault(); pick(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i + tabs.length - 1) % tabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = tabs.length - 1;
+        else if (e.key === ' ') { e.preventDefault(); pick(i, false); return; }
+        if (n === null) return;
+        e.preventDefault(); pick(n, true);
+      });
+    });
+    var start = 0;
+    panels.forEach(function (p, i) { if (location.hash === '#' + p.id) start = i; });
+    pick(start, false);
+  }
+
+  /* ---------- in-page links: a target inside a stacked sheet has to be found by where it
+     would sit in normal flow, because a stuck sheet reports its stuck position ---------- */
+  if (!reduce) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.classList.contains('ind__tab')) return;
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      var sheet = target.closest('.sheet');
+      if (!sheet) return;
+      var mark = sheet.previousElementSibling;
+      if (!mark || !mark.classList.contains('anchor')) return;
+      e.preventDefault();
+      var hh = ($('.hdr') || {}).offsetHeight || 0;
+      var y = mark.getBoundingClientRect().top + window.scrollY + (target.getBoundingClientRect().top - sheet.getBoundingClientRect().top) - hh - 10;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      if (target.querySelector('a')) setTimeout(function () { target.querySelector('a').focus({ preventScroll: true }); }, 500);
+    });
+  }
 
   /* ---------- sheets: each section slides up and files itself over the last ---------- */
   var sheets = $$('.sheet'), hdr = $('.hdr');
