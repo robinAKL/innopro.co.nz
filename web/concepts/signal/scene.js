@@ -1,7 +1,7 @@
 // INNOPRO "signal".
 // mode "hero":  the gold INNOPRO mark alone. Its five pieces come together, then it turns slowly and catches light.
 // mode "story": scroll-scrubbed. A scattered operation (loose fragments) is mapped, designed into a lattice,
-//               built into one lit structure, held behind a gold sign-off seal, then runs with a gold halo of care.
+//               built into one lit structure, held inside an unfinished gold ring until a person signs off, then runs as the ring closes.
 // Instanced boxes + lines + points + a few meshes. No physics, no post-processing.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 
@@ -13,7 +13,6 @@ const POLYS = [ // the five parallelograms of innopro-mark.svg
   [228, 125, 112, 192, 112, -48, 228, 19],
   [-8, 265, -226, 140, -226, 10, -8, 135],
 ];
-const TICK = [[-0.374, 0.066], [-0.121, -0.187], [0.413, 0.365], [0.507, 0.275], [-0.119, -0.373], [-0.466, -0.026]];
 
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const sm = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -23,22 +22,6 @@ const back = (t) => { t = clamp01(t); const c = 1.7; return 1 + (c + 1) * Math.p
 
 const UV_VS = `varying vec2 vUv; varying float vD;
 void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`;
-// the sign-off seal: a solid gold disc that closes the ring; it dissolves outward from the centre when a person signs off
-const SEAL_FS = `uniform float uOpen; uniform float uTime; varying vec2 vUv;
-void main(){
-  vec2 p = (vUv - 0.5) * 2.0; float r = length(p);
-  float hole = uOpen * 1.3;
-  float vis = smoothstep(hole - 0.22, hole, r);
-  float sheen = 0.5 + 0.5 * sin(dot(p, vec2(0.7, 0.7)) * 1.5 + 0.7 + sin(uTime * 0.45) * 0.6);
-  vec3 lo = vec3(0.60, 0.46, 0.21), mid = vec3(0.839, 0.710, 0.455), hi = vec3(0.925, 0.84, 0.65);
-  vec3 c = mix(lo, mid, smoothstep(0.0, 0.55, sheen)); c = mix(c, hi, smoothstep(0.55, 1.0, sheen));
-  c *= 0.84 + 0.16 * (1.0 - r);
-  c = mix(c, lo * 0.62, smoothstep(0.014, 0.0, abs(r - 0.86)) * 0.85);
-  c *= 0.93 + 0.07 * sin(uTime * 1.3);
-  c += vec3(1.0, 0.95, 0.8) * exp(-pow((r - hole) * 8.0, 2.0)) * uOpen * (1.0 - uOpen) * 4.0;
-  float a = vis * 0.97;
-  gl_FragColor = vec4(c * a, a);
-}`;
 // the discovery scan: one soft sheet of light with a bright rim
 const SCAN_FS = `uniform vec3 uColor; uniform float uA; varying vec2 vUv;
 void main(){
@@ -113,34 +96,6 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       tc.set(palette[Math.floor(rnd() * palette.length)]); const b = 0.2 + rnd() * 0.7; col.set([tc.r * b, tc.g * b, tc.b * b], i * 3);
     }
     const p = new THREE.Points(g, pointsMat(size)); p.frustumCulled = false; scene.add(p); return p;
-  };
-
-  // the seal: gold ring, solid disc, engraved check
-  const buildSeal = (R) => {
-    const g = new THREE.Group();
-    const halo = glow(C.gold, R * 5.2, 0.2); g.add(halo);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(R, R * 0.05, 14, 96), goldMat); g.add(ring);
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(R * 0.97, 72), new THREE.ShaderMaterial({ vertexShader: UV_VS, fragmentShader: SEAL_FS, ...premul, uniforms: { uOpen: { value: 0 }, uTime: { value: 0 } } }));
-    disc.renderOrder = 6; g.add(disc);
-    const shape = new THREE.Shape(); TICK.forEach((p, i) => (i ? shape.lineTo(p[0], p[1]) : shape.moveTo(p[0], p[1]))); shape.closePath();
-    const fill = new THREE.Mesh(new THREE.ShapeGeometry(shape), basic(0xfff4d8, 0, { transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-    fill.scale.setScalar(R * 0.92); fill.position.z = 0.012; fill.renderOrder = 8; g.add(fill);
-    const outMat = new THREE.LineBasicMaterial({ color: 0x4a3612, transparent: true, depthWrite: false, toneMapped: false });
-    const pts = TICK.map((p) => V(p[0], p[1], 0));
-    for (const k of [1, 0.965]) { // two passes, so the engraved line reads at small sizes
-      const o = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), outMat);
-      o.scale.setScalar(R * 0.92 * k); o.position.set((1 - k) * -0.02 * R, (1 - k) * -0.02 * R, 0.01); o.renderOrder = 7; g.add(o);
-    }
-    return {
-      g,
-      set(open, fillAmt, pulse, time, vis) {
-        disc.material.uniforms.uOpen.value = open; disc.material.uniforms.uTime.value = time; disc.visible = open < 0.995;
-        fill.material.opacity = fillAmt * (1 - sm(0.25, 0.8, open)); fill.visible = fill.material.opacity > 0.01;
-        outMat.opacity = 1 - sm(0.1, 0.6, open);
-        ring.scale.setScalar(1 + 0.07 * pulse);
-        halo.material.opacity = (0.16 + 0.05 * Math.sin(time * 1.3) + 0.3 * pulse) * vis;
-      },
-    };
   };
 
   // ── HTML labels projected from 3D points (story only) ──
@@ -242,14 +197,15 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
     const under = glow(C.blue, 12, 0); under.position.y = -1.2; scene.add(under);
     const liveGlow = glow(C.gold, 9, 0); scene.add(liveGlow);
 
-    // the halo of care: a slim gold ring that keeps circling the running system
-    const haloG = new THREE.Group(); haloG.rotation.set(1.22, 0.0, 0.32); scene.add(haloG);
-    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 10, 180), goldMat); haloG.add(haloRing);
+    // the gold ring: open while the system waits; the sign-off closes it, and it then circles the running system
+    const GAP = 0.26, GAP_AT = Math.PI / 2 - 0.25, ARC0 = GAP_AT + GAP * Math.PI, SEG = 200, RAD = 10;
+    class Circle extends THREE.Curve { getPoint(t, o = new THREE.Vector3()) { const a = ARC0 + t * Math.PI * 2; return o.set(Math.cos(a), Math.sin(a), 0); } }
+    const haloG = new THREE.Group(); haloG.rotation.set(1.22, 0.0, 0); scene.add(haloG);
+    const haloRing = new THREE.Mesh(new THREE.TubeGeometry(new Circle(), SEG, 0.01, RAD, false), goldMat); haloG.add(haloRing);
     const bead = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 16), goldMat); haloG.add(bead);
     const beadGlow = glow(C.gold, 1.3, 0.6); haloG.add(beadGlow);
 
-    const seal = buildSeal(0.95); scene.add(seal.g);
-    const sealLabel = label('l3d--gate is-you', 'Go-live · awaiting sign-off', V(0, 0, 0));
+    const waitLabel = label('l3d--gate is-you', 'Awaiting sign-off', V(0, 0, 0));
     const runLabel = label('l3d--gate is-you', 'Monitored · supported', V(0, 0, 0));
     // what the blocks stand for: the client's scattered pieces, then the parts we add
     const OLD = (phone ? ['Spreadsheet', 'Inbox', 'Old system'] : ['Spreadsheet', 'Inbox', 'Paper form', 'Old system', 'Typed twice']).map((t) => label('l3d--old', t, V(0, 0, 0)));
@@ -325,7 +281,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
     setScale = (i) => layout(SCALES[i] || SCALES[0]);
 
     const P = []; for (let i = 0; i < MAX; i++) P.push([0, 0, 0, 0]); // live positions + tag, for links and tag points
-    let door = 0, live = 0, gone = 0, flow = 0;
+    let door = 0, live = 0, flow = 0, beadA = 0, turn = 0;
 
     update = (dt) => {
       const k = 1 - Math.exp(-dt * 4.2);
@@ -333,13 +289,12 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       pxS += (px - pxS) * (1 - Math.exp(-dt * 2.5)); pyS += (py - pyS) * (1 - Math.exp(-dt * 2.5));
       const q = pSm;
 
-      // sign-off: the check fills, the disc dissolves from the centre, the ring pulses once, the system goes live
-      let fillAmt = 0, pulse = 0;
-      if (approved && since < 3) { since += dt; fillAmt = sm(0, 0.3, since); door = sm(0.35, 1.2, since); pulse = Math.sin(Math.PI * sm(0.3, 1.0, since)); }
+      // sign-off: the open ring closes, flashes once, and the system goes live
+      let pulse = 0;
+      if (approved && since < 3) { since += dt; door = easeIO(since / 1.1); pulse = Math.sin(Math.PI * sm(0.9, 1.8, since)); }
       else door += ((approved ? 1 : 0) - door) * (1 - Math.exp(-dt * 6));
       const built = sm(2.55, 3, q);
-      live += ((approved && door > 0.85 ? 1 : 0) - live) * (1 - Math.exp(-dt * 2.4));
-      gone += ((approved && since > 1.5 ? 1 : 0) - gone) * (1 - Math.exp(-dt * 3.5));
+      live += ((approved && door > 0.97 ? 1 : 0) - live) * (1 - Math.exp(-dt * 2.4));
       const hold = sm(3.3, 3.9, q) * (1 - live), run = live * built, runStep = run * sm(3.6, 3.95, q);
 
       // camera: a slow orbit that closes in as the work takes shape
@@ -429,18 +384,14 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       under.material.opacity = 0.1 * built * (1 - 0.5 * hold) + 0.06 * run;
       liveGlow.material.opacity = 0.1 * run + 0.16 * pulse;
 
-      // the seal stands between the built system and go-live
-      const sealVis = sm(3.3, 3.85, q) * (1 - gone), front0 = Math.hypot(ext[0], ext[2]) + 1.5;
-      v.copy(camera.position).setY(0).normalize();
-      seal.g.position.set(v.x * front0, -0.1, v.z * front0); seal.g.quaternion.copy(camera.quaternion);
-      seal.g.scale.setScalar(Math.max(0.0001, back(sealVis) * (1 + 0.25 * gone))); seal.g.visible = sealVis > 0.01;
-      seal.set(door, fillAmt, pulse, time, sealVis);
-      sealLabel.pos.set(seal.g.position.x, -1.45, seal.g.position.z); sealLabel.vis = sealVis * (1 - door);
-
-      // run: the halo of care
-      const hs = back(run);
-      haloG.visible = run > 0.01; haloG.scale.setScalar(Math.max(0.0001, hs)); haloG.rotation.z = 0.32 + time * 0.05;
-      const ha = time * 0.5, hr = haloRing.scale.x; bead.position.set(Math.cos(ha) * hr, Math.sin(ha) * hr, 0); beadGlow.position.copy(bead.position);
+      // the ring: open and still before sign-off, closed and turning afterwards
+      const ringVis = Math.max(sm(3.3, 3.85, q), run), f = 1 - GAP * (1 - door), hr = haloRing.scale.x;
+      turn = live < 0.01 ? 0 : turn + dt * 0.05 * live; beadA = live < 0.01 ? 0 : beadA + dt * 0.5 * live;
+      haloG.visible = ringVis > 0.01; haloG.scale.setScalar(Math.max(0.0001, back(ringVis))); haloG.rotation.z = turn;
+      haloRing.geometry.setDrawRange(0, Math.round(f * SEG) * RAD * 6);
+      const ha = ARC0 + f * Math.PI * 2 + beadA; bead.position.set(Math.cos(ha) * hr, Math.sin(ha) * hr, 0); beadGlow.position.copy(bead.position);
+      beadGlow.material.opacity = 0.5 + 0.2 * Math.sin(time * 2.2) * (1 - live) + 0.4 * pulse; beadGlow.scale.setScalar(1.3 + 1.6 * pulse);
+      haloG.updateMatrixWorld(); waitLabel.pos.set(Math.cos(GAP_AT) * hr, Math.sin(GAP_AT) * hr, 0).applyMatrix4(haloG.matrixWorld); waitLabel.vis = ringVis * (1 - sm(0, 0.35, door));
       runLabel.pos.set(0, phone ? -ext[1] - 1.1 : ext[1] + 1.25, 0); runLabel.vis = runStep;
     };
     fit = (a) => THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(4.3, 6.1 / a) / 16));

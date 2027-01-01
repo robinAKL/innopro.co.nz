@@ -121,22 +121,14 @@ h1 .you { color: var(--gold); }
 .still svg { width: 100%; height: 100%; overflow: visible; }
 
 /* still drawing: the same story as the 3D, moved by [data-step] */
-.seal__disc { fill: url(#g-gold); transition: opacity .6s ease .25s; }
-.seal__groove { fill: none; stroke: #7a5c24; stroke-width: 1; transition: opacity .4s ease .25s; }
-.seal__ring { fill: none; stroke: url(#g-gold); stroke-width: 4; }
-.seal__tick { fill: none; stroke: #4a3612; stroke-width: 1; stroke-linejoin: round; transition: fill .25s ease, stroke .25s ease; }
-.seal { opacity: 0; transition: opacity .6s ease; }
-[data-step="4"] .seal { opacity: 1; }
-[data-approved="true"] .seal { opacity: 0; transition-delay: .9s; }
-[data-approved="true"] .seal__disc, [data-approved="true"] .seal__groove { opacity: 0; }
-[data-approved="true"] .seal__tick { fill: var(--gold-hi); stroke: var(--gold-hi); }
 .sy__lat { fill: none; stroke: var(--sky); stroke-width: 1; opacity: 0; transition: opacity .8s ease; }
 .sy__slots rect { fill: none; stroke: var(--sky); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: 0; transition: opacity .6s ease; }
 .sy__frag rect { fill: #34405c; stroke: #55658c; stroke-width: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(var(--sx), var(--sy)); transition: transform 1s cubic-bezier(.6, 0, .2, 1), fill .8s ease, stroke .8s ease, opacity .6s ease; }
 .sy__new rect { fill: var(--blue); stroke: #9cc4ff; stroke-width: 1; transform: scale(0); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .6s ease; }
 .sy__links { fill: none; stroke: var(--sky); stroke-width: 1; opacity: 0; transition: opacity .6s ease; }
 .sy__dots circle { fill: #cfe3ff; opacity: 0; transition: opacity .6s ease; }
-.sy__halo { opacity: 0; transition: opacity .8s ease .6s; } .sy__halo ellipse { fill: none; stroke: url(#g-gold); stroke-width: 2.4; } .sy__halo circle { fill: var(--gold-hi); }
+.sy__halo { opacity: 0; transition: opacity .6s ease; } .sy__halo circle { fill: var(--gold-hi); }
+.sy__halo ellipse { fill: none; stroke: url(#g-gold); stroke-width: 2.6; stroke-dasharray: 76 24; stroke-dashoffset: -37; transition: stroke-dasharray 1s ease; }
 [data-step="1"] .sy__links { opacity: .5; } [data-step="1"] .sy__dots circle { opacity: 1; }
 :is([data-step="2"], [data-step="3"], [data-step="4"]) .sy__frag rect { transform: none; fill: #46577f; }
 :is([data-step="2"], [data-step="3"], [data-step="4"]) .sy__lat { opacity: .45; }
@@ -144,7 +136,8 @@ h1 .you { color: var(--gold); }
 :is([data-step="3"], [data-step="4"]) .sy__new rect { transform: none; }
 :is([data-step="3"], [data-step="4"]) .sy__frag rect { fill: #5f7db8; stroke: #a9c3f5; }
 [data-step="4"]:not([data-approved="true"]) :is(.sy__frag, .sy__new) rect { opacity: .4; }
-[data-step="4"][data-approved="true"] .sy__halo { opacity: 1; }
+[data-step="4"] .sy__halo { opacity: 1; }
+[data-approved="true"] .sy__halo ellipse { stroke-dasharray: 100 0; }
 
 /* 3D labels */
 .l3d { position: absolute; left: 0; top: 0; will-change: transform, opacity; transition: opacity .3s ease; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
