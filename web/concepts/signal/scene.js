@@ -33,7 +33,7 @@ void main(){
 export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
   const hero = mode === 'hero';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? (hero ? 1.25 : 2) : 1.5));
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -199,10 +199,16 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
 
     // the task board: the finished blocks lie flat as cards in four columns
     const COLW = 1.92, colX = (c) => (c - 1.5) * COLW, TOP = 1.95, BOARD_H = 4.0;
-    const TASKS = [['Supplier', 'invoices'], ['Laptop', 'setup'], ['Weekly', 'report'], ['Email', 'replies'], ['Stock', 'sync'], ['Website', 'fix'],
-      ['Café', 'quote'], ['Order', 'entry'], ['Price list', 'update'], ['Backup', 'check'], ['New', 'mailbox'], ['Wi-Fi', 'upgrade']]; // three per column
+    // each row is a kind of work AI takes on, each card an industry; three per column: industry, then the task
+    const TASKS = [
+      ['Hair & beauty', 'Booking', 'assistant'], ['Property', 'Contract', 'review'], ['Hospitality', 'Stock', 'forecast'],
+      ['Online stores', 'Smart', 'suggestions'], ['Construction', 'Invoice', 'matching'], ['Manufacturing', 'Photo', 'inspection'],
+      ['Supermarkets', 'AI shopping', 'guide'], ['Accounting', 'Smart data', 'entry'], ['Blinds & floors', 'Remote', 'measuring'],
+      ['Trades', 'Instant', 'quotes'], ['Wholesale', 'Order', 'reading'], ['Transport', 'Route', 'planning'],
+    ];
     const TICKED = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done';
     const colLabels = (phone ? ['To do', 'Doing', 'You', TICKED] : ['To do', 'In progress', 'You sign off', TICKED]).map((t, c) => label('l3d--col' + (c === 2 ? ' is-you' : c === 3 ? ' is-done' : ''), t, V(colX(c), TOP + 0.3, 0)));
+    const rowLabels = ['Sales', 'Admin', phone ? 'Ops' : 'Operations'].map((t, i) => label('l3d--row', t, V(phone ? -4.02 : -4.34, TOP - (i + 0.5) * BOARD_H / 3, 0)));
     const board = new THREE.Group(); scene.add(board);
     const panelMats = [0, 1, 2, 3].map((c) => {
       const gold = c === 2, w = COLW - 0.1, h = BOARD_H + 0.16;
@@ -213,7 +219,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
     });
     const faceTex = (lines) => {
       const c = document.createElement('canvas'); c.width = 320; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#fff';
-      if (lines) { g.font = '600 48px Geist, Inter, system-ui, sans-serif'; g.textBaseline = 'middle'; lines.forEach((t, i) => g.fillText(t, 26, 52 + i * 54, 272)); }
+      if (lines) { g.textBaseline = 'middle'; g.globalAlpha = 0.82; g.font = `500 ${phone ? 37 : 31}px Geist, Inter, system-ui, sans-serif`; g.fillText(lines[0], 24, 32, 284); g.globalAlpha = 1; g.font = `600 ${phone ? 49 : 45}px Geist, Inter, system-ui, sans-serif`; g.fillText(lines[1], 24, 78, 280); g.fillText(lines[2], 24, 124, 280); }
       else { g.globalAlpha = 0.9; g.fillRect(36, 56, 190, 26); g.globalAlpha = 0.5; g.fillRect(36, 112, 120, 22); }
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
     };
@@ -376,7 +382,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
             f.position.copy(dummy.position); f.position.z += 0.056; f.scale.set(dummy.scale.x, dummy.scale.y, 1);
             const st = stamps[b.face], sa = on * (a0 === 3 ? 1 : a1 === 3 && !wrap ? back((t - 0.72) / 0.28) * (t > 0.72 ? 1 : 0) : 0), sx = dummy.scale.x, sy = dummy.scale.y;
             st.visible = sa > 0.02;
-            if (sub === 1) { const h = sy * 0.3 * sa, wd = h * 3.2; st.position.set(f.position.x - sx * 0.42 + sy * 0.48, f.position.y - sy * 0.29, f.position.z + 0.004); st.scale.set(wd, h, 1); }
+            if (sub === 1) { const h = sy * 0.25 * sa, wd = h * 3.2; st.position.set(f.position.x - sx * 0.43 + sy * 0.4, f.position.y - sy * 0.355, f.position.z + 0.004); st.scale.set(wd, h, 1); }
             else { const h = sy * 0.62 * sa; st.position.set(f.position.x + sx * 0.27, f.position.y - sy * 0.14, f.position.z + 0.004); st.scale.set(h, h, 1); }
             f.material.color.copy(WHITE).lerp(INK, a0 === 2 ? 1 - t : a1 === 2 && !wrap ? t : 0);
           }
@@ -436,6 +442,7 @@ export function createScene({ canvas, labels, stage, phone, mode = 'story' }) {
       const bo = sm(3.45, 3.85, q); board.visible = bo > 0.01;
       for (const [fill, edge, f0, e0] of panelMats) { fill.opacity = f0 * bo; edge.opacity = e0 * bo; }
       for (const o of colLabels) o.vis = bo;
+      for (const o of rowLabels) o.vis = rowsN % 3 ? 0 : bo;
     };
     fit = (a) => THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(4.3, 6.1 / a) / 16));
   }
